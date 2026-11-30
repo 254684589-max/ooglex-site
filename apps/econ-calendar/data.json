@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-11-30T01:18:43Z",
+  "updatedAt": "2026-11-30T23:40:24Z",
   "asOf": "2026-11-30",
   "source": "Forex Factory 经济日历",
   "weekOf": "2026-11-29 ~ 2026-12-05",
-  "count": 106,
+  "count": 107,
   "highCount": 10,
   "events": [
     {
@@ -25,6 +25,18 @@
       "flag": "🌐",
       "title": "OPEC Meetings",
       "titleEn": "OPEC Meetings",
+      "impact": "medium",
+      "forecast": null,
+      "previous": null,
+      "actual": null
+    },
+    {
+      "ts": "2026-11-29T11:15:00Z",
+      "ccy": "EUR",
+      "country": "欧元区",
+      "flag": "🇪🇺",
+      "title": "Spanish Parliamentary Election",
+      "titleEn": "Spanish Parliamentary Election",
       "impact": "medium",
       "forecast": null,
       "previous": null,
@@ -247,7 +259,7 @@
       "actual": null
     },
     {
-      "ts": "2026-11-30T09:30:00Z",
+      "ts": "2026-11-30T09:32:00Z",
       "ccy": "GBP",
       "country": "英国",
       "flag": "🇬🇧",
@@ -338,7 +350,7 @@
       "title": "Capital Spending q/y",
       "titleEn": "Capital Spending q/y",
       "impact": "low",
-      "forecast": "4.3%",
+      "forecast": "4.2%",
       "previous": "1.6%",
       "actual": null
     },
@@ -350,7 +362,7 @@
       "title": "BRC 店铺价格指数 同比",
       "titleEn": "BRC Shop Price Index y/y",
       "impact": "low",
-      "forecast": "2.4%",
+      "forecast": "2.3%",
       "previous": "2.1%",
       "actual": null
     },
@@ -362,7 +374,7 @@
       "title": "建筑许可 环比",
       "titleEn": "Building Approvals m/m",
       "impact": "low",
-      "forecast": "-3.7%",
+      "forecast": "-3.8%",
       "previous": "5.1%",
       "actual": null
     },
@@ -374,7 +386,7 @@
       "title": "经常账户",
       "titleEn": "Current Account",
       "impact": "low",
-      "forecast": "-25.2B",
+      "forecast": "-25.5B",
       "previous": "-27.2B",
       "actual": null
     },
@@ -398,7 +410,7 @@
       "title": "制造业 PMI",
       "titleEn": "RatingDog Manufacturing PMI",
       "impact": "low",
-      "forecast": "51.5",
+      "forecast": "51.4",
       "previous": "52.0",
       "actual": null
     },
@@ -434,7 +446,7 @@
       "title": "零售销售 同比",
       "titleEn": "Retail Sales y/y",
       "impact": "low",
-      "forecast": "1.3%",
+      "forecast": "1.8%",
       "previous": "1.6%",
       "actual": null
     },
@@ -470,7 +482,7 @@
       "title": "制造业 PMI",
       "titleEn": "Manufacturing PMI",
       "impact": "low",
-      "forecast": "56.4",
+      "forecast": "56.2",
       "previous": "56.7",
       "actual": null
     },
@@ -482,7 +494,7 @@
       "title": "制造业 PMI",
       "titleEn": "Italian Manufacturing PMI",
       "impact": "low",
-      "forecast": "49.9",
+      "forecast": "50.0",
       "previous": "49.4",
       "actual": null
     },
@@ -494,7 +506,7 @@
       "title": "制造业 PMI",
       "titleEn": "French Final Manufacturing PMI",
       "impact": "low",
-      "forecast": "48.0",
+      "forecast": "47.9",
       "previous": "47.9",
       "actual": null
     },
@@ -614,7 +626,7 @@
       "title": "ISM 制造业 PMI",
       "titleEn": "ISM Manufacturing PMI",
       "impact": "medium",
-      "forecast": "55.2",
+      "forecast": "55.0",
       "previous": "55.5",
       "actual": null
     },
@@ -626,7 +638,7 @@
       "title": "JOLTS 职位空缺",
       "titleEn": "JOLTS Job Openings",
       "impact": "medium",
-      "forecast": "7.49M",
+      "forecast": "7.44M",
       "previous": "7.52M",
       "actual": null
     },
@@ -638,7 +650,7 @@
       "title": "建筑支出 环比",
       "titleEn": "Construction Spending m/m",
       "impact": "low",
-      "forecast": "0.8%",
+      "forecast": "0.7%",
       "previous": "-1.9%",
       "actual": null
     },
@@ -662,7 +674,7 @@
       "title": "ISM 制造业物价",
       "titleEn": "ISM Manufacturing Prices",
       "impact": "low",
-      "forecast": "71.1",
+      "forecast": "71.4",
       "previous": "75.2",
       "actual": null
     },
@@ -686,7 +698,7 @@
       "title": "Omdia 汽车总销量",
       "titleEn": "Omdia Total Vehicle Sales",
       "impact": "low",
-      "forecast": "15.7M",
+      "forecast": "15.8M",
       "previous": "15.5M",
       "actual": null
     },
@@ -734,7 +746,7 @@
       "title": "Overseas Trade Index q/q",
       "titleEn": "Overseas Trade Index q/q",
       "impact": "low",
-      "forecast": "3.5%",
+      "forecast": "3.1%",
       "previous": "-9.0%",
       "actual": null
     },
@@ -770,7 +782,7 @@
       "title": "消费者信心指数",
       "titleEn": "Consumer Confidence",
       "impact": "low",
-      "forecast": "34.7",
+      "forecast": "34.6",
       "previous": "35.0",
       "actual": null
     },
@@ -782,7 +794,7 @@
       "title": "CPI（消费者物价指数） 环比",
       "titleEn": "CPI m/m",
       "impact": "high",
-      "forecast": "-0.3%",
+      "forecast": "-0.2%",
       "previous": "0.2%",
       "actual": null
     },
@@ -806,7 +818,7 @@
       "title": "就业人数变化",
       "titleEn": "Spanish Unemployment Change",
       "impact": "low",
-      "forecast": "-4.8K",
+      "forecast": "14.2K",
       "previous": "43.1K",
       "actual": null
     },
@@ -902,7 +914,7 @@
       "title": "贸易帐",
       "titleEn": "Goods Trade Balance",
       "impact": "low",
-      "forecast": "1.52B",
+      "forecast": "1.55B",
       "previous": "2.83B",
       "actual": null
     },
@@ -914,7 +926,7 @@
       "title": "服务业 PMI",
       "titleEn": "RatingDog Services PMI",
       "impact": "low",
-      "forecast": "50.5",
+      "forecast": "50.7",
       "previous": "50.8",
       "actual": null
     },
@@ -938,7 +950,7 @@
       "title": "服务业 PMI",
       "titleEn": "Spanish Services PMI",
       "impact": "low",
-      "forecast": "56.0",
+      "forecast": "56.1",
       "previous": "57.2",
       "actual": null
     },
@@ -950,7 +962,7 @@
       "title": "服务业 PMI",
       "titleEn": "Italian Services PMI",
       "impact": "low",
-      "forecast": "51.6",
+      "forecast": "51.8",
       "previous": "52.0",
       "actual": null
     },
@@ -1022,7 +1034,7 @@
       "title": "PPI（生产者物价指数） 环比",
       "titleEn": "PPI m/m",
       "impact": "low",
-      "forecast": "1.4%",
+      "forecast": "1.5%",
       "previous": "2.5%",
       "actual": null
     },
@@ -1058,7 +1070,7 @@
       "title": "Labor Productivity q/q",
       "titleEn": "Labor Productivity q/q",
       "impact": "low",
-      "forecast": "1.1%",
+      "forecast": "-0.3%",
       "previous": "1.0%",
       "actual": null
     },
@@ -1070,7 +1082,7 @@
       "title": "申请失业金人数",
       "titleEn": "Unemployment Claims",
       "impact": "low",
-      "forecast": "188K",
+      "forecast": "190K",
       "previous": "189K",
       "actual": null
     },
@@ -1082,7 +1094,7 @@
       "title": "服务业 PMI",
       "titleEn": "Final Services PMI",
       "impact": "low",
-      "forecast": "54.7",
+      "forecast": "54.8",
       "previous": "54.7",
       "actual": null
     },
@@ -1130,7 +1142,7 @@
       "title": "工业产出 环比",
       "titleEn": "French Industrial Production m/m",
       "impact": "low",
-      "forecast": "0.3%",
+      "forecast": "0.2%",
       "previous": "-0.5%",
       "actual": null
     },
@@ -1142,7 +1154,7 @@
       "title": "采购经理人指数 PMI",
       "titleEn": "Construction PMI",
       "impact": "low",
-      "forecast": "44.3",
+      "forecast": "44.2",
       "previous": "43.6",
       "actual": null
     },
@@ -1166,7 +1178,7 @@
       "title": "零售销售 环比",
       "titleEn": "Retail Sales m/m",
       "impact": "low",
-      "forecast": "0.4%",
+      "forecast": "0.3%",
       "previous": "-0.7%",
       "actual": null
     },
@@ -1178,7 +1190,7 @@
       "title": "就业人数变化",
       "titleEn": "Employment Change",
       "impact": "high",
-      "forecast": "20.3K",
+      "forecast": "19.2K",
       "previous": "-4.7K",
       "actual": null
     },
@@ -1214,7 +1226,7 @@
       "title": "非农就业人数变化",
       "titleEn": "Non-Farm Employment Change",
       "impact": "high",
-      "forecast": "92K",
+      "forecast": "94K",
       "previous": "165K",
       "actual": null
     },
@@ -1228,6 +1240,18 @@
       "impact": "high",
       "forecast": "4.1%",
       "previous": "4.1%",
+      "actual": null
+    },
+    {
+      "ts": "2026-12-04T14:30:00Z",
+      "ccy": "EUR",
+      "country": "欧元区",
+      "flag": "🇪🇺",
+      "title": "德央行行长讲话",
+      "titleEn": "German Buba President Nagel Speaks",
+      "impact": "low",
+      "forecast": null,
+      "previous": null,
       "actual": null
     },
     {
@@ -1250,7 +1274,7 @@
       "title": "消费者信心指数",
       "titleEn": "Prelim UoM Consumer Sentiment",
       "impact": "medium",
-      "forecast": "53.1",
+      "forecast": "53.4",
       "previous": "51.0",
       "actual": null
     },
@@ -1264,18 +1288,6 @@
       "impact": "medium",
       "forecast": null,
       "previous": "4.3%",
-      "actual": null
-    },
-    {
-      "ts": "2026-12-04T15:30:00Z",
-      "ccy": "EUR",
-      "country": "欧元区",
-      "flag": "🇪🇺",
-      "title": "德央行行长讲话",
-      "titleEn": "German Buba President Nagel Speaks",
-      "impact": "low",
-      "forecast": null,
-      "previous": null,
       "actual": null
     }
   ],
