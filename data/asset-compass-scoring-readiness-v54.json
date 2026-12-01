@@ -2,24 +2,24 @@
   "schema_version": 1,
   "report_type": "asset_compass_v54_scoring_readiness",
   "status": "research_only_no_authorized_scores",
-  "generated_at": "2026-11-28T04:58:30.277529Z",
-  "source_snapshot_generated_at": "2026-11-28T04:58:30.068397+00:00",
-  "source_observations_generated_at": "2026-11-28T04:58:30.149967+00:00",
+  "generated_at": "2026-12-01T12:19:15.245373Z",
+  "source_snapshot_generated_at": "2026-12-01T12:19:15.033506+00:00",
+  "source_observations_generated_at": "2026-12-01T12:19:15.112001+00:00",
   "input_sha256": {
-    "snapshot": "350872fac5f34b45c397215c54674b810416903373a000202249d289cdb04f8f",
-    "observations": "8c4508bd3e1524a657cd7f97a67554c7e4f9633809e7ea22ceb59eb2edf7ce1c",
-    "history": "ed4703e4b51c0307bebb8886544fe656f4b45f9a4d3b1cde6a84cf0a05c1ced6",
+    "snapshot": "66ce6c08218b12de7dd78fcafb7f5e57a1fb4baa4c46ce9314e702b93024dc88",
+    "observations": "d68a6cf7f03931bc1b159a283fb0263d09768d29faf9823ea693c204769fc9b8",
+    "history": "4fecb95fea7328ce170113ff3dfe294f37f00334f2aba0a301c7809a00066aae",
     "config": "a1d5a1a5f3dad358df8d770d639ef9d8eab78ba793360ad89355093daf4a4c4f"
   },
   "model": "ooglex-macro-v1-precalibration",
   "asset_count": 6,
   "factor_group_count": 6,
-  "research_observations_present": 14,
-  "groups_with_source_observations": 4,
-  "groups_without_source_observations": 2,
+  "research_observations_present": 9,
+  "groups_with_source_observations": 3,
+  "groups_without_source_observations": 3,
   "independently_qualified_factor_groups": 0,
   "source_pit_qualified_count": 0,
-  "website_archived_first_seen_records": 75,
+  "website_archived_first_seen_records": 81,
   "treasury_source_year_mismatch_records": 5,
   "groups": {
     "rates": {
@@ -40,10 +40,9 @@
     },
     "inflation": {
       "label": "通胀",
-      "source_observation_count": 2,
+      "source_observation_count": 1,
       "source_ids": [
-        "breakeven10y",
-        "core_pce_yoy"
+        "breakeven10y"
       ],
       "source_status": "observations_only",
       "model_signal_status": "missing_independently_verified_asset_specific_signal",
@@ -67,14 +66,9 @@
     },
     "liquidity": {
       "label": "流动性",
-      "source_observation_count": 4,
-      "source_ids": [
-        "fed_assets",
-        "reserves",
-        "tga",
-        "overnight_rrp"
-      ],
-      "source_status": "observations_only",
+      "source_observation_count": 0,
+      "source_ids": [],
+      "source_status": "missing_observations",
       "model_signal_status": "missing_independently_verified_asset_specific_signal",
       "qualified_signal_count": 0,
       "historical_calibration_passed": false,
@@ -106,7 +100,7 @@
       "label": "黄金",
       "status": "unavailable",
       "score": null,
-      "source_observation_weight_pct_research_only": 65,
+      "source_observation_weight_pct_research_only": 45,
       "qualified_model_signal_coverage_pct": 0,
       "qualified_factor_group_count": 0,
       "requires_factor_group_count": 5,
@@ -118,6 +112,7 @@
         "out_of_sample_validation_not_passed"
       ],
       "missing_source_groups": [
+        "liquidity",
         "risk",
         "asset_specific"
       ],
@@ -145,7 +140,7 @@
       "label": "美股",
       "status": "unavailable",
       "score": null,
-      "source_observation_weight_pct_research_only": 70,
+      "source_observation_weight_pct_research_only": 55,
       "qualified_model_signal_coverage_pct": 0,
       "qualified_factor_group_count": 0,
       "requires_factor_group_count": 5,
@@ -157,6 +152,7 @@
         "out_of_sample_validation_not_passed"
       ],
       "missing_source_groups": [
+        "liquidity",
         "risk",
         "asset_specific"
       ],
@@ -184,7 +180,7 @@
       "label": "美国长期国债",
       "status": "unavailable",
       "score": null,
-      "source_observation_weight_pct_research_only": 85,
+      "source_observation_weight_pct_research_only": 80,
       "qualified_model_signal_coverage_pct": 0,
       "qualified_factor_group_count": 0,
       "requires_factor_group_count": 5,
@@ -196,6 +192,7 @@
         "out_of_sample_validation_not_passed"
       ],
       "missing_source_groups": [
+        "liquidity",
         "risk",
         "asset_specific"
       ],
@@ -223,7 +220,7 @@
       "label": "美元",
       "status": "unavailable",
       "score": null,
-      "source_observation_weight_pct_research_only": 85,
+      "source_observation_weight_pct_research_only": 65,
       "qualified_model_signal_coverage_pct": 0,
       "qualified_factor_group_count": 0,
       "requires_factor_group_count": 5,
@@ -235,6 +232,7 @@
         "out_of_sample_validation_not_passed"
       ],
       "missing_source_groups": [
+        "liquidity",
         "risk",
         "asset_specific"
       ],
@@ -262,7 +260,7 @@
       "label": "比特币",
       "status": "unavailable",
       "score": null,
-      "source_observation_weight_pct_research_only": 60,
+      "source_observation_weight_pct_research_only": 30,
       "qualified_model_signal_coverage_pct": 0,
       "qualified_factor_group_count": 0,
       "requires_factor_group_count": 5,
@@ -274,6 +272,7 @@
         "out_of_sample_validation_not_passed"
       ],
       "missing_source_groups": [
+        "liquidity",
         "risk",
         "asset_specific"
       ],
@@ -301,7 +300,7 @@
       "label": "原油",
       "status": "unavailable",
       "score": null,
-      "source_observation_weight_pct_research_only": 60,
+      "source_observation_weight_pct_research_only": 50,
       "qualified_model_signal_coverage_pct": 0,
       "qualified_factor_group_count": 0,
       "requires_factor_group_count": 5,
@@ -313,6 +312,7 @@
         "out_of_sample_validation_not_passed"
       ],
       "missing_source_groups": [
+        "liquidity",
         "risk",
         "asset_specific"
       ],
