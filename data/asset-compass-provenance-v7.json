@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "report_type": "asset_compass_v7_treasury_provenance",
-  "generated_at": "2026-11-28T08:57:05.463905+00:00",
-  "ledger_sha256": "d6612e68262c629145fcda0f95edbbefa53113689e83a60df328325317720138",
-  "treasury_valid_source_rows": 25,
+  "generated_at": "2026-12-01T17:28:38.100763+00:00",
+  "ledger_sha256": "64e3122d04d9a9fd18d875d6d9284daf7b8963ad0f3db37eeb22942289048f19",
+  "treasury_valid_source_rows": 30,
   "legacy_quarantined_rows": 5,
   "unexpected_mismatch_rows": 0,
   "legacy_anomalies": [
