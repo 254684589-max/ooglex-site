@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "report_type": "asset_compass_v58_fed_h10_usd_research",
-  "generated_at": "2026-12-01T07:19:42.256686+00:00",
+  "generated_at": "2026-12-02T14:10:34.584005+00:00",
   "source_series_id": "DTWEXBGS",
   "source_owner": "Board of Governors of the Federal Reserve System",
   "distribution_channel": "Federal Reserve Board original H10 SDMX ZIP",
   "source_url": "https://www.federalreserve.gov/releases/h10/data/FRB_h10_xml.zip",
   "citation_url": "https://www.federalreserve.gov/releases/h10/",
   "original_source_format": "fed_original_xml",
-  "raw_source_sha256": "94310fb27ee458e1c37ed61dfb3a65d037959f4e0898b6fe4225cbbff48aaaa6",
+  "raw_source_sha256": "8d4b49874087cd0a57abd211193646ced6fce86524e6ff7ab5468d048f2bfdaf",
   "observation_count": 5240,
   "first_observation_date": "2006-01-02",
   "latest_observation_date": "2026-11-27",
@@ -21,7 +21,7 @@
   "prior_baseline_std_pct": 1.344378,
   "research_z_score": 1.353619,
   "research_normalized_candidate": 0.589441,
-  "observed_calendar_days_old": 4,
+  "observed_calendar_days_old": 5,
   "fresh_for_research": true,
   "recent_observations": [
     {
