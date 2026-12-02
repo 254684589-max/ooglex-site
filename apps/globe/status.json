@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-11-30T17:09:44Z",
+  "updatedAt": "2026-12-02T00:03:40Z",
   "frequency": "daily",
-  "status": "ok",
+  "status": "partial",
   "demo": false,
   "sources": {
     "celestrak": {
@@ -20,7 +20,7 @@
   "items": {
     "celestrak/stations": {
       "ok": true,
-      "detail": "13 颗"
+      "detail": "12 颗"
     },
     "celestrak/visual": {
       "ok": true,
@@ -40,11 +40,11 @@
     },
     "celestrak/geo": {
       "ok": true,
-      "detail": "554 颗"
+      "detail": "553 颗"
     },
     "launches": {
-      "ok": true,
-      "detail": "27 条发射记录"
+      "ok": false,
+      "detail": "抓取失败: The read operation timed out；保留上一份"
     }
   }
 }
