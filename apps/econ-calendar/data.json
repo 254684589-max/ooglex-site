@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-01T02:53:57Z",
-  "asOf": "2026-12-01",
+  "updatedAt": "2026-12-02T11:04:47Z",
+  "asOf": "2026-12-02",
   "source": "Forex Factory 经济日历",
   "weekOf": "2026-11-29 ~ 2026-12-05",
   "count": 107,
@@ -595,6 +595,18 @@
       "actual": null
     },
     {
+      "ts": "2026-12-01T14:13:00Z",
+      "ccy": "NZD",
+      "country": "新西兰",
+      "flag": "🇳🇿",
+      "title": "GDT Price Index",
+      "titleEn": "GDT Price Index",
+      "impact": "low",
+      "forecast": null,
+      "previous": "0.0%",
+      "actual": null
+    },
+    {
       "ts": "2026-12-01T14:30:00Z",
       "ccy": "CAD",
       "country": "加拿大",
@@ -679,7 +691,7 @@
       "actual": null
     },
     {
-      "ts": "2026-12-01T15:10:00Z",
+      "ts": "2026-12-01T15:02:00Z",
       "ccy": "USD",
       "country": "美国",
       "flag": "🇺🇸",
@@ -700,18 +712,6 @@
       "impact": "low",
       "forecast": "15.8M",
       "previous": "15.5M",
-      "actual": null
-    },
-    {
-      "ts": "2026-12-01T15:50:00Z",
-      "ccy": "NZD",
-      "country": "新西兰",
-      "flag": "🇳🇿",
-      "title": "GDT Price Index",
-      "titleEn": "GDT Price Index",
-      "impact": "low",
-      "forecast": null,
-      "previous": "0.0%",
       "actual": null
     },
     {
@@ -890,7 +890,7 @@
       "title": "原油库存",
       "titleEn": "Crude Oil Inventories",
       "impact": "low",
-      "forecast": null,
+      "forecast": "1.0M",
       "previous": "1.1M",
       "actual": null
     },
@@ -1082,7 +1082,7 @@
       "title": "申请失业金人数",
       "titleEn": "Unemployment Claims",
       "impact": "low",
-      "forecast": "190K",
+      "forecast": "192K",
       "previous": "189K",
       "actual": null
     },
@@ -1094,7 +1094,7 @@
       "title": "服务业 PMI",
       "titleEn": "Final Services PMI",
       "impact": "low",
-      "forecast": "54.8",
+      "forecast": "54.7",
       "previous": "54.7",
       "actual": null
     },
@@ -1130,7 +1130,7 @@
       "title": "天然气库存",
       "titleEn": "Natural Gas Storage",
       "impact": "low",
-      "forecast": null,
+      "forecast": "-21B",
       "previous": "-24B",
       "actual": null
     },
@@ -1226,7 +1226,7 @@
       "title": "非农就业人数变化",
       "titleEn": "Non-Farm Employment Change",
       "impact": "high",
-      "forecast": "94K",
+      "forecast": "92K",
       "previous": "165K",
       "actual": null
     },
