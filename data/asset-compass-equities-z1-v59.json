@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "report_type": "asset_compass_v59_us_equities_z1_research",
-  "generated_at": "2026-12-02T13:08:07.445712+00:00",
+  "generated_at": "2026-12-03T17:21:42.802577+00:00",
   "asset_id": "us_equities",
   "source_id": "fed_z1_corporate_equities_all_sectors",
   "series_id": "BOGZ1LM893064105Q",
@@ -11,7 +11,7 @@
   "original_source_format": "fed_original_html_table",
   "historical_depth_for_backtest_verified": false,
   "official_table_url": "https://www.federalreserve.gov/releases/z1/current/html/F51_1_s.htm",
-  "raw_source_sha256": "1f5d0e3acb694ca40e39bcf293c7374b2398eec97d3b2c3d4ca182463e24cb67",
+  "raw_source_sha256": "32f99a67ad9f2802414a08c7f56f02c61ab7a7c37fea18c9934fa04bf8b9692c",
   "units": "millions_usd",
   "frequency": "quarterly_end_of_period",
   "observation_count": 6,
@@ -53,7 +53,7 @@
     }
   ],
   "fresh_for_research": true,
-  "observation_calendar_days_old": 155,
+  "observation_calendar_days_old": 156,
   "source_observation_status": "observed_research_only",
   "source_rights": "Federal Reserve public-domain data; attribution requested",
   "redistribution_rights_instrument_by_instrument_certified": false,
