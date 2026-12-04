@@ -1,13 +1,13 @@
 {
   "contractVersion": 1,
   "dataset": "bonds",
-  "generatedAt": "2026-12-02T11:14:46Z",
+  "generatedAt": "2026-12-04T08:32:25Z",
   "status": "degraded",
   "historyStatus": "tracked",
-  "lastAttemptAt": "2026-12-02T11:14:46Z",
-  "lastSuccessfulAt": "2026-12-02T11:14:46Z",
+  "lastAttemptAt": "2026-12-04T08:32:25Z",
+  "lastSuccessfulAt": "2026-12-04T08:32:25Z",
   "consecutiveFailures": 0,
-  "publishedSnapshotAt": "2026-12-02T11:14:46Z",
+  "publishedSnapshotAt": "2026-12-04T08:32:25Z",
   "snapshotPreserved": false,
   "failureReason": null,
   "coverage": {
@@ -15,14 +15,14 @@
     "publishedRecords": 35,
     "dynamicRecords": 35,
     "counts": {
-      "market": 5,
-      "fallback": 30,
+      "market": 33,
+      "fallback": 2,
       "estimate": 0,
       "unknown": 0,
       "unavailable": 0
     },
     "publishedCoveragePct": 100.0,
-    "freshCoveragePct": 14.29,
+    "freshCoveragePct": 94.29,
     "verifiedCoveragePct": 100.0,
     "availableCoveragePct": 100.0
   },
@@ -31,8 +31,8 @@
     "published": true,
     "producedRecords": 35,
     "counts": {
-      "market": 5,
-      "fallback": 30,
+      "market": 33,
+      "fallback": 2,
       "estimate": 0,
       "unknown": 0,
       "unavailable": 0
@@ -43,31 +43,31 @@
       "id": "fred-oecd",
       "name": "FRED / OECD Main Economic Indicators",
       "role": "primary",
-      "status": "degraded",
+      "status": "healthy",
       "records": 32,
       "counts": {
-        "market": 2,
-        "fallback": 30,
-        "estimate": 0,
-        "unknown": 0,
-        "unavailable": 0
-      },
-      "lastSuccessAt": "2026-12-02T11:14:46Z"
-    },
-    {
-      "id": "ecb-data-portal",
-      "name": "ECB Data Portal",
-      "role": "primary",
-      "status": "healthy",
-      "records": 3,
-      "counts": {
-        "market": 3,
+        "market": 32,
         "fallback": 0,
         "estimate": 0,
         "unknown": 0,
         "unavailable": 0
       },
-      "lastSuccessAt": "2026-12-02T11:14:46Z"
+      "lastSuccessAt": "2026-12-04T08:32:25Z"
+    },
+    {
+      "id": "ecb-data-portal",
+      "name": "ECB Data Portal",
+      "role": "primary",
+      "status": "degraded",
+      "records": 3,
+      "counts": {
+        "market": 1,
+        "fallback": 2,
+        "estimate": 0,
+        "unknown": 0,
+        "unavailable": 0
+      },
+      "lastSuccessAt": "2026-12-04T08:32:25Z"
     }
   ],
   "recovery": {
