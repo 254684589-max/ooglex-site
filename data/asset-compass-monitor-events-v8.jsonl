@@ -6,3 +6,4 @@
 {"checked_at":"2026-11-28T10:56:13.846851+00:00","run_id":"46137464270","operational_status":"healthy","consecutive_alert_runs":0,"alert_severity":"none","issues":[]}
 {"checked_at":"2026-12-01T19:57:55.780810+00:00","run_id":"46732189079","operational_status":"healthy","consecutive_alert_runs":0,"alert_severity":"none","issues":[]}
 {"checked_at":"2026-12-03T01:07:49.441520+00:00","run_id":"47008896817","operational_status":"healthy","consecutive_alert_runs":0,"alert_severity":"none","issues":[]}
+{"checked_at":"2026-12-04T03:37:29.872286+00:00","run_id":"47260525636","operational_status":"alert","consecutive_alert_runs":1,"alert_severity":"warning","issues":[{"code":"snapshot_stale","detail":"快照生成已超过48小时：63.3小时"}]}
