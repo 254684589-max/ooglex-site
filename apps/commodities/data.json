@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-02T11:14:30Z",
-  "asOf": "2026-11-30",
+  "updatedAt": "2026-12-04T08:32:01Z",
+  "asOf": "2026-12-01",
   "frequency": "mixed",
-  "status": "partial",
+  "status": "ok",
   "source": "FRED (U.S. EIA / IMF Primary Commodity Prices)",
   "note": "商品现货与官方指数：逐条取自 FRED 转发的官方序列——日频/周频现货来自美国能源信息署（EIA），月频初级商品价格来自国际货币基金组织（IMF）。频率逐条标注，涨跌一律相对该序列自己的上一观测，不是当日涨跌，也不与交易所期货的日频口径混用。仅供参考，非投资建议。",
   "count": 36,
@@ -13,17 +13,17 @@
       "group": "energy",
       "unit": "美元/桶",
       "note": "欧洲布伦特原油现货离岸价，与站内的 ICE 布油期货是现货与期货两个口径",
-      "price": 91.8,
-      "changePct": 0.66,
-      "previousAsOf": "2026-11-23",
+      "price": 98.28,
+      "changePct": -0.86,
+      "previousAsOf": "2026-11-30",
       "frequency": "daily",
       "stale": false,
       "dataMeta": {
         "mode": "market",
         "status": "ok",
         "source": "FRED / U.S. EIA",
-        "asOf": "2026-11-24",
-        "updatedAt": "2026-12-02T11:14:30Z",
+        "asOf": "2026-12-01",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "daily",
         "note": "欧洲布伦特原油现货离岸价，与站内的 ICE 布油期货是现货与期货两个口径"
       }
@@ -34,17 +34,17 @@
       "group": "energy",
       "unit": "美元/百万英热",
       "note": "美国天然气基准现货价，与站内 NYMEX 天然气期货口径不同",
-      "price": 3.3,
-      "changePct": 0.61,
-      "previousAsOf": "2026-11-23",
+      "price": 3.14,
+      "changePct": 1.29,
+      "previousAsOf": "2026-11-30",
       "frequency": "daily",
       "stale": false,
       "dataMeta": {
         "mode": "market",
         "status": "ok",
         "source": "FRED / U.S. EIA",
-        "asOf": "2026-11-24",
-        "updatedAt": "2026-12-02T11:14:30Z",
+        "asOf": "2026-12-01",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "daily",
         "note": "美国天然气基准现货价，与站内 NYMEX 天然气期货口径不同"
       }
@@ -55,17 +55,17 @@
       "group": "energy",
       "unit": "美元/加仑",
       "note": "德州蒙贝尔维尤丙烷现货，天然气液（NGL）的基准价",
-      "price": 0.974,
-      "changePct": -0.71,
-      "previousAsOf": "2026-11-23",
+      "price": 1.023,
+      "changePct": 1.49,
+      "previousAsOf": "2026-11-30",
       "frequency": "daily",
       "stale": false,
       "dataMeta": {
         "mode": "market",
         "status": "ok",
         "source": "FRED / U.S. EIA",
-        "asOf": "2026-11-24",
-        "updatedAt": "2026-12-02T11:14:30Z",
+        "asOf": "2026-12-01",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "daily",
         "note": "德州蒙贝尔维尤丙烷现货，天然气液（NGL）的基准价"
       }
@@ -76,17 +76,17 @@
       "group": "energy",
       "unit": "美元/加仑",
       "note": "美国墨西哥湾沿岸航空煤油现货价",
-      "price": 3.397,
-      "changePct": 0.0,
-      "previousAsOf": "2026-11-23",
+      "price": 3.338,
+      "changePct": 3.15,
+      "previousAsOf": "2026-11-30",
       "frequency": "daily",
       "stale": false,
       "dataMeta": {
         "mode": "market",
         "status": "ok",
         "source": "FRED / U.S. EIA",
-        "asOf": "2026-11-24",
-        "updatedAt": "2026-12-02T11:14:30Z",
+        "asOf": "2026-12-01",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "daily",
         "note": "美国墨西哥湾沿岸航空煤油现货价"
       }
@@ -107,7 +107,7 @@
         "status": "ok",
         "source": "FRED / U.S. EIA",
         "asOf": "2026-11-30",
-        "updatedAt": "2026-12-02T11:14:30Z",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "weekly",
         "note": "全美普通汽油零售均价，含税，是终端零售价而非批发或期货价"
       }
@@ -128,7 +128,7 @@
         "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-02T11:14:30Z",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "monthly",
         "note": "纽卡斯尔港动力煤离岸价"
       }
@@ -149,7 +149,7 @@
         "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-02T11:14:30Z",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "monthly",
         "note": "日本到岸液化天然气价格"
       }
@@ -170,7 +170,7 @@
         "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-02T11:14:30Z",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "monthly",
         "note": "八氧化三铀（U3O8）现货价"
       }
@@ -191,7 +191,7 @@
         "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-02T11:14:30Z",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "monthly",
         "note": "中国到岸铁矿石（含铁量62%）价格"
       }
@@ -212,7 +212,7 @@
         "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-02T11:14:30Z",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "monthly",
         "note": "伦敦金属交易所镍现货价"
       }
@@ -233,7 +233,7 @@
         "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-02T11:14:30Z",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "monthly",
         "note": "伦敦金属交易所锌现货价"
       }
@@ -254,7 +254,7 @@
         "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-02T11:14:30Z",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "monthly",
         "note": "伦敦金属交易所铅现货价"
       }
@@ -275,7 +275,7 @@
         "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-02T11:14:30Z",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "monthly",
         "note": "伦敦金属交易所锡现货价"
       }
@@ -296,7 +296,7 @@
         "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-02T11:14:30Z",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "monthly",
         "note": "马来西亚棕榈油价格"
       }
@@ -316,7 +316,7 @@
         "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-02T11:14:30Z",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "monthly"
       }
     },
@@ -335,7 +335,7 @@
         "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-02T11:14:30Z",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "monthly"
       }
     },
@@ -354,7 +354,7 @@
         "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-02T11:14:30Z",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "monthly"
       }
     },
@@ -373,7 +373,7 @@
         "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-02T11:14:30Z",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "monthly"
       }
     },
@@ -392,7 +392,7 @@
         "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-02T11:14:30Z",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "monthly"
       }
     },
@@ -411,7 +411,7 @@
         "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-02T11:14:30Z",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "monthly"
       }
     },
@@ -430,7 +430,7 @@
         "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-02T11:14:30Z",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "monthly"
       }
     },
@@ -449,7 +449,7 @@
         "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-02T11:14:30Z",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "monthly"
       }
     },
@@ -468,7 +468,7 @@
         "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-02T11:14:30Z",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "monthly"
       }
     },
@@ -487,7 +487,7 @@
         "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-02T11:14:30Z",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "monthly"
       }
     },
@@ -496,19 +496,18 @@
       "name": "锯材",
       "group": "soft",
       "unit": "美元/立方米",
-      "price": 731.3,
-      "changePct": -0.89,
-      "previousAsOf": "2026-08-01",
+      "price": 724.3,
+      "changePct": -0.96,
+      "previousAsOf": "2026-09-01",
       "frequency": "monthly",
-      "stale": true,
+      "stale": false,
       "dataMeta": {
-        "mode": "fallback",
-        "status": "stale",
+        "mode": "market",
+        "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
-        "asOf": "2026-09-01",
-        "updatedAt": "2026-11-30T23:37:41Z",
-        "frequency": "monthly",
-        "note": "本轮请求失败，沿用上一份逐条有效值。"
+        "asOf": "2026-10-01",
+        "updatedAt": "2026-12-04T08:32:01Z",
+        "frequency": "monthly"
       }
     },
     {
@@ -516,19 +515,18 @@
       "name": "牛肉",
       "group": "livestock",
       "unit": "美分/磅",
-      "price": 300.613636,
-      "changePct": -4.34,
-      "previousAsOf": "2026-08-01",
+      "price": 293.045455,
+      "changePct": -2.45,
+      "previousAsOf": "2026-09-01",
       "frequency": "monthly",
-      "stale": true,
+      "stale": false,
       "dataMeta": {
-        "mode": "fallback",
-        "status": "stale",
+        "mode": "market",
+        "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
-        "asOf": "2026-09-01",
-        "updatedAt": "2026-11-30T23:37:41Z",
-        "frequency": "monthly",
-        "note": "本轮请求失败，沿用上一份逐条有效值。"
+        "asOf": "2026-10-01",
+        "updatedAt": "2026-12-04T08:32:01Z",
+        "frequency": "monthly"
       }
     },
     {
@@ -536,19 +534,18 @@
       "name": "猪肉",
       "group": "livestock",
       "unit": "美分/磅",
-      "price": 83.292038,
-      "changePct": -9.17,
-      "previousAsOf": "2026-08-01",
+      "price": 72.577031,
+      "changePct": -12.86,
+      "previousAsOf": "2026-09-01",
       "frequency": "monthly",
-      "stale": true,
+      "stale": false,
       "dataMeta": {
-        "mode": "fallback",
-        "status": "stale",
+        "mode": "market",
+        "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
-        "asOf": "2026-09-01",
-        "updatedAt": "2026-11-30T23:37:41Z",
-        "frequency": "monthly",
-        "note": "本轮请求失败，沿用上一份逐条有效值。"
+        "asOf": "2026-10-01",
+        "updatedAt": "2026-12-04T08:32:01Z",
+        "frequency": "monthly"
       }
     },
     {
@@ -556,19 +553,18 @@
       "name": "禽肉",
       "group": "livestock",
       "unit": "美分/磅",
-      "price": 163.182303,
-      "changePct": -1.02,
-      "previousAsOf": "2026-08-01",
+      "price": 165.741453,
+      "changePct": 1.57,
+      "previousAsOf": "2026-09-01",
       "frequency": "monthly",
-      "stale": true,
+      "stale": false,
       "dataMeta": {
-        "mode": "fallback",
-        "status": "stale",
+        "mode": "market",
+        "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
-        "asOf": "2026-09-01",
-        "updatedAt": "2026-11-30T23:37:41Z",
-        "frequency": "monthly",
-        "note": "本轮请求失败，沿用上一份逐条有效值。"
+        "asOf": "2026-10-01",
+        "updatedAt": "2026-12-04T08:32:01Z",
+        "frequency": "monthly"
       }
     },
     {
@@ -576,19 +572,18 @@
       "name": "三文鱼",
       "group": "livestock",
       "unit": "美元/公斤",
-      "price": 7.57772,
-      "changePct": -2.93,
-      "previousAsOf": "2026-08-01",
+      "price": 7.841767,
+      "changePct": 3.48,
+      "previousAsOf": "2026-09-01",
       "frequency": "monthly",
-      "stale": true,
+      "stale": false,
       "dataMeta": {
-        "mode": "fallback",
-        "status": "stale",
+        "mode": "market",
+        "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
-        "asOf": "2026-09-01",
-        "updatedAt": "2026-11-30T23:37:41Z",
-        "frequency": "monthly",
-        "note": "本轮请求失败，沿用上一份逐条有效值。"
+        "asOf": "2026-10-01",
+        "updatedAt": "2026-12-04T08:32:01Z",
+        "frequency": "monthly"
       }
     },
     {
@@ -596,19 +591,18 @@
       "name": "虾",
       "group": "livestock",
       "unit": "美元/公斤",
-      "price": 6.998634,
-      "changePct": 4.29,
-      "previousAsOf": "2026-08-01",
+      "price": 7.327041,
+      "changePct": 4.69,
+      "previousAsOf": "2026-09-01",
       "frequency": "monthly",
-      "stale": true,
+      "stale": false,
       "dataMeta": {
-        "mode": "fallback",
-        "status": "stale",
+        "mode": "market",
+        "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
-        "asOf": "2026-09-01",
-        "updatedAt": "2026-11-30T23:37:41Z",
-        "frequency": "monthly",
-        "note": "本轮请求失败，沿用上一份逐条有效值。"
+        "asOf": "2026-10-01",
+        "updatedAt": "2026-12-04T08:32:01Z",
+        "frequency": "monthly"
       }
     },
     {
@@ -616,19 +610,18 @@
       "name": "鱼粉",
       "group": "livestock",
       "unit": "美元/吨",
-      "price": 2950.786318,
-      "changePct": 1.38,
-      "previousAsOf": "2026-08-01",
+      "price": 2922.626788,
+      "changePct": -0.95,
+      "previousAsOf": "2026-09-01",
       "frequency": "monthly",
-      "stale": true,
+      "stale": false,
       "dataMeta": {
-        "mode": "fallback",
-        "status": "stale",
+        "mode": "market",
+        "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
-        "asOf": "2026-09-01",
-        "updatedAt": "2026-11-30T23:37:41Z",
-        "frequency": "monthly",
-        "note": "本轮请求失败，沿用上一份逐条有效值。"
+        "asOf": "2026-10-01",
+        "updatedAt": "2026-12-04T08:32:01Z",
+        "frequency": "monthly"
       }
     },
     {
@@ -637,19 +630,19 @@
       "group": "index",
       "unit": "指数 2016=100",
       "note": "涵盖能源与非能源初级商品的加权指数，是指数点位而不是任何单一商品价格",
-      "price": 222.428549,
-      "changePct": 8.19,
-      "previousAsOf": "2026-08-01",
+      "price": 224.909948,
+      "changePct": 0.79,
+      "previousAsOf": "2026-09-01",
       "frequency": "monthly",
-      "stale": true,
+      "stale": false,
       "dataMeta": {
-        "mode": "fallback",
-        "status": "stale",
+        "mode": "market",
+        "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
-        "asOf": "2026-09-01",
-        "updatedAt": "2026-11-30T23:37:41Z",
+        "asOf": "2026-10-01",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "monthly",
-        "note": "本轮请求失败，沿用上一份逐条有效值。"
+        "note": "涵盖能源与非能源初级商品的加权指数，是指数点位而不是任何单一商品价格"
       }
     },
     {
@@ -658,19 +651,19 @@
       "group": "index",
       "unit": "指数 2016=100",
       "note": "原油、天然气与煤炭的加权指数",
-      "price": 256.940357,
-      "changePct": 19.24,
-      "previousAsOf": "2026-08-01",
+      "price": 269.880474,
+      "changePct": 5.2,
+      "previousAsOf": "2026-09-01",
       "frequency": "monthly",
-      "stale": true,
+      "stale": false,
       "dataMeta": {
-        "mode": "fallback",
-        "status": "stale",
+        "mode": "market",
+        "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
-        "asOf": "2026-09-01",
-        "updatedAt": "2026-11-30T23:37:41Z",
+        "asOf": "2026-10-01",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "monthly",
-        "note": "本轮请求失败，沿用上一份逐条有效值。"
+        "note": "原油、天然气与煤炭的加权指数"
       }
     },
     {
@@ -679,19 +672,19 @@
       "group": "index",
       "unit": "指数 2016=100",
       "note": "基本金属与铁矿石的加权指数",
-      "price": 237.73272,
-      "changePct": 1.7,
-      "previousAsOf": "2026-08-01",
+      "price": 231.398325,
+      "changePct": -2.63,
+      "previousAsOf": "2026-09-01",
       "frequency": "monthly",
-      "stale": true,
+      "stale": false,
       "dataMeta": {
-        "mode": "fallback",
-        "status": "stale",
+        "mode": "market",
+        "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
-        "asOf": "2026-09-01",
-        "updatedAt": "2026-11-30T23:37:41Z",
+        "asOf": "2026-10-01",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "monthly",
-        "note": "本轮请求失败，沿用上一份逐条有效值。"
+        "note": "基本金属与铁矿石的加权指数"
       }
     },
     {
@@ -700,19 +693,19 @@
       "group": "index",
       "unit": "指数 2016=100",
       "note": "谷物、植物油、肉类与海产的加权指数",
-      "price": 137.107815,
-      "changePct": 0.83,
-      "previousAsOf": "2026-08-01",
+      "price": 138.708098,
+      "changePct": -1.52,
+      "previousAsOf": "2026-09-01",
       "frequency": "monthly",
-      "stale": true,
+      "stale": false,
       "dataMeta": {
-        "mode": "fallback",
-        "status": "stale",
+        "mode": "market",
+        "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
-        "asOf": "2026-09-01",
-        "updatedAt": "2026-11-30T23:37:41Z",
+        "asOf": "2026-10-01",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "monthly",
-        "note": "本轮请求失败，沿用上一份逐条有效值。"
+        "note": "谷物、植物油、肉类与海产的加权指数"
       }
     },
     {
@@ -721,29 +714,29 @@
       "group": "index",
       "unit": "指数 2016=100",
       "note": "木材、棉花、羊毛与橡胶的加权指数",
-      "price": 120.679241,
-      "changePct": 0.21,
-      "previousAsOf": "2026-08-01",
+      "price": 117.781681,
+      "changePct": -1.05,
+      "previousAsOf": "2026-09-01",
       "frequency": "monthly",
-      "stale": true,
+      "stale": false,
       "dataMeta": {
-        "mode": "fallback",
-        "status": "stale",
+        "mode": "market",
+        "status": "ok",
         "source": "FRED / IMF Primary Commodity Prices",
-        "asOf": "2026-09-01",
-        "updatedAt": "2026-11-30T23:37:41Z",
+        "asOf": "2026-10-01",
+        "updatedAt": "2026-12-04T08:32:01Z",
         "frequency": "monthly",
-        "note": "本轮请求失败，沿用上一份逐条有效值。"
+        "note": "木材、棉花、羊毛与橡胶的加权指数"
       }
     }
   ],
   "dataQuality": {
     "contractVersion": 1,
-    "status": "partial",
+    "status": "ok",
     "total": 36,
     "counts": {
-      "market": 24,
-      "fallback": 12,
+      "market": 36,
+      "fallback": 0,
       "estimate": 0,
       "unknown": 0,
       "unavailable": 0
