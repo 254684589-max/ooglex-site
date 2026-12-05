@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-04T08:34:40Z",
-  "asOf": "2026-12-01",
+  "updatedAt": "2026-12-05T00:09:30Z",
+  "asOf": "2026-12-02",
   "source": "U.S. Office of Financial Research (OFR)",
   "fsi": {
-    "value": -1.75,
-    "change": -0.09,
-    "yearAgo": -2.47,
+    "value": -1.78,
+    "change": -0.04,
+    "yearAgo": -2.4,
     "regions": {
-      "us": -0.96,
-      "oae": -0.33,
+      "us": -0.89,
+      "oae": -0.43,
       "em": -0.46
     },
     "categories": [
       {
         "name": "信用",
-        "value": -0.8
+        "value": -0.83
       },
       {
         "name": "股票估值",
@@ -22,7 +22,7 @@
       },
       {
         "name": "融资",
-        "value": -0.16
+        "value": -0.06
       },
       {
         "name": "避险资产",
@@ -30,11 +30,10 @@
       },
       {
         "name": "波动率",
-        "value": -0.1
+        "value": -0.2
       }
     ],
     "spark": [
-      -2.456,
       -2.494,
       -2.534,
       -2.386,
@@ -293,23 +292,24 @@
       -1.126,
       -1.426,
       -1.659,
-      -1.747
+      -1.747,
+      -1.783
     ],
-    "asOf": "2026-12-01",
+    "asOf": "2026-12-02",
     "url": "https://www.financialresearch.gov/financial-stress-index/"
   },
   "funding": {
-    "asOf": "2026-12-02",
+    "asOf": "2026-12-03",
     "url": "https://www.financialresearch.gov/short-term-funding-monitor/",
     "sofr": {
-      "value": 3.99,
-      "change": -0.03
+      "value": 3.93,
+      "change": -0.06
     },
     "effr": {
       "value": 3.89,
       "change": 0.0
     },
-    "sofrVol": 3.31
+    "sofrVol": 3.298
   },
   "mmf": {
     "total": 8.473,
