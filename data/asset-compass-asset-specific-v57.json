@@ -2,39 +2,27 @@
   "schema_version": 1,
   "report_type": "asset_compass_v57_authentic_asset_specific_source_research",
   "status": "research_only_no_model_promotion",
-  "generated_at": "2026-11-28T10:43:20.946172+00:00",
+  "generated_at": "2026-12-05T11:00:11.338077+00:00",
   "sources": {
     "cftc_gold": {
       "reference_count": 104,
-      "reference_mean": 29.483966,
-      "reference_std": 4.873236,
-      "research_z_score": -0.870636,
-      "research_normalized_tanh": -0.409756,
+      "reference_mean": 29.326306,
+      "reference_std": 4.821297,
+      "research_z_score": -0.60906,
+      "research_normalized_tanh": -0.295453,
       "independently_calibrated": false,
       "series_id": "CFTC_COMEX_GOLD_MANAGED_MONEY_FUTURES_ONLY",
       "source_url": "https://publicreporting.cftc.gov/resource/72hh-3qpy.json?%24where=cftc_contract_market_code%3D%27088691%27&%24order=report_date_as_yyyy_mm_dd%20DESC&%24limit=350",
       "series_home": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
       "source_owner": "Commodity Futures Trading Commission",
-      "source_sha256": "244ac7e05f36f95768ef8eeae74318a9f7979dacecea7f7aa98d38078e34dceb",
-      "latest_observation_date": "2026-11-17",
-      "latest_managed_money_net_contracts": 102942,
-      "latest_managed_money_net_percent_oi": 25.241152,
-      "latest_open_interest_contracts": 407834,
-      "age_calendar_days": 11,
+      "source_sha256": "8b94b2c318183477ff09c6278f9271c53d1ec77c53feeb57ef00da2b2b449be4",
+      "latest_observation_date": "2026-12-01",
+      "latest_managed_money_net_contracts": 92294,
+      "latest_managed_money_net_percent_oi": 26.389846,
+      "latest_open_interest_contracts": 349733,
+      "age_calendar_days": 4,
       "fresh_for_research": true,
       "recent_observations": [
-        {
-          "date": "2024-10-15",
-          "managed_money_net_contracts": 199421,
-          "managed_money_net_pct_open_interest": 36.845752,
-          "open_interest_contracts": 541232
-        },
-        {
-          "date": "2024-10-22",
-          "managed_money_net_contracts": 205160,
-          "managed_money_net_pct_open_interest": 35.757111,
-          "open_interest_contracts": 573760
-        },
         {
           "date": "2024-10-29",
           "managed_money_net_contracts": 195173,
@@ -682,6 +670,18 @@
           "managed_money_net_contracts": 102942,
           "managed_money_net_pct_open_interest": 25.241152,
           "open_interest_contracts": 407834
+        },
+        {
+          "date": "2026-11-24",
+          "managed_money_net_contracts": 101411,
+          "managed_money_net_pct_open_interest": 27.14696,
+          "open_interest_contracts": 373563
+        },
+        {
+          "date": "2026-12-01",
+          "managed_money_net_contracts": 92294,
+          "managed_money_net_pct_open_interest": 26.389846,
+          "open_interest_contracts": 349733
         }
       ],
       "observation_count": 350,
@@ -709,11 +709,11 @@
       "source_combines_legacy_and_updated_v2": true,
       "series_home": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/",
       "source_owner": "U.S. Department of the Treasury (FiscalData)",
-      "source_sha256": "04b0548399ba0da08fcab6748af743881dc9561f51444f2bdfdf878f9267fbf7",
+      "source_sha256": "80c0ef161cb222aa08e2003f91b10d7a5cd537a97f9038cb4be15b1050d7da71",
       "latest_auction_date": "2026-11-12",
       "latest_auction_cusip": "912810UY2",
       "latest_bid_to_cover_ratio": 2.36,
-      "age_calendar_days": 16,
+      "age_calendar_days": 23,
       "fresh_for_research": true,
       "recent_auctions": [
         {

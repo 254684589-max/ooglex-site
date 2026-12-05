@@ -2,19 +2,19 @@
   "schema_version": 1,
   "report_type": "asset_compass_v57_descriptive_source_overlap_audit",
   "status": "research_only_no_predictive_certification",
-  "generated_at": "2026-11-28T10:43:21.044745+00:00",
+  "generated_at": "2026-12-05T11:00:11.467646+00:00",
   "inputs_sha256": {
-    "v57_gold_treasury": "28ecdb2e4fe691f3558e477108b698c8fc2f304e7a20d98d49aa504349f590a8",
+    "v57_gold_treasury": "5ff61717d9296c97a9bda90f2d2943b7b5794c4987b9b95a0dee9c146e55d61e",
     "v56_nfci": "cbea7b031b54aeb3a7a87a962ad393f094083650b87f517a3e06b69f47ba9291",
-    "treasury_daily": "d690b891730244060c67348cc81f99aa093e2704b75a8e92093ed8423a022d68"
+    "treasury_daily": "ef68ecafe410be683bb76d001df70c699969e8f6e5704a60f2cf2a68f771f4ac"
   },
   "results": {
     "gold_positioning_vs_10y_real_yield": {
       "aligned_weekly_observations": 110,
-      "aligned_first_date": "2024-10-15",
-      "aligned_last_date": "2026-11-17",
+      "aligned_first_date": "2024-10-29",
+      "aligned_last_date": "2026-12-01",
       "treasury_series": "real10y",
-      "contemporaneous_pearson_latest_revised": 0.173844,
+      "contemporaneous_pearson_latest_revised": 0.168537,
       "causal_predictive_independence_qualified": false,
       "historical_available_at_verified": false,
       "oos_predictive_significance_tested": false
