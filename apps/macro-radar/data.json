@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-05T22:47:03Z",
-  "asOf": "2026-12-05",
-  "asOfSh": "2026-12-06 06:47",
+  "updatedAt": "2026-12-06T21:27:44Z",
+  "asOf": "2026-12-06",
+  "asOfSh": "2026-12-07 05:27",
   "live": true,
   "source": "FRED · EIA · Yahoo Finance · 交易所行情",
   "regime": {
@@ -270,7 +270,7 @@
       "key": "growth",
       "en": "GROWTH",
       "zh": "增长动能",
-      "score": 47,
+      "score": 48,
       "status": "neutral",
       "statusZh": "中性",
       "desc": "增长动能综合：铜金比 · 半导体/大盘(SOX) · 周期/防御(XLY/XLP)",
@@ -472,7 +472,7 @@
           "val": "4.00%",
           "chg": "+0bp",
           "tone": "flat",
-          "asOf": "2026-12-05",
+          "asOf": "2026-12-06",
           "name": "联邦基金目标上限",
           "id": "DFEDTARU"
         },
@@ -480,7 +480,7 @@
           "val": "3.75%",
           "chg": "+0bp",
           "tone": "flat",
-          "asOf": "2026-12-05",
+          "asOf": "2026-12-06",
           "name": "联邦基金目标下限",
           "id": "DFEDTARL"
         },
@@ -551,8 +551,8 @@
           "changeBps": 1,
           "asOf": "2026-12-03",
           "previousAsOf": "2026-12-02",
-          "updatedAt": "2026-12-05T22:47:03Z",
-          "lastAttemptAt": "2026-12-05T22:47:03Z",
+          "updatedAt": "2026-12-06T21:27:44Z",
+          "lastAttemptAt": "2026-12-06T21:27:44Z",
           "source": {
             "name": "FRED / Federal Reserve H.15",
             "url": "https://fred.stlouisfed.org/series/DGS10",
@@ -761,24 +761,24 @@
         {
           "name": "铜/金 ×1000 (工业 vs 避险)",
           "id": "",
-          "val": "1.47",
-          "chg": "-1.0%",
-          "asOf": "2026-12-04",
-          "tone": "down"
-        },
-        {
-          "name": "金/银",
-          "id": "",
-          "val": "82.8",
-          "chg": "+0.9%",
+          "val": "1.49",
+          "chg": "+0.3%",
           "asOf": "2026-12-04",
           "tone": "up"
         },
         {
+          "name": "金/银",
+          "id": "",
+          "val": "82.0",
+          "chg": "-0.1%",
+          "asOf": "2026-12-04",
+          "tone": "down"
+        },
+        {
           "name": "油/铜",
           "id": "",
-          "val": "14.91",
-          "chg": "-0.7%",
+          "val": "14.70",
+          "chg": "-2.1%",
           "asOf": "2026-12-04",
           "tone": "down"
         },
@@ -900,8 +900,8 @@
       "changePct": -0.0929063990188772,
       "asOf": "2026-11-27",
       "previousAsOf": "2026-11-25",
-      "updatedAt": "2026-12-05T22:47:03Z",
-      "lastAttemptAt": "2026-12-05T22:47:03Z",
+      "updatedAt": "2026-12-06T21:27:44Z",
+      "lastAttemptAt": "2026-12-06T21:27:44Z",
       "source": {
         "name": "FRED / Federal Reserve H.10",
         "url": "https://fred.stlouisfed.org/series/DTWEXBGS",
@@ -955,8 +955,8 @@
       "changePct": 4.772260480850554,
       "asOf": "2026-12-01",
       "previousAsOf": "2026-11-30",
-      "updatedAt": "2026-12-05T22:47:03Z",
-      "lastAttemptAt": "2026-12-05T22:47:03Z",
+      "updatedAt": "2026-12-06T21:27:44Z",
+      "lastAttemptAt": "2026-12-06T21:27:44Z",
       "source": {
         "name": "U.S. EIA / Cushing WTI Spot",
         "url": "https://www.eia.gov/dnav/pet/hist/rwtcd.htm",
