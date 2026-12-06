@@ -1,39 +1,38 @@
 {
   "contractVersion": 1,
   "dataset": "whats-latest",
-  "generatedAt": "2026-12-06T07:25:51Z",
-  "status": "degraded",
+  "generatedAt": "2026-12-06T20:26:55Z",
+  "status": "healthy",
   "historyStatus": "tracked",
-  "lastAttemptAt": "2026-12-06T07:25:51Z",
-  "lastSuccessfulAt": "2026-12-06T07:25:51Z",
+  "lastAttemptAt": "2026-12-06T20:26:55Z",
+  "lastSuccessfulAt": "2026-12-06T20:26:55Z",
   "consecutiveFailures": 0,
-  "publishedSnapshotAt": "2026-12-06T07:25:51Z",
+  "publishedSnapshotAt": "2026-12-06T20:26:55Z",
   "snapshotPreserved": false,
   "failureReason": null,
   "coverage": {
     "expectedComponents": 7,
     "publishedComponents": 7,
-    "refreshedComponents": 5,
-    "fallbackComponents": 2,
+    "refreshedComponents": 7,
+    "fallbackComponents": 0,
     "unavailableComponents": 0,
     "unknownComponents": 0,
     "publishedCoveragePct": 100.0,
-    "freshCoveragePct": 71.43
+    "freshCoveragePct": 100.0
   },
   "attempt": {
-    "status": "partial",
+    "status": "success",
     "published": true,
     "refreshedComponents": [
       "politics-news",
       "world-news",
       "markets-news",
+      "tech-news",
+      "law-news",
       "risk-news",
       "market-quotes"
     ],
-    "fallbackComponents": [
-      "tech-news",
-      "law-news"
-    ],
+    "fallbackComponents": [],
     "unavailableComponents": [],
     "unknownComponents": []
   },
@@ -47,8 +46,8 @@
       "status": "healthy",
       "mode": "fresh",
       "published": true,
-      "lastAttemptAt": "2026-12-06T07:25:51Z",
-      "lastSuccessAt": "2026-12-06T07:25:51Z"
+      "lastAttemptAt": "2026-12-06T20:26:55Z",
+      "lastSuccessAt": "2026-12-06T20:26:55Z"
     },
     {
       "id": "world-news",
@@ -59,8 +58,8 @@
       "status": "healthy",
       "mode": "fresh",
       "published": true,
-      "lastAttemptAt": "2026-12-06T07:25:51Z",
-      "lastSuccessAt": "2026-12-06T07:25:51Z"
+      "lastAttemptAt": "2026-12-06T20:26:55Z",
+      "lastSuccessAt": "2026-12-06T20:26:55Z"
     },
     {
       "id": "markets-news",
@@ -71,8 +70,8 @@
       "status": "healthy",
       "mode": "fresh",
       "published": true,
-      "lastAttemptAt": "2026-12-06T07:25:51Z",
-      "lastSuccessAt": "2026-12-06T07:25:51Z"
+      "lastAttemptAt": "2026-12-06T20:26:55Z",
+      "lastSuccessAt": "2026-12-06T20:26:55Z"
     },
     {
       "id": "tech-news",
@@ -80,11 +79,11 @@
       "role": "secondary",
       "frequency": "intraday",
       "requiredForTerminal": false,
-      "status": "degraded",
-      "mode": "fallback",
+      "status": "healthy",
+      "mode": "fresh",
       "published": true,
-      "lastAttemptAt": "2026-12-06T07:25:51Z",
-      "lastSuccessAt": "2026-12-05T20:25:06Z"
+      "lastAttemptAt": "2026-12-06T20:26:55Z",
+      "lastSuccessAt": "2026-12-06T20:26:55Z"
     },
     {
       "id": "law-news",
@@ -92,11 +91,11 @@
       "role": "secondary",
       "frequency": "intraday",
       "requiredForTerminal": false,
-      "status": "degraded",
-      "mode": "fallback",
+      "status": "healthy",
+      "mode": "fresh",
       "published": true,
-      "lastAttemptAt": "2026-12-06T07:25:51Z",
-      "lastSuccessAt": "2026-12-05T20:25:06Z"
+      "lastAttemptAt": "2026-12-06T20:26:55Z",
+      "lastSuccessAt": "2026-12-06T20:26:55Z"
     },
     {
       "id": "risk-news",
@@ -107,8 +106,8 @@
       "status": "healthy",
       "mode": "fresh",
       "published": true,
-      "lastAttemptAt": "2026-12-06T07:25:51Z",
-      "lastSuccessAt": "2026-12-06T07:25:51Z"
+      "lastAttemptAt": "2026-12-06T20:26:55Z",
+      "lastSuccessAt": "2026-12-06T20:26:55Z"
     },
     {
       "id": "market-quotes",
@@ -119,8 +118,8 @@
       "status": "healthy",
       "mode": "fresh",
       "published": true,
-      "lastAttemptAt": "2026-12-06T07:25:51Z",
-      "lastSuccessAt": "2026-12-06T07:25:51Z"
+      "lastAttemptAt": "2026-12-06T20:26:55Z",
+      "lastSuccessAt": "2026-12-06T20:26:55Z"
     }
   ],
   "policy": {
