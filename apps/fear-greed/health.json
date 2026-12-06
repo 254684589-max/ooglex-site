@@ -1,13 +1,13 @@
 {
   "contractVersion": 1,
   "dataset": "fear-greed",
-  "generatedAt": "2026-12-05T22:48:39Z",
+  "generatedAt": "2026-12-06T21:29:20Z",
   "status": "healthy",
   "historyStatus": "tracked",
-  "lastAttemptAt": "2026-12-05T22:48:39Z",
-  "lastSuccessfulAt": "2026-12-05T22:48:39Z",
+  "lastAttemptAt": "2026-12-06T21:29:20Z",
+  "lastSuccessfulAt": "2026-12-06T21:29:20Z",
   "consecutiveFailures": 0,
-  "publishedSnapshotAt": "2026-12-05T22:48:39Z",
+  "publishedSnapshotAt": "2026-12-06T21:29:20Z",
   "snapshotPreserved": false,
   "failureReason": null,
   "coverage": {
@@ -40,8 +40,8 @@
       "status": "healthy",
       "mode": "fresh",
       "published": true,
-      "lastAttemptAt": "2026-12-05T22:48:39Z",
-      "lastSuccessAt": "2026-12-05T22:48:39Z"
+      "lastAttemptAt": "2026-12-06T21:29:20Z",
+      "lastSuccessAt": "2026-12-06T21:29:20Z"
     }
   ],
   "policy": {
