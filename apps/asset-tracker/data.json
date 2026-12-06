@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-05T22:47:17Z",
-  "asOf": "2026-12-05",
+  "updatedAt": "2026-12-06T21:28:01Z",
+  "asOf": "2026-12-06",
   "frequency": "daily",
   "status": "partial",
   "defaultPeriod": "ytd",
@@ -69,7 +69,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -91,7 +91,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -113,7 +113,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -135,7 +135,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -157,7 +157,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -179,7 +179,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily",
         "note": "以人民币沪深300ETF价格收益率代理；可能存在跟踪误差、分红与费用差异。"
       },
@@ -198,21 +198,21 @@
       "name": "新西兰NZ50",
       "category": "equity",
       "symbol": "^NZ50",
-      "price": 14125.04,
+      "price": 14004.1504,
       "returns": {
-        "d1": 0.0,
-        "w1": 1.54,
-        "m1": 1.52,
-        "ytd": 4.26,
-        "y1": 4.92
+        "d1": -0.86,
+        "w1": 0.41,
+        "m1": 0.04,
+        "ytd": 3.36,
+        "y1": 3.67
       },
       "stale": false,
       "dataMeta": {
         "mode": "market",
         "status": "ok",
         "source": "Yahoo Finance",
-        "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "asOf": "2026-12-06",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -234,7 +234,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -256,7 +256,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -278,7 +278,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily",
         "note": "以人民币中证500ETF价格收益率代理；可能存在跟踪误差、分红与费用差异。"
       },
@@ -311,7 +311,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -333,7 +333,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -355,7 +355,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -377,7 +377,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -399,7 +399,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -421,7 +421,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -443,7 +443,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -465,7 +465,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -487,7 +487,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -509,7 +509,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -531,7 +531,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -553,7 +553,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -575,7 +575,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -597,7 +597,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -619,7 +619,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -641,7 +641,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -663,7 +663,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -685,7 +685,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -707,7 +707,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -729,7 +729,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily",
         "note": "以波兰 ETF（美元计）代理，含汇率影响"
       },
@@ -753,7 +753,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily",
         "note": "以泰国 ETF（美元计）代理，含汇率影响"
       },
@@ -777,7 +777,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -799,7 +799,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily",
         "note": "以菲律宾 ETF（美元计）代理，含汇率影响"
       },
@@ -823,7 +823,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily",
         "note": "以智利 ETF（美元计）代理，含汇率影响"
       },
@@ -847,7 +847,7 @@
         "status": "error",
         "source": "Yahoo Finance",
         "asOf": null,
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily",
         "note": "本轮所有候选代码均未返回有效行情。"
       }
@@ -870,7 +870,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -892,7 +892,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily",
         "note": "以恒生科技指数 ETF（港元计）代理"
       },
@@ -917,7 +917,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -939,7 +939,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -961,7 +961,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -983,7 +983,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1005,7 +1005,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1027,7 +1027,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1049,7 +1049,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1071,7 +1071,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1093,7 +1093,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1115,7 +1115,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1137,7 +1137,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1159,7 +1159,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1181,7 +1181,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1203,7 +1203,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1225,7 +1225,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1247,7 +1247,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1269,7 +1269,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1291,7 +1291,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1313,7 +1313,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1335,7 +1335,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1357,7 +1357,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1379,7 +1379,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1401,7 +1401,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1446,7 +1446,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1468,7 +1468,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1490,7 +1490,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1504,7 +1504,7 @@
         "w1": 3.95,
         "m1": -7.11,
         "ytd": -12.85,
-        "y1": -10.83
+        "y1": -10.3
       },
       "stale": false,
       "dataMeta": {
@@ -1512,7 +1512,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1520,13 +1520,13 @@
       "name": "COMEX白银",
       "category": "commodity",
       "symbol": "SI=F",
-      "price": 45.683,
+      "price": 46.123,
       "returns": {
-        "d1": -0.53,
-        "w1": 5.83,
-        "m1": -12.35,
-        "ytd": -34.86,
-        "y1": -21.81
+        "d1": 0.43,
+        "w1": 6.85,
+        "m1": -11.51,
+        "ytd": -34.24,
+        "y1": -20.17
       },
       "stale": false,
       "dataMeta": {
@@ -1534,7 +1534,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1543,13 +1543,13 @@
       "category": "commodity",
       "note": "以期货铝代理 LME 铝",
       "symbol": "ALI=F",
-      "price": 2929.25,
+      "price": 2879.25,
       "returns": {
-        "d1": -0.14,
-        "w1": 3.79,
-        "m1": -9.97,
-        "ytd": 0.79,
-        "y1": 2.39
+        "d1": -1.85,
+        "w1": 2.02,
+        "m1": -11.51,
+        "ytd": -0.93,
+        "y1": 1.48
       },
       "stale": false,
       "dataMeta": {
@@ -1557,7 +1557,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1566,13 +1566,13 @@
       "category": "commodity",
       "note": "以 COMEX 铜代理 LME 铜",
       "symbol": "HG=F",
-      "price": 5.578,
+      "price": 5.6555,
       "returns": {
-        "d1": -0.71,
-        "w1": 1.11,
-        "m1": -12.88,
-        "ytd": -0.92,
-        "y1": 3.64
+        "d1": 0.67,
+        "w1": 2.51,
+        "m1": -11.67,
+        "ytd": 0.45,
+        "y1": 5.42
       },
       "stale": false,
       "dataMeta": {
@@ -1580,7 +1580,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1594,7 +1594,7 @@
         "w1": 0.08,
         "m1": -5.64,
         "ytd": 44.81,
-        "y1": 38.4
+        "y1": 41.22
       },
       "stale": false,
       "dataMeta": {
@@ -1602,7 +1602,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1616,7 +1616,7 @@
         "w1": -3.99,
         "m1": -3.16,
         "ytd": 50.58,
-        "y1": 43.73
+        "y1": 46.63
       },
       "stale": false,
       "dataMeta": {
@@ -1624,7 +1624,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1638,7 +1638,7 @@
         "w1": 2.66,
         "m1": 21.12,
         "ytd": -2.77,
-        "y1": -32.24
+        "y1": -27.04
       },
       "stale": false,
       "dataMeta": {
@@ -1646,7 +1646,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1654,13 +1654,13 @@
       "name": "NYMEX铂金",
       "category": "commodity",
       "symbol": "PL=F",
-      "price": 1351.1,
+      "price": 1349.6,
       "returns": {
-        "d1": -0.27,
-        "w1": 2.83,
-        "m1": -9.99,
-        "ytd": -33.59,
-        "y1": -18.36
+        "d1": -0.38,
+        "w1": 2.72,
+        "m1": -10.09,
+        "ytd": -33.66,
+        "y1": -18.45
       },
       "stale": false,
       "dataMeta": {
@@ -1668,7 +1668,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1676,13 +1676,13 @@
       "name": "NYMEX钯金",
       "category": "commodity",
       "symbol": "PA=F",
-      "price": 956.3,
+      "price": 967.0,
       "returns": {
-        "d1": 1.45,
-        "w1": 8.82,
-        "m1": -4.35,
-        "ytd": -41.3,
-        "y1": -35.05
+        "d1": 2.59,
+        "w1": 10.04,
+        "m1": -3.28,
+        "ytd": -40.65,
+        "y1": -34.82
       },
       "stale": false,
       "dataMeta": {
@@ -1690,7 +1690,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1698,13 +1698,13 @@
       "name": "CBOT小麦",
       "category": "commodity",
       "symbol": "ZW=F",
-      "price": 557.5,
+      "price": 584.5,
       "returns": {
-        "d1": -0.71,
-        "w1": -1.59,
-        "m1": -6.85,
-        "ytd": 9.96,
-        "y1": 3.72
+        "d1": 4.1,
+        "w1": 3.18,
+        "m1": -2.34,
+        "ytd": 15.29,
+        "y1": 9.05
       },
       "stale": false,
       "dataMeta": {
@@ -1712,7 +1712,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1720,13 +1720,13 @@
       "name": "CBOT玉米",
       "category": "commodity",
       "symbol": "ZC=F",
-      "price": 444.5,
+      "price": 460.25,
       "returns": {
-        "d1": -1.22,
-        "w1": -0.5,
-        "m1": 0.06,
-        "ytd": 0.97,
-        "y1": 1.77
+        "d1": 2.28,
+        "w1": 3.02,
+        "m1": 3.6,
+        "ytd": 4.54,
+        "y1": 5.5
       },
       "stale": false,
       "dataMeta": {
@@ -1734,7 +1734,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1748,7 +1748,7 @@
         "w1": -0.65,
         "m1": 5.43,
         "ytd": 22.08,
-        "y1": 13.82
+        "y1": 15.02
       },
       "stale": false,
       "dataMeta": {
@@ -1756,7 +1756,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1764,13 +1764,13 @@
       "name": "ICE咖啡",
       "category": "commodity",
       "symbol": "KC=F",
-      "price": 271.95,
+      "price": 275.0,
       "returns": {
-        "d1": -1.23,
-        "w1": -3.17,
-        "m1": -2.79,
-        "ytd": -22.02,
-        "y1": -33.06
+        "d1": -0.13,
+        "w1": -2.08,
+        "m1": -1.7,
+        "ytd": -21.15,
+        "y1": -30.56
       },
       "stale": false,
       "dataMeta": {
@@ -1778,7 +1778,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1786,13 +1786,13 @@
       "name": "ICE白糖",
       "category": "commodity",
       "symbol": "SB=F",
-      "price": 18.08,
+      "price": 18.04,
       "returns": {
-        "d1": -0.39,
-        "w1": -3.68,
-        "m1": -2.11,
-        "ytd": 20.45,
-        "y1": 22.16
+        "d1": -0.61,
+        "w1": -3.89,
+        "m1": -2.33,
+        "ytd": 20.19,
+        "y1": 21.73
       },
       "stale": false,
       "dataMeta": {
@@ -1800,7 +1800,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1814,7 +1814,7 @@
         "w1": 7.44,
         "m1": 11.51,
         "ytd": 35.52,
-        "y1": 40.19
+        "y1": 40.76
       },
       "stale": false,
       "dataMeta": {
@@ -1822,7 +1822,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1836,7 +1836,7 @@
         "w1": -6.85,
         "m1": -17.73,
         "ytd": 63.16,
-        "y1": 46.43
+        "y1": 50.55
       },
       "stale": false,
       "dataMeta": {
@@ -1844,7 +1844,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1858,7 +1858,7 @@
         "w1": 0.84,
         "m1": -9.68,
         "ytd": 44.51,
-        "y1": 34.37
+        "y1": 37.06
       },
       "stale": false,
       "dataMeta": {
@@ -1866,7 +1866,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1874,13 +1874,13 @@
       "name": "ICE可可",
       "category": "commodity",
       "symbol": "CC=F",
-      "price": 5318.0,
+      "price": 5305.0,
       "returns": {
-        "d1": 1.37,
-        "w1": -1.24,
-        "m1": -2.53,
-        "ytd": -12.32,
-        "y1": -5.76
+        "d1": 1.12,
+        "w1": -1.49,
+        "m1": -2.77,
+        "ytd": -12.53,
+        "y1": -6.07
       },
       "stale": false,
       "dataMeta": {
@@ -1888,7 +1888,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1896,13 +1896,13 @@
       "name": "ICE橙汁",
       "category": "commodity",
       "symbol": "OJ=F",
-      "price": 131.6,
+      "price": 132.1,
       "returns": {
-        "d1": -0.3,
-        "w1": 6.69,
-        "m1": 0.08,
-        "ytd": -35.87,
-        "y1": -9.68
+        "d1": 0.08,
+        "w1": 7.09,
+        "m1": 0.46,
+        "ytd": -35.62,
+        "y1": -13.72
       },
       "stale": false,
       "dataMeta": {
@@ -1910,7 +1910,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1918,13 +1918,13 @@
       "name": "CBOT燕麦",
       "category": "commodity",
       "symbol": "ZO=F",
-      "price": 363.75,
+      "price": 380.25,
       "returns": {
-        "d1": 0.07,
-        "w1": 4.53,
-        "m1": 8.18,
-        "ytd": 20.25,
-        "y1": 22.68
+        "d1": 4.61,
+        "w1": 9.27,
+        "m1": 13.09,
+        "ytd": 25.7,
+        "y1": 32.26
       },
       "stale": false,
       "dataMeta": {
@@ -1932,7 +1932,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1946,7 +1946,7 @@
         "w1": -0.05,
         "m1": 6.58,
         "ytd": 95.94,
-        "y1": 88.28
+        "y1": 85.31
       },
       "stale": false,
       "dataMeta": {
@@ -1954,7 +1954,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1962,13 +1962,13 @@
       "name": "CBOT豆油",
       "category": "commodity",
       "symbol": "ZL=F",
-      "price": 59.29,
+      "price": 59.38,
       "returns": {
-        "d1": -0.8,
-        "w1": 0.73,
-        "m1": -6.67,
-        "ytd": 23.34,
-        "y1": 15.44
+        "d1": -0.65,
+        "w1": 0.88,
+        "m1": -6.53,
+        "ytd": 23.53,
+        "y1": 16.66
       },
       "stale": false,
       "dataMeta": {
@@ -1976,7 +1976,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -1984,13 +1984,13 @@
       "name": "CBOT豆粕",
       "category": "commodity",
       "symbol": "ZM=F",
-      "price": 355.8,
+      "price": 350.1,
       "returns": {
-        "d1": -0.61,
-        "w1": -2.87,
-        "m1": 11.68,
-        "ytd": 20.81,
-        "y1": 16.77
+        "d1": -2.21,
+        "w1": -4.42,
+        "m1": 9.89,
+        "ytd": 18.88,
+        "y1": 15.32
       },
       "stale": false,
       "dataMeta": {
@@ -1998,7 +1998,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2006,13 +2006,13 @@
       "name": "CME活牛",
       "category": "commodity",
       "symbol": "LE=F",
-      "price": 218.55,
+      "price": 221.175,
       "returns": {
-        "d1": -1.02,
-        "w1": -2.59,
-        "m1": 0.25,
-        "ytd": -5.8,
-        "y1": -3.79
+        "d1": 0.17,
+        "w1": -1.42,
+        "m1": 1.46,
+        "ytd": -4.67,
+        "y1": -2.71
       },
       "stale": false,
       "dataMeta": {
@@ -2020,7 +2020,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2034,7 +2034,7 @@
         "w1": -2.2,
         "m1": -2.45,
         "ytd": -7.52,
-        "y1": -4.47
+        "y1": -3.5
       },
       "stale": false,
       "dataMeta": {
@@ -2042,7 +2042,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2050,13 +2050,13 @@
       "name": "CME瘦肉猪",
       "category": "commodity",
       "symbol": "HE=F",
-      "price": 54.15,
+      "price": 59.65,
       "returns": {
-        "d1": 2.17,
-        "w1": 6.23,
-        "m1": -5.91,
-        "ytd": -36.37,
-        "y1": -33.68
+        "d1": 12.55,
+        "w1": 17.02,
+        "m1": 3.65,
+        "ytd": -29.91,
+        "y1": -27.52
       },
       "stale": false,
       "dataMeta": {
@@ -2064,7 +2064,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2078,7 +2078,7 @@
         "w1": -2.62,
         "m1": 3.35,
         "ytd": 0.19,
-        "y1": 0.0
+        "y1": -1.37
       },
       "stale": false,
       "dataMeta": {
@@ -2086,7 +2086,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2095,13 +2095,13 @@
       "category": "commodity",
       "note": "堪萨斯硬红冬小麦期货，与CBOT软红冬小麦（ZW=F）是两个不同品种",
       "symbol": "KE=F",
-      "price": 608.25,
+      "price": 627.0,
       "returns": {
-        "d1": -1.14,
-        "w1": 0.04,
-        "m1": -3.87,
-        "ytd": 18.16,
-        "y1": 16.24
+        "d1": 1.91,
+        "w1": 3.12,
+        "m1": -0.91,
+        "ytd": 21.81,
+        "y1": 20.35
       },
       "stale": false,
       "dataMeta": {
@@ -2109,7 +2109,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2132,7 +2132,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2155,7 +2155,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2178,7 +2178,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2193,7 +2193,7 @@
         "w1": -3.6,
         "m1": -8.95,
         "ytd": 184.8,
-        "y1": 194.15
+        "y1": 198.47
       },
       "stale": false,
       "dataMeta": {
@@ -2201,7 +2201,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2210,13 +2210,13 @@
       "category": "commodity",
       "note": "美国中西部热轧卷板钢期货，钢材基准合约",
       "symbol": "HRC=F",
-      "price": 1418.0,
+      "price": 1458.0,
       "returns": {
-        "d1": 0.07,
-        "w1": 0.78,
-        "m1": 4.65,
-        "ytd": 51.66,
-        "y1": 56.17
+        "d1": 2.89,
+        "w1": 3.62,
+        "m1": 7.6,
+        "ytd": 55.94,
+        "y1": 60.57
       },
       "stale": false,
       "dataMeta": {
@@ -2224,7 +2224,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2233,13 +2233,13 @@
       "category": "commodity",
       "note": "三类牛奶期货，乳制品定价基准",
       "symbol": "DC=F",
-      "price": 17.16,
+      "price": 16.82,
       "returns": {
-        "d1": 0.65,
-        "w1": -3.43,
-        "m1": -3.87,
-        "ytd": 12.75,
-        "y1": 7.12
+        "d1": -1.35,
+        "w1": -5.35,
+        "m1": -5.77,
+        "ytd": 10.51,
+        "y1": 5.52
       },
       "stale": false,
       "dataMeta": {
@@ -2247,7 +2247,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2256,13 +2256,13 @@
       "category": "commodity",
       "note": "现金结算奶酪期货",
       "symbol": "CSC=F",
-      "price": 1.604,
+      "price": 1.576,
       "returns": {
-        "d1": 0.5,
-        "w1": -4.24,
-        "m1": -4.58,
-        "ytd": 10.77,
-        "y1": 4.5
+        "d1": -1.25,
+        "w1": -5.91,
+        "m1": -6.25,
+        "ytd": 8.84,
+        "y1": 3.41
       },
       "stale": false,
       "dataMeta": {
@@ -2270,7 +2270,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2293,7 +2293,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2315,7 +2315,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2329,7 +2329,7 @@
         "w1": 0.86,
         "m1": 3.34,
         "ytd": 6.74,
-        "y1": 5.97
+        "y1": 5.86
       },
       "stale": false,
       "dataMeta": {
@@ -2337,7 +2337,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2345,21 +2345,21 @@
       "name": "美元兑人民币",
       "category": "fx",
       "symbol": "USDCNY=X",
-      "price": 6.6548,
+      "price": 6.6696,
       "returns": {
-        "d1": -0.08,
-        "w1": -0.14,
-        "m1": -0.27,
-        "ytd": -4.88,
-        "y1": -5.79
+        "d1": 0.14,
+        "w1": 0.08,
+        "m1": -0.28,
+        "ytd": -4.67,
+        "y1": -5.58
       },
       "stale": false,
       "dataMeta": {
         "mode": "market",
         "status": "ok",
         "source": "Yahoo Finance",
-        "asOf": "2026-12-05",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "asOf": "2026-12-06",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2367,21 +2367,21 @@
       "name": "英镑兑美元",
       "category": "fx",
       "symbol": "GBPUSD=X",
-      "price": 1.2988,
+      "price": 1.2984,
       "returns": {
-        "d1": 0.17,
-        "w1": -0.91,
-        "m1": -3.63,
-        "ytd": -3.56,
-        "y1": -2.71
+        "d1": 0.14,
+        "w1": -0.94,
+        "m1": -3.51,
+        "ytd": -3.59,
+        "y1": -2.73
       },
       "stale": false,
       "dataMeta": {
         "mode": "market",
         "status": "ok",
         "source": "Yahoo Finance",
-        "asOf": "2026-12-05",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "asOf": "2026-12-06",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2389,21 +2389,21 @@
       "name": "欧元兑美元",
       "category": "fx",
       "symbol": "EURUSD=X",
-      "price": 1.0813,
+      "price": 1.0824,
       "returns": {
-        "d1": -0.29,
-        "w1": -1.45,
-        "m1": -3.52,
-        "ytd": -7.95,
-        "y1": -7.32
+        "d1": 0.1,
+        "w1": -1.35,
+        "m1": -3.6,
+        "ytd": -7.86,
+        "y1": -7.23
       },
       "stale": false,
       "dataMeta": {
         "mode": "market",
         "status": "ok",
         "source": "Yahoo Finance",
-        "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "asOf": "2026-12-06",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2411,21 +2411,21 @@
       "name": "澳元兑美元",
       "category": "fx",
       "symbol": "AUDUSD=X",
-      "price": 0.6586,
+      "price": 0.6588,
       "returns": {
-        "d1": -0.52,
-        "w1": -0.75,
-        "m1": -5.97,
-        "ytd": -1.67,
-        "y1": -0.29
+        "d1": -0.5,
+        "w1": -0.73,
+        "m1": -4.96,
+        "ytd": -1.65,
+        "y1": -0.26
       },
       "stale": false,
       "dataMeta": {
         "mode": "market",
         "status": "ok",
         "source": "Yahoo Finance",
-        "asOf": "2026-12-05",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "asOf": "2026-12-06",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2433,21 +2433,21 @@
       "name": "美元兑加元",
       "category": "fx",
       "symbol": "USDCAD=X",
-      "price": 1.4234,
+      "price": 1.4222,
       "returns": {
-        "d1": -0.27,
-        "w1": -0.08,
-        "m1": 1.88,
-        "ytd": 3.94,
-        "y1": 2.01
+        "d1": -0.36,
+        "w1": -0.16,
+        "m1": 1.46,
+        "ytd": 3.85,
+        "y1": 1.93
       },
       "stale": false,
       "dataMeta": {
         "mode": "market",
         "status": "ok",
         "source": "Yahoo Finance",
-        "asOf": "2026-12-05",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "asOf": "2026-12-06",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2469,7 +2469,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2477,21 +2477,21 @@
       "name": "纽元兑美元",
       "category": "fx",
       "symbol": "NZDUSD=X",
-      "price": 0.5381,
+      "price": 0.538,
       "returns": {
-        "d1": -0.15,
-        "w1": -1.64,
-        "m1": -4.33,
-        "ytd": -7.09,
-        "y1": -6.81
+        "d1": -0.17,
+        "w1": -1.65,
+        "m1": -3.85,
+        "ytd": -7.1,
+        "y1": -6.82
       },
       "stale": false,
       "dataMeta": {
         "mode": "market",
         "status": "ok",
         "source": "Yahoo Finance",
-        "asOf": "2026-12-05",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "asOf": "2026-12-06",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2499,21 +2499,21 @@
       "name": "美元兑韩元",
       "category": "fx",
       "symbol": "USDKRW=X",
-      "price": 1322.7,
+      "price": 1318.08,
       "returns": {
-        "d1": 0.48,
-        "w1": -1.55,
-        "m1": -1.3,
-        "ytd": -8.01,
-        "y1": -9.72
+        "d1": 0.13,
+        "w1": -1.89,
+        "m1": -2.82,
+        "ytd": -8.33,
+        "y1": -10.03
       },
       "stale": false,
       "dataMeta": {
         "mode": "market",
         "status": "ok",
         "source": "Yahoo Finance",
-        "asOf": "2026-12-05",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "asOf": "2026-12-06",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2521,21 +2521,21 @@
       "name": "美元兑印度卢比",
       "category": "fx",
       "symbol": "USDINR=X",
-      "price": 92.98,
+      "price": 92.96,
       "returns": {
-        "d1": 0.79,
-        "w1": 0.57,
-        "m1": -1.62,
-        "ytd": 3.58,
-        "y1": 3.12
+        "d1": 0.77,
+        "w1": 0.55,
+        "m1": -1.59,
+        "ytd": 3.55,
+        "y1": 3.09
       },
       "stale": false,
       "dataMeta": {
         "mode": "market",
         "status": "ok",
         "source": "Yahoo Finance",
-        "asOf": "2026-12-05",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "asOf": "2026-12-06",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2547,7 +2547,7 @@
       "returns": {
         "d1": 0.08,
         "w1": 0.38,
-        "m1": 1.28,
+        "m1": 1.34,
         "ytd": 0.87,
         "y1": 0.11
       },
@@ -2556,8 +2556,8 @@
         "mode": "market",
         "status": "ok",
         "source": "Yahoo Finance",
-        "asOf": "2026-12-05",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "asOf": "2026-12-06",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2565,21 +2565,21 @@
       "name": "美元兑巴西雷亚尔",
       "category": "fx",
       "symbol": "USDBRL=X",
-      "price": 5.6585,
+      "price": 5.7004,
       "returns": {
-        "d1": 1.26,
-        "w1": 0.15,
-        "m1": 3.13,
-        "ytd": 3.33,
-        "y1": 6.64
+        "d1": 0.74,
+        "w1": 0.89,
+        "m1": 3.58,
+        "ytd": 4.09,
+        "y1": 7.43
       },
       "stale": false,
       "dataMeta": {
         "mode": "market",
         "status": "ok",
         "source": "Yahoo Finance",
-        "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "asOf": "2026-12-06",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2587,11 +2587,11 @@
       "name": "美元兑港元",
       "category": "fx",
       "symbol": "USDHKD=X",
-      "price": 7.8346,
+      "price": 7.8343,
       "returns": {
-        "d1": 0.01,
-        "w1": -0.02,
-        "m1": -0.13,
+        "d1": 0.0,
+        "w1": -0.03,
+        "m1": -0.06,
         "ytd": 0.69,
         "y1": 0.66
       },
@@ -2600,8 +2600,8 @@
         "mode": "market",
         "status": "ok",
         "source": "Yahoo Finance",
-        "asOf": "2026-12-05",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "asOf": "2026-12-06",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2609,21 +2609,21 @@
       "name": "美元兑墨西哥比索",
       "category": "fx",
       "symbol": "USDMXN=X",
-      "price": 19.7033,
+      "price": 19.753,
       "returns": {
-        "d1": 0.73,
-        "w1": 0.0,
-        "m1": 4.71,
-        "ytd": 9.59,
-        "y1": 7.81
+        "d1": 0.25,
+        "w1": 0.26,
+        "m1": 5.18,
+        "ytd": 9.87,
+        "y1": 8.09
       },
       "stale": false,
       "dataMeta": {
         "mode": "market",
         "status": "ok",
         "source": "Yahoo Finance",
-        "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "asOf": "2026-12-06",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2631,11 +2631,11 @@
       "name": "美元兑南非兰特",
       "category": "fx",
       "symbol": "USDZAR=X",
-      "price": 17.4188,
+      "price": 17.4186,
       "returns": {
         "d1": 0.28,
         "w1": -0.59,
-        "m1": 6.2,
+        "m1": 5.69,
         "ytd": 5.02,
         "y1": 2.27
       },
@@ -2644,8 +2644,8 @@
         "mode": "market",
         "status": "ok",
         "source": "Yahoo Finance",
-        "asOf": "2026-12-05",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "asOf": "2026-12-06",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2653,21 +2653,21 @@
       "name": "美元兑土耳其里拉",
       "category": "fx",
       "symbol": "USDTRY=X",
-      "price": 50.9838,
+      "price": 50.9386,
       "returns": {
-        "d1": 0.2,
-        "w1": 0.41,
-        "m1": 1.95,
-        "ytd": 18.7,
-        "y1": 20.11
+        "d1": -0.09,
+        "w1": 0.32,
+        "m1": 1.57,
+        "ytd": 18.59,
+        "y1": 20.01
       },
       "stale": false,
       "dataMeta": {
         "mode": "market",
         "status": "ok",
         "source": "Yahoo Finance",
-        "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "asOf": "2026-12-06",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2675,21 +2675,21 @@
       "name": "美元兑泰铢",
       "category": "fx",
       "symbol": "USDTHB=X",
-      "price": 33.814,
+      "price": 33.96,
       "returns": {
-        "d1": -0.58,
-        "w1": -0.61,
-        "m1": 0.19,
-        "ytd": 7.52,
-        "y1": 6.03
+        "d1": 0.43,
+        "w1": -0.18,
+        "m1": 1.58,
+        "ytd": 7.98,
+        "y1": 6.49
       },
       "stale": false,
       "dataMeta": {
         "mode": "market",
         "status": "ok",
         "source": "Yahoo Finance",
-        "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "asOf": "2026-12-06",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2697,12 +2697,12 @@
       "name": "美元兑瑞典克朗",
       "category": "fx",
       "symbol": "USDSEK=X",
-      "price": 10.3654,
+      "price": 10.3657,
       "returns": {
         "d1": 0.07,
         "w1": 1.55,
-        "m1": 6.52,
-        "ytd": 12.73,
+        "m1": 5.67,
+        "ytd": 12.74,
         "y1": 10.55
       },
       "stale": false,
@@ -2710,8 +2710,8 @@
         "mode": "market",
         "status": "ok",
         "source": "Yahoo Finance",
-        "asOf": "2026-12-05",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "asOf": "2026-12-06",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2723,7 +2723,7 @@
       "returns": {
         "d1": 0.47,
         "w1": 1.59,
-        "m1": 6.63,
+        "m1": 6.57,
         "ytd": -1.39,
         "y1": -1.5
       },
@@ -2732,8 +2732,8 @@
         "mode": "market",
         "status": "ok",
         "source": "Yahoo Finance",
-        "asOf": "2026-12-05",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "asOf": "2026-12-06",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2741,21 +2741,21 @@
       "name": "欧元兑日元",
       "category": "fx",
       "symbol": "EURJPY=X",
-      "price": 173.25,
+      "price": 173.711,
       "returns": {
-        "d1": -0.44,
-        "w1": -0.84,
-        "m1": -2.62,
-        "ytd": -5.7,
-        "y1": -4.26
+        "d1": -0.18,
+        "w1": -0.58,
+        "m1": -1.76,
+        "ytd": -5.45,
+        "y1": -4.0
       },
       "stale": false,
       "dataMeta": {
         "mode": "market",
         "status": "ok",
         "source": "Yahoo Finance",
-        "asOf": "2026-12-05",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "asOf": "2026-12-06",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2763,21 +2763,21 @@
       "name": "欧元兑英镑",
       "category": "fx",
       "symbol": "EURGBP=X",
-      "price": 0.8339,
+      "price": 0.8332,
       "returns": {
-        "d1": 0.11,
-        "w1": -0.36,
-        "m1": -0.03,
-        "ytd": -4.39,
-        "y1": -4.6
+        "d1": -0.08,
+        "w1": -0.43,
+        "m1": -0.14,
+        "ytd": -4.47,
+        "y1": -4.67
       },
       "stale": false,
       "dataMeta": {
         "mode": "market",
         "status": "ok",
         "source": "Yahoo Finance",
-        "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "asOf": "2026-12-06",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2800,7 +2800,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2823,7 +2823,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2846,7 +2846,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2869,7 +2869,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2892,7 +2892,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2915,7 +2915,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2938,7 +2938,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2961,7 +2961,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -2984,7 +2984,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -3007,7 +3007,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     },
@@ -3030,7 +3030,7 @@
         "status": "ok",
         "source": "Yahoo Finance",
         "asOf": "2026-12-04",
-        "updatedAt": "2026-12-05T22:47:17Z",
+        "updatedAt": "2026-12-06T21:28:01Z",
         "frequency": "daily"
       }
     }
