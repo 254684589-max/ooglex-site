@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-06T14:32:12Z",
+  "updatedAt": "2026-12-07T17:17:24Z",
   "frequency": "daily",
-  "status": "ok",
+  "status": "partial",
   "demo": false,
   "sources": {
     "celestrak": {
@@ -23,8 +23,8 @@
       "detail": "12 颗"
     },
     "celestrak/visual": {
-      "ok": true,
-      "detail": "155 颗"
+      "ok": false,
+      "detail": "抓取失败: HTTP Error 500: Internal Server Error；保留上一份"
     },
     "celestrak/gps-ops": {
       "ok": true,
@@ -44,7 +44,7 @@
     },
     "launches": {
       "ok": true,
-      "detail": "29 条发射记录"
+      "detail": "27 条发射记录"
     }
   }
 }
