@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "stage": "v1_1_universe_1000",
-  "generated_at": "2026-11-30T15:49:35Z",
+  "generated_at": "2026-12-07T15:48:41Z",
   "requested_limit": 1000,
   "record_count": 1000,
   "exchange_counts": {
@@ -11,22 +11,22 @@
   "sector_counts": {
     "Unknown": 633,
     "科技": 61,
-    "金融": 59,
+    "金融": 58,
     "工业": 57,
     "医疗健康": 45,
     "可选消费": 36,
     "公用事业": 27,
     "必需消费": 24,
     "能源": 18,
+    "原材料": 14,
     "房地产": 14,
-    "原材料": 13,
     "通信服务": 13
   },
   "priority_method_counts": {
     "market_cap": 367,
     "sec_filer_category_proxy": 633
   },
-  "market_data_as_of": "2026-11-30",
+  "market_data_as_of": "2026-12-06",
   "sources": {
     "sec_identity": "https://www.sec.gov/files/company_tickers_exchange.json",
     "market_cap_priority": "apps/companies/data.json",
