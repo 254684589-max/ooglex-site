@@ -1,13 +1,13 @@
 {
   "contractVersion": 1,
   "dataset": "asset-tracker",
-  "generatedAt": "2026-12-06T21:28:01Z",
+  "generatedAt": "2026-12-08T02:54:35Z",
   "status": "degraded",
   "historyStatus": "tracked",
-  "lastAttemptAt": "2026-12-06T21:28:01Z",
-  "lastSuccessfulAt": "2026-12-06T21:28:01Z",
+  "lastAttemptAt": "2026-12-08T02:54:35Z",
+  "lastSuccessfulAt": "2026-12-08T02:54:35Z",
   "consecutiveFailures": 0,
-  "publishedSnapshotAt": "2026-12-06T21:28:01Z",
+  "publishedSnapshotAt": "2026-12-08T02:54:35Z",
   "snapshotPreserved": false,
   "failureReason": null,
   "coverage": {
@@ -52,7 +52,7 @@
         "unknown": 0,
         "unavailable": 1
       },
-      "lastSuccessAt": "2026-12-06T21:28:01Z"
+      "lastSuccessAt": "2026-12-08T02:54:35Z"
     }
   ],
   "recovery": {
