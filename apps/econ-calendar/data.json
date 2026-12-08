@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-08T02:56:54Z",
+  "updatedAt": "2026-12-08T23:41:51Z",
   "asOf": "2026-12-08",
   "source": "Forex Factory 经济日历",
   "weekOf": "2026-12-06 ~ 2026-12-12",
-  "count": 104,
+  "count": 105,
   "highCount": 23,
   "events": [
     {
@@ -415,7 +415,7 @@
       "actual": null
     },
     {
-      "ts": "2026-12-08T10:33:00Z",
+      "ts": "2026-12-08T10:02:00Z",
       "ccy": "GBP",
       "country": "英国",
       "flag": "🇬🇧",
@@ -439,19 +439,7 @@
       "actual": null
     },
     {
-      "ts": "2026-12-08T13:15:00Z",
-      "ccy": "USD",
-      "country": "美国",
-      "flag": "🇺🇸",
-      "title": "就业人数变化",
-      "titleEn": "ADP Weekly Employment Change",
-      "impact": "low",
-      "forecast": null,
-      "previous": null,
-      "actual": null
-    },
-    {
-      "ts": "2026-12-08T13:16:00Z",
+      "ts": "2026-12-08T13:14:00Z",
       "ccy": "USD",
       "country": "美国",
       "flag": "🇺🇸",
@@ -460,6 +448,18 @@
       "impact": "low",
       "forecast": null,
       "previous": "21.0K",
+      "actual": null
+    },
+    {
+      "ts": "2026-12-08T13:15:00Z",
+      "ccy": "USD",
+      "country": "美国",
+      "flag": "🇺🇸",
+      "title": "就业人数变化",
+      "titleEn": "ADP Weekly Employment Change",
+      "impact": "low",
+      "forecast": null,
+      "previous": "16.5K",
       "actual": null
     },
     {
@@ -508,6 +508,18 @@
       "impact": "low",
       "forecast": "-119.3B",
       "previous": "-105.0B",
+      "actual": null
+    },
+    {
+      "ts": "2026-12-08T14:30:00Z",
+      "ccy": "USD",
+      "country": "美国",
+      "flag": "🇺🇸",
+      "title": "央行官员讲话",
+      "titleEn": "Treasury Sec Bessent Speaks",
+      "impact": "medium",
+      "forecast": null,
+      "previous": null,
       "actual": null
     },
     {
@@ -734,7 +746,7 @@
       "title": "原油库存",
       "titleEn": "Crude Oil Inventories",
       "impact": "low",
-      "forecast": null,
+      "forecast": "1.5M",
       "previous": "3.3M",
       "actual": null
     },
@@ -998,7 +1010,7 @@
       "title": "天然气库存",
       "titleEn": "Natural Gas Storage",
       "impact": "low",
-      "forecast": null,
+      "forecast": "-27B",
       "previous": "-24B",
       "actual": null
     },
