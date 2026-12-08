@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-07T17:17:24Z",
+  "updatedAt": "2026-12-08T16:54:52Z",
   "frequency": "daily",
-  "status": "partial",
+  "status": "ok",
   "demo": false,
   "sources": {
     "celestrak": {
@@ -23,8 +23,8 @@
       "detail": "12 颗"
     },
     "celestrak/visual": {
-      "ok": false,
-      "detail": "抓取失败: HTTP Error 500: Internal Server Error；保留上一份"
+      "ok": true,
+      "detail": "155 颗"
     },
     "celestrak/gps-ops": {
       "ok": true,
