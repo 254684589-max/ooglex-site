@@ -1,25 +1,13 @@
 {
-  "updatedAt": "2026-12-06T21:30:10Z",
-  "asOf": "2026-12-06",
+  "updatedAt": "2026-12-08T02:26:45Z",
+  "asOf": "2026-12-08",
   "source": "Forex Factory 经济日历",
   "weekOf": "2026-12-06 ~ 2026-12-12",
-  "count": 103,
+  "count": 104,
   "highCount": 23,
   "events": [
     {
-      "ts": "2026-12-07T00:35:00Z",
-      "ccy": "AUD",
-      "country": "澳大利亚",
-      "flag": "🇦🇺",
-      "title": "ANZ Job Advertisements m/m",
-      "titleEn": "ANZ Job Advertisements m/m",
-      "impact": "low",
-      "forecast": null,
-      "previous": null,
-      "actual": null
-    },
-    {
-      "ts": "2026-12-07T00:40:00Z",
+      "ts": "2026-12-07T00:29:00Z",
       "ccy": "AUD",
       "country": "澳大利亚",
       "flag": "🇦🇺",
@@ -28,6 +16,18 @@
       "impact": "low",
       "forecast": null,
       "previous": "2.2%",
+      "actual": null
+    },
+    {
+      "ts": "2026-12-07T00:30:00Z",
+      "ccy": "AUD",
+      "country": "澳大利亚",
+      "flag": "🇦🇺",
+      "title": "ANZ Job Advertisements m/m",
+      "titleEn": "ANZ Job Advertisements m/m",
+      "impact": "low",
+      "forecast": null,
+      "previous": "4.1%",
       "actual": null
     },
     {
@@ -55,7 +55,7 @@
       "actual": null
     },
     {
-      "ts": "2026-12-07T07:00:00Z",
+      "ts": "2026-12-07T07:04:00Z",
       "ccy": "GBP",
       "country": "英国",
       "flag": "🇬🇧",
@@ -182,7 +182,7 @@
       "title": "Consumer Credit m/m",
       "titleEn": "Consumer Credit m/m",
       "impact": "low",
-      "forecast": "14.2B",
+      "forecast": "12.6B",
       "previous": "27.8B",
       "actual": null
     },
@@ -218,7 +218,7 @@
       "title": "Household Spending y/y",
       "titleEn": "Household Spending y/y",
       "impact": "low",
-      "forecast": "-2.3%",
+      "forecast": "-2.1%",
       "previous": "-6.8%",
       "actual": null
     },
@@ -242,7 +242,7 @@
       "title": "经常账户",
       "titleEn": "Current Account",
       "impact": "low",
-      "forecast": "2.31T",
+      "forecast": "2.32T",
       "previous": "1.82T",
       "actual": null
     },
@@ -302,7 +302,7 @@
       "title": "贸易帐",
       "titleEn": "Trade Balance",
       "impact": "low",
-      "forecast": "745B",
+      "forecast": "810B",
       "previous": "713B",
       "actual": null
     },
@@ -314,7 +314,7 @@
       "title": "贸易帐",
       "titleEn": "USD-Denominated Trade Balance",
       "impact": "low",
-      "forecast": "118.5B",
+      "forecast": "120.4B",
       "previous": "105.3B",
       "actual": null
     },
@@ -374,7 +374,7 @@
       "title": "Economy Watchers Sentiment",
       "titleEn": "Economy Watchers Sentiment",
       "impact": "low",
-      "forecast": "45.8",
+      "forecast": "45.7",
       "previous": "46.1",
       "actual": null
     },
@@ -410,7 +410,7 @@
       "title": "贸易帐",
       "titleEn": "French Trade Balance",
       "impact": "low",
-      "forecast": "-6.9B",
+      "forecast": "-6.4B",
       "previous": "-7.3B",
       "actual": null
     },
@@ -434,7 +434,7 @@
       "title": "NFIB Small Business Index",
       "titleEn": "NFIB Small Business Index",
       "impact": "low",
-      "forecast": "98.3",
+      "forecast": "98.0",
       "previous": "97.8",
       "actual": null
     },
@@ -482,7 +482,7 @@
       "title": "Revised Nonfarm Productivity q/q",
       "titleEn": "Revised Nonfarm Productivity q/q",
       "impact": "low",
-      "forecast": "4.3%",
+      "forecast": "4.5%",
       "previous": "3.6%",
       "actual": null
     },
@@ -506,7 +506,7 @@
       "title": "贸易帐",
       "titleEn": "Trade Balance",
       "impact": "low",
-      "forecast": "-119.4B",
+      "forecast": "-119.3B",
       "previous": "-105.0B",
       "actual": null
     },
@@ -655,6 +655,18 @@
       "actual": null
     },
     {
+      "ts": "2026-12-09T10:00:00Z",
+      "ccy": "GBP",
+      "country": "英国",
+      "flag": "🇬🇧",
+      "title": "英央行 MPC 委员讲话",
+      "titleEn": "MPC Member Breeden Speaks",
+      "impact": "low",
+      "forecast": null,
+      "previous": null,
+      "actual": null
+    },
+    {
       "ts": "2026-12-09T14:45:00Z",
       "ccy": "CAD",
       "country": "加拿大",
@@ -686,7 +698,7 @@
       "title": "成屋销售",
       "titleEn": "Existing Home Sales",
       "impact": "low",
-      "forecast": "3.67B",
+      "forecast": "3.65B",
       "previous": "3.75M",
       "actual": null
     },
@@ -698,7 +710,7 @@
       "title": "Final Wholesale Inventories m/m",
       "titleEn": "Final Wholesale Inventories m/m",
       "impact": "low",
-      "forecast": "0.9%",
+      "forecast": "0.8%",
       "previous": "0.9%",
       "actual": null
     },
@@ -818,7 +830,7 @@
       "title": "PPI（生产者物价指数） 同比",
       "titleEn": "PPI y/y",
       "impact": "low",
-      "forecast": "7.2%",
+      "forecast": "7.1%",
       "previous": "7.1%",
       "actual": null
     },
@@ -830,7 +842,7 @@
       "title": "RICS House Price Balance",
       "titleEn": "RICS House Price Balance",
       "impact": "low",
-      "forecast": "-38%",
+      "forecast": "-37%",
       "previous": "-36%",
       "actual": null
     },
@@ -974,7 +986,7 @@
       "title": "申请失业金人数",
       "titleEn": "Unemployment Claims",
       "impact": "low",
-      "forecast": "193K",
+      "forecast": "192K",
       "previous": "181K",
       "actual": null
     },
@@ -1010,7 +1022,7 @@
       "title": "Federal Budget Balance",
       "titleEn": "Federal Budget Balance",
       "impact": "low",
-      "forecast": null,
+      "forecast": "-264.7B",
       "previous": "-404.1B",
       "actual": null
     },
@@ -1024,6 +1036,18 @@
       "impact": "low",
       "forecast": null,
       "previous": "54.9",
+      "actual": null
+    },
+    {
+      "ts": "2026-12-11T00:03:00Z",
+      "ccy": "AUD",
+      "country": "澳大利亚",
+      "flag": "🇦🇺",
+      "title": "Mid-Year Economic and Fiscal Outlook",
+      "titleEn": "Mid-Year Economic and Fiscal Outlook",
+      "impact": "low",
+      "forecast": null,
+      "previous": null,
       "actual": null
     },
     {
@@ -1046,7 +1070,7 @@
       "title": "Construction Output m/m",
       "titleEn": "Construction Output m/m",
       "impact": "low",
-      "forecast": "-0.4%",
+      "forecast": "-0.3%",
       "previous": "0.8%",
       "actual": null
     },
@@ -1082,7 +1106,7 @@
       "title": "工业产出 环比",
       "titleEn": "Industrial Production m/m",
       "impact": "low",
-      "forecast": "0.0%",
+      "forecast": "-0.1%",
       "previous": "0.3%",
       "actual": null
     },
@@ -1094,7 +1118,7 @@
       "title": "Manufacturing Production m/m",
       "titleEn": "Manufacturing Production m/m",
       "impact": "low",
-      "forecast": "0.1%",
+      "forecast": "0.0%",
       "previous": "0.7%",
       "actual": null
     },
@@ -1118,7 +1142,7 @@
       "title": "工业产出 环比",
       "titleEn": "Italian Industrial Production m/m",
       "impact": "low",
-      "forecast": "-0.3%",
+      "forecast": "-0.2%",
       "previous": "1.2%",
       "actual": null
     },
@@ -1153,18 +1177,6 @@
       "flag": "🇪🇺",
       "title": "ECOFIN Meetings",
       "titleEn": "ECOFIN Meetings",
-      "impact": "low",
-      "forecast": null,
-      "previous": null,
-      "actual": null
-    },
-    {
-      "ts": "2026-12-11T10:33:00Z",
-      "ccy": "EUR",
-      "country": "欧元区",
-      "flag": "🇪🇺",
-      "title": "10 年期国债拍卖",
-      "titleEn": "Italian 10-y Bond Auction",
       "impact": "low",
       "forecast": null,
       "previous": null,
