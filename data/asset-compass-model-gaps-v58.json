@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "report_type": "asset_compass_v58_six_asset_model_evidence",
-  "generated_at": "2026-12-04T23:33:18.304333+00:00",
+  "generated_at": "2026-12-08T05:28:05.594991+00:00",
   "status": "research_only_no_authorized_scores",
   "input_sha256": {
     "snapshot": "66ce6c08218b12de7dd78fcafb7f5e57a1fb4baa4c46ce9314e702b93024dc88",
     "v54": "871ae10aa6f8a075a8b14fc2844f6687e581b0be8ee802dd0bad77d0935a7c58",
-    "v55": "eb40cbe787b60d7f229b338cf22a70e9fda34776e9b0ef448ad6a434d0ecf2ac",
+    "v55": "1a2aae13f6ec221f45d966d35e09843f38566f37ed7407dc0838ccb5548b9845",
     "v56": "cbea7b031b54aeb3a7a87a962ad393f094083650b87f517a3e06b69f47ba9291",
-    "v57": "28ecdb2e4fe691f3558e477108b698c8fc2f304e7a20d98d49aa504349f590a8",
-    "v57_overlap": "e5e143bbe2c0665a97951c6acc44c9cad8cd2acf3adddfe64cffd96b572d41f7",
-    "v58_usd": "93121247e93f1aa4f77214efa732e11953ae0f3005601051383ff12feefb6b7f",
+    "v57": "5ff61717d9296c97a9bda90f2d2943b7b5794c4987b9b95a0dee9c146e55d61e",
+    "v57_overlap": "2bd9e751e1a769fee9bbfc9470bef0815624bea46772cd84f6bf162864e5c5d3",
+    "v58_usd": "b425d77b5b2c1739a54add6d597b53b9232d17206298f5beb5d196d6b1d59b30",
     "history": "4fecb95fea7328ce170113ff3dfe294f37f00334f2aba0a301c7809a00066aae",
     "model": "a1d5a1a5f3dad358df8d770d639ef9d8eab78ba793360ad89355093daf4a4c4f"
   },

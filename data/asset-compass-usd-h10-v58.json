@@ -1,49 +1,29 @@
 {
   "schema_version": 1,
   "report_type": "asset_compass_v58_fed_h10_usd_research",
-  "generated_at": "2026-12-04T23:33:18.255558+00:00",
+  "generated_at": "2026-12-08T05:28:05.552955+00:00",
   "source_series_id": "DTWEXBGS",
   "source_owner": "Board of Governors of the Federal Reserve System",
   "distribution_channel": "Federal Reserve Board original H10 SDMX ZIP",
   "source_url": "https://www.federalreserve.gov/releases/h10/data/FRB_h10_xml.zip",
   "citation_url": "https://www.federalreserve.gov/releases/h10/",
   "original_source_format": "fed_original_xml",
-  "raw_source_sha256": "8d4b49874087cd0a57abd211193646ced6fce86524e6ff7ab5468d048f2bfdaf",
-  "observation_count": 5240,
+  "raw_source_sha256": "b4803057bc0663547dddb788542347028400963d0eba6e2aff4a7f29784e6ae0",
+  "observation_count": 5245,
   "first_observation_date": "2006-01-02",
-  "latest_observation_date": "2026-11-27",
-  "latest_index": 123.9881,
+  "latest_observation_date": "2026-12-04",
+  "latest_index": 124.5892,
   "index_base": "January 2006 = 100",
-  "daily_observed_last_21_session_change_points": 2.3259,
-  "daily_observed_last_21_session_change_percent": 1.911769,
+  "daily_observed_last_21_session_change_points": 2.7808,
+  "daily_observed_last_21_session_change_percent": 2.28293,
   "prior_baseline_count": 252,
-  "prior_baseline_mean_pct": 0.091992,
-  "prior_baseline_std_pct": 1.344378,
-  "research_z_score": 1.353619,
-  "research_normalized_candidate": 0.589441,
-  "observed_calendar_days_old": 7,
+  "prior_baseline_mean_pct": 0.125817,
+  "prior_baseline_std_pct": 1.375422,
+  "research_z_score": 1.568327,
+  "research_normalized_candidate": 0.65509,
+  "observed_calendar_days_old": 4,
   "fresh_for_research": true,
   "recent_observations": [
-    {
-      "date": "2025-11-13",
-      "index": 120.7725
-    },
-    {
-      "date": "2025-11-14",
-      "index": 120.9666
-    },
-    {
-      "date": "2025-11-17",
-      "index": 121.1146
-    },
-    {
-      "date": "2025-11-18",
-      "index": 121.2127
-    },
-    {
-      "date": "2025-11-19",
-      "index": 121.4978
-    },
     {
       "date": "2025-11-20",
       "index": 121.6889
@@ -1063,6 +1043,26 @@
     {
       "date": "2026-11-27",
       "index": 123.9881
+    },
+    {
+      "date": "2026-11-30",
+      "index": 124.3334
+    },
+    {
+      "date": "2026-12-01",
+      "index": 124.3031
+    },
+    {
+      "date": "2026-12-02",
+      "index": 124.4114
+    },
+    {
+      "date": "2026-12-03",
+      "index": 124.6154
+    },
+    {
+      "date": "2026-12-04",
+      "index": 124.5892
     }
   ],
   "asset_id": "usd",
