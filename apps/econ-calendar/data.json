@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-09T00:57:51Z",
-  "asOf": "2026-12-09",
+  "updatedAt": "2026-12-10T03:27:15Z",
+  "asOf": "2026-12-10",
   "source": "Forex Factory 经济日历",
   "weekOf": "2026-12-06 ~ 2026-12-12",
   "count": 105,
@@ -710,7 +710,7 @@
       "title": "成屋销售",
       "titleEn": "Existing Home Sales",
       "impact": "low",
-      "forecast": "3.65B",
+      "forecast": "3.65M",
       "previous": "3.75M",
       "actual": null
     },
