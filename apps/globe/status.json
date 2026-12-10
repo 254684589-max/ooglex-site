@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T19:08:08Z",
+  "updatedAt": "2026-12-10T21:02:08Z",
   "frequency": "daily",
   "status": "ok",
   "demo": false,
@@ -40,11 +40,11 @@
     },
     "celestrak/geo": {
       "ok": true,
-      "detail": "552 颗"
+      "detail": "550 颗"
     },
     "launches": {
       "ok": true,
-      "detail": "26 条发射记录"
+      "detail": "27 条发射记录"
     }
   }
 }
