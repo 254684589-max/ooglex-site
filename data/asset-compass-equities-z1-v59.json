@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "report_type": "asset_compass_v59_us_equities_z1_research",
-  "generated_at": "2026-12-10T05:45:36.814965+00:00",
+  "generated_at": "2026-12-11T07:39:41.555693+00:00",
   "asset_id": "us_equities",
   "source_id": "fed_z1_corporate_equities_all_sectors",
   "series_id": "BOGZ1LM893064105Q",
@@ -11,49 +11,49 @@
   "original_source_format": "fed_original_html_table",
   "historical_depth_for_backtest_verified": false,
   "official_table_url": "https://www.federalreserve.gov/releases/z1/current/html/F51_1_s.htm",
-  "raw_source_sha256": "b7a6f080e4b8a61f1611399b2aedb485176c476170a075659acf3903f49f0d23",
+  "raw_source_sha256": "31f049106ae8b21ed02b523b7e3856aa64ba87701ed79fa25e84487c1712df56",
   "units": "millions_usd",
   "frequency": "quarterly_end_of_period",
   "observation_count": 6,
-  "latest_observation_period": "2026-Q2",
-  "latest_observation_date": "2026-06-30",
-  "latest_market_value_millions_usd": 123687200.0,
-  "latest_market_value_trillions_usd": 123.6872,
-  "quarter_over_quarter_change_pct": 16.638832,
+  "latest_observation_period": "2026-Q3",
+  "latest_observation_date": "2026-09-30",
+  "latest_market_value_millions_usd": 124960300.0,
+  "latest_market_value_trillions_usd": 124.9603,
+  "quarter_over_quarter_change_pct": -0.042395,
   "recent_quarterly_observations": [
-    {
-      "observation_date": "2025-03-31",
-      "quarter": "2025-Q1",
-      "market_value_millions_usd": 89638500.0
-    },
     {
       "observation_date": "2025-06-30",
       "quarter": "2025-Q2",
-      "market_value_millions_usd": 98239700.0
+      "market_value_millions_usd": 98287000.0
     },
     {
       "observation_date": "2025-09-30",
       "quarter": "2025-Q3",
-      "market_value_millions_usd": 105694800.0
+      "market_value_millions_usd": 105808800.0
     },
     {
       "observation_date": "2025-12-31",
       "quarter": "2025-Q4",
-      "market_value_millions_usd": 108715800.0
+      "market_value_millions_usd": 108870500.0
     },
     {
       "observation_date": "2026-03-31",
       "quarter": "2026-Q1",
-      "market_value_millions_usd": 106042900.0
+      "market_value_millions_usd": 106269300.0
     },
     {
       "observation_date": "2026-06-30",
       "quarter": "2026-Q2",
-      "market_value_millions_usd": 123687200.0
+      "market_value_millions_usd": 125013300.0
+    },
+    {
+      "observation_date": "2026-09-30",
+      "quarter": "2026-Q3",
+      "market_value_millions_usd": 124960300.0
     }
   ],
   "fresh_for_research": true,
-  "observation_calendar_days_old": 163,
+  "observation_calendar_days_old": 72,
   "source_observation_status": "observed_research_only",
   "source_rights": "Federal Reserve public-domain data; attribution requested",
   "redistribution_rights_instrument_by_instrument_certified": false,
