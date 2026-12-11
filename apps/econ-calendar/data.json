@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-10T03:35:10Z",
-  "asOf": "2026-12-10",
+  "updatedAt": "2026-12-11T06:02:10Z",
+  "asOf": "2026-12-11",
   "source": "Forex Factory 经济日历",
   "weekOf": "2026-12-06 ~ 2026-12-12",
   "count": 105,
@@ -907,30 +907,6 @@
       "actual": null
     },
     {
-      "ts": "2026-12-10T09:03:00Z",
-      "ccy": "CNY",
-      "country": "中国",
-      "flag": "🇨🇳",
-      "title": "货币供应 同比",
-      "titleEn": "M2 Money Supply y/y",
-      "impact": "low",
-      "forecast": "7.1%",
-      "previous": "7.1%",
-      "actual": null
-    },
-    {
-      "ts": "2026-12-10T09:03:00Z",
-      "ccy": "CNY",
-      "country": "中国",
-      "flag": "🇨🇳",
-      "title": "New Loans",
-      "titleEn": "New Loans",
-      "impact": "low",
-      "forecast": "220B",
-      "previous": "-100B",
-      "actual": null
-    },
-    {
       "ts": "2026-12-10T10:15:00Z",
       "ccy": "EUR",
       "country": "欧元区",
@@ -1027,7 +1003,7 @@
       "actual": null
     },
     {
-      "ts": "2026-12-10T19:00:00Z",
+      "ts": "2026-12-10T18:58:00Z",
       "ccy": "USD",
       "country": "美国",
       "flag": "🇺🇸",
@@ -1040,18 +1016,6 @@
     },
     {
       "ts": "2026-12-10T21:30:00Z",
-      "ccy": "NZD",
-      "country": "新西兰",
-      "flag": "🇳🇿",
-      "title": "BusinessNZ Manufacturing Index",
-      "titleEn": "BusinessNZ Manufacturing Index",
-      "impact": "low",
-      "forecast": null,
-      "previous": "54.9",
-      "actual": null
-    },
-    {
-      "ts": "2026-12-11T00:03:00Z",
       "ccy": "AUD",
       "country": "澳大利亚",
       "flag": "🇦🇺",
@@ -1060,6 +1024,18 @@
       "impact": "low",
       "forecast": null,
       "previous": null,
+      "actual": null
+    },
+    {
+      "ts": "2026-12-10T21:30:00Z",
+      "ccy": "NZD",
+      "country": "新西兰",
+      "flag": "🇳🇿",
+      "title": "BusinessNZ Manufacturing Index",
+      "titleEn": "BusinessNZ Manufacturing Index",
+      "impact": "low",
+      "forecast": null,
+      "previous": "54.9",
       "actual": null
     },
     {
@@ -1156,6 +1132,30 @@
       "impact": "low",
       "forecast": "-0.2%",
       "previous": "1.2%",
+      "actual": null
+    },
+    {
+      "ts": "2026-12-11T09:03:00Z",
+      "ccy": "CNY",
+      "country": "中国",
+      "flag": "🇨🇳",
+      "title": "货币供应 同比",
+      "titleEn": "M2 Money Supply y/y",
+      "impact": "low",
+      "forecast": "7.1%",
+      "previous": "7.1%",
+      "actual": null
+    },
+    {
+      "ts": "2026-12-11T09:03:00Z",
+      "ccy": "CNY",
+      "country": "中国",
+      "flag": "🇨🇳",
+      "title": "New Loans",
+      "titleEn": "New Loans",
+      "impact": "low",
+      "forecast": "220B",
+      "previous": "-100B",
       "actual": null
     },
     {
