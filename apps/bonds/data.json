@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-10T03:33:27Z",
-  "asOf": "2026-12-08",
+  "updatedAt": "2026-12-11T09:40:06Z",
+  "asOf": "2026-12-09",
   "frequency": "mixed",
   "status": "partial",
   "source": "FRED (OECD Main Economic Indicators) / ECB Data Portal",
@@ -24,7 +24,7 @@
         "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-10T03:33:27Z",
+        "updatedAt": "2026-12-11T09:40:06Z",
         "frequency": "monthly",
         "note": "与站内美债收益率曲线的10年期是同一条资产的两个口径：曲线那条是日频，这条是 OECD 月频"
       }
@@ -45,7 +45,7 @@
         "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-10T03:33:27Z",
+        "updatedAt": "2026-12-11T09:40:06Z",
         "frequency": "monthly"
       }
     },
@@ -65,7 +65,7 @@
         "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-10T03:33:27Z",
+        "updatedAt": "2026-12-11T09:40:06Z",
         "frequency": "monthly"
       }
     },
@@ -85,7 +85,7 @@
         "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-10T03:33:27Z",
+        "updatedAt": "2026-12-11T09:40:06Z",
         "frequency": "monthly"
       }
     },
@@ -105,7 +105,7 @@
         "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-10T03:33:27Z",
+        "updatedAt": "2026-12-11T09:40:06Z",
         "frequency": "monthly"
       }
     },
@@ -125,7 +125,7 @@
         "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-10T03:33:27Z",
+        "updatedAt": "2026-12-11T09:40:06Z",
         "frequency": "monthly"
       }
     },
@@ -145,7 +145,7 @@
         "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-10T03:33:27Z",
+        "updatedAt": "2026-12-11T09:40:06Z",
         "frequency": "monthly"
       }
     },
@@ -165,7 +165,7 @@
         "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-10T03:33:27Z",
+        "updatedAt": "2026-12-11T09:40:06Z",
         "frequency": "monthly"
       }
     },
@@ -185,7 +185,7 @@
         "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-10T03:33:27Z",
+        "updatedAt": "2026-12-11T09:40:06Z",
         "frequency": "monthly"
       }
     },
@@ -205,7 +205,7 @@
         "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-10T03:33:27Z",
+        "updatedAt": "2026-12-11T09:40:06Z",
         "frequency": "monthly"
       }
     },
@@ -225,7 +225,7 @@
         "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-10T03:33:27Z",
+        "updatedAt": "2026-12-11T09:40:06Z",
         "frequency": "monthly"
       }
     },
@@ -239,14 +239,15 @@
       "changeBp": 0.3,
       "previousAsOf": "2026-09-01",
       "frequency": "monthly",
-      "stale": false,
+      "stale": true,
       "dataMeta": {
-        "mode": "market",
-        "status": "ok",
+        "mode": "fallback",
+        "status": "stale",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
         "updatedAt": "2026-12-10T03:33:27Z",
-        "frequency": "monthly"
+        "frequency": "monthly",
+        "note": "本轮请求失败，沿用上一份逐条有效值。"
       }
     },
     {
@@ -265,7 +266,7 @@
         "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-10T03:33:27Z",
+        "updatedAt": "2026-12-11T09:40:06Z",
         "frequency": "monthly"
       }
     },
@@ -285,7 +286,7 @@
         "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-10T03:33:27Z",
+        "updatedAt": "2026-12-11T09:40:06Z",
         "frequency": "monthly"
       }
     },
@@ -305,7 +306,7 @@
         "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-10T03:33:27Z",
+        "updatedAt": "2026-12-11T09:40:06Z",
         "frequency": "monthly"
       }
     },
@@ -325,7 +326,7 @@
         "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-10T03:33:27Z",
+        "updatedAt": "2026-12-11T09:40:06Z",
         "frequency": "monthly"
       }
     },
@@ -345,7 +346,7 @@
         "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-10T03:33:27Z",
+        "updatedAt": "2026-12-11T09:40:06Z",
         "frequency": "monthly"
       }
     },
@@ -365,7 +366,7 @@
         "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-10T03:33:27Z",
+        "updatedAt": "2026-12-11T09:40:06Z",
         "frequency": "monthly"
       }
     },
@@ -385,7 +386,7 @@
         "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-10T03:33:27Z",
+        "updatedAt": "2026-12-11T09:40:06Z",
         "frequency": "monthly"
       }
     },
@@ -405,7 +406,7 @@
         "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-10T03:33:27Z",
+        "updatedAt": "2026-12-11T09:40:06Z",
         "frequency": "monthly"
       }
     },
@@ -425,7 +426,7 @@
         "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-10T03:33:27Z",
+        "updatedAt": "2026-12-11T09:40:06Z",
         "frequency": "monthly"
       }
     },
@@ -445,7 +446,7 @@
         "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-10T03:33:27Z",
+        "updatedAt": "2026-12-11T09:40:06Z",
         "frequency": "monthly"
       }
     },
@@ -459,15 +460,14 @@
       "changeBp": 12.8,
       "previousAsOf": "2026-09-01",
       "frequency": "monthly",
-      "stale": true,
+      "stale": false,
       "dataMeta": {
-        "mode": "fallback",
-        "status": "stale",
+        "mode": "market",
+        "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-09T00:56:11Z",
-        "frequency": "monthly",
-        "note": "本轮请求失败，沿用上一份逐条有效值。"
+        "updatedAt": "2026-12-11T09:40:06Z",
+        "frequency": "monthly"
       }
     },
     {
@@ -480,15 +480,14 @@
       "changeBp": -12.0,
       "previousAsOf": "2026-09-01",
       "frequency": "monthly",
-      "stale": true,
+      "stale": false,
       "dataMeta": {
-        "mode": "fallback",
-        "status": "stale",
+        "mode": "market",
+        "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-09T00:56:11Z",
-        "frequency": "monthly",
-        "note": "本轮请求失败，沿用上一份逐条有效值。"
+        "updatedAt": "2026-12-11T09:40:06Z",
+        "frequency": "monthly"
       }
     },
     {
@@ -501,15 +500,14 @@
       "changeBp": 14.6,
       "previousAsOf": "2026-09-01",
       "frequency": "monthly",
-      "stale": true,
+      "stale": false,
       "dataMeta": {
-        "mode": "fallback",
-        "status": "stale",
+        "mode": "market",
+        "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-09T00:56:11Z",
-        "frequency": "monthly",
-        "note": "本轮请求失败，沿用上一份逐条有效值。"
+        "updatedAt": "2026-12-11T09:40:06Z",
+        "frequency": "monthly"
       }
     },
     {
@@ -522,15 +520,14 @@
       "changeBp": 13.0,
       "previousAsOf": "2026-09-01",
       "frequency": "monthly",
-      "stale": true,
+      "stale": false,
       "dataMeta": {
-        "mode": "fallback",
-        "status": "stale",
+        "mode": "market",
+        "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-09T00:56:11Z",
-        "frequency": "monthly",
-        "note": "本轮请求失败，沿用上一份逐条有效值。"
+        "updatedAt": "2026-12-11T09:40:06Z",
+        "frequency": "monthly"
       }
     },
     {
@@ -543,15 +540,14 @@
       "changeBp": -29.5,
       "previousAsOf": "2026-09-01",
       "frequency": "monthly",
-      "stale": true,
+      "stale": false,
       "dataMeta": {
-        "mode": "fallback",
-        "status": "stale",
+        "mode": "market",
+        "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-09T00:56:11Z",
-        "frequency": "monthly",
-        "note": "本轮请求失败，沿用上一份逐条有效值。"
+        "updatedAt": "2026-12-11T09:40:06Z",
+        "frequency": "monthly"
       }
     },
     {
@@ -564,15 +560,14 @@
       "changeBp": -24.4,
       "previousAsOf": "2026-09-01",
       "frequency": "monthly",
-      "stale": true,
+      "stale": false,
       "dataMeta": {
-        "mode": "fallback",
-        "status": "stale",
+        "mode": "market",
+        "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-09T00:56:11Z",
-        "frequency": "monthly",
-        "note": "本轮请求失败，沿用上一份逐条有效值。"
+        "updatedAt": "2026-12-11T09:40:06Z",
+        "frequency": "monthly"
       }
     },
     {
@@ -585,15 +580,14 @@
       "changeBp": 17.0,
       "previousAsOf": "2026-09-01",
       "frequency": "monthly",
-      "stale": true,
+      "stale": false,
       "dataMeta": {
-        "mode": "fallback",
-        "status": "stale",
+        "mode": "market",
+        "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-09T00:56:11Z",
-        "frequency": "monthly",
-        "note": "本轮请求失败，沿用上一份逐条有效值。"
+        "updatedAt": "2026-12-11T09:40:06Z",
+        "frequency": "monthly"
       }
     },
     {
@@ -606,15 +600,14 @@
       "changeBp": -1.8,
       "previousAsOf": "2026-09-01",
       "frequency": "monthly",
-      "stale": true,
+      "stale": false,
       "dataMeta": {
-        "mode": "fallback",
-        "status": "stale",
+        "mode": "market",
+        "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-09T00:56:11Z",
-        "frequency": "monthly",
-        "note": "本轮请求失败，沿用上一份逐条有效值。"
+        "updatedAt": "2026-12-11T09:40:06Z",
+        "frequency": "monthly"
       }
     },
     {
@@ -627,15 +620,14 @@
       "changeBp": 7.0,
       "previousAsOf": "2026-09-01",
       "frequency": "monthly",
-      "stale": true,
+      "stale": false,
       "dataMeta": {
-        "mode": "fallback",
-        "status": "stale",
+        "mode": "market",
+        "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-09T00:56:11Z",
-        "frequency": "monthly",
-        "note": "本轮请求失败，沿用上一份逐条有效值。"
+        "updatedAt": "2026-12-11T09:40:06Z",
+        "frequency": "monthly"
       }
     },
     {
@@ -648,15 +640,14 @@
       "changeBp": -0.7,
       "previousAsOf": "2026-09-01",
       "frequency": "monthly",
-      "stale": true,
+      "stale": false,
       "dataMeta": {
-        "mode": "fallback",
-        "status": "stale",
+        "mode": "market",
+        "status": "ok",
         "source": "FRED / OECD Main Economic Indicators",
         "asOf": "2026-10-01",
-        "updatedAt": "2026-12-09T00:56:11Z",
-        "frequency": "monthly",
-        "note": "本轮请求失败，沿用上一份逐条有效值。"
+        "updatedAt": "2026-12-11T09:40:06Z",
+        "frequency": "monthly"
       }
     },
     {
@@ -666,17 +657,17 @@
       "region": "europe",
       "unit": "年化收益率",
       "note": "OECD 那一族没有罗马尼亚，改用欧洲央行的趋同用长期利率（本币计价）",
-      "price": 6.77,
-      "changeBp": 6.0,
-      "previousAsOf": "2026-09-01",
+      "price": 6.42,
+      "changeBp": -35.0,
+      "previousAsOf": "2026-10-01",
       "frequency": "monthly",
       "stale": false,
       "dataMeta": {
         "mode": "market",
         "status": "ok",
         "source": "ECB Data Portal",
-        "asOf": "2026-10-01",
-        "updatedAt": "2026-12-10T03:33:27Z",
+        "asOf": "2026-11-01",
+        "updatedAt": "2026-12-11T09:40:06Z",
         "frequency": "monthly",
         "note": "OECD 那一族没有罗马尼亚，改用欧洲央行的趋同用长期利率（本币计价）"
       }
@@ -688,17 +679,17 @@
       "region": "europe",
       "unit": "年化收益率",
       "note": "欧元区整体的趋同用长期利率；FRED 上的同名 OECD 序列已滞后半年以上，改用本条",
-      "price": 4.0771,
-      "changeBp": 14.9,
-      "previousAsOf": "2026-09-01",
+      "price": 3.9567,
+      "changeBp": -12.0,
+      "previousAsOf": "2026-10-01",
       "frequency": "monthly",
       "stale": false,
       "dataMeta": {
         "mode": "market",
         "status": "ok",
         "source": "ECB Data Portal",
-        "asOf": "2026-10-01",
-        "updatedAt": "2026-12-10T03:33:27Z",
+        "asOf": "2026-11-01",
+        "updatedAt": "2026-12-11T09:40:06Z",
         "frequency": "monthly",
         "note": "欧元区整体的趋同用长期利率；FRED 上的同名 OECD 序列已滞后半年以上，改用本条"
       }
@@ -710,17 +701,17 @@
       "region": "europe",
       "unit": "年化收益率",
       "note": "欧元区 AAA 评级政府债收益率曲线的十年点，是本类里唯一一条日频的非美主权收益率",
-      "price": 3.2292,
-      "changeBp": -2.7,
-      "previousAsOf": "2026-12-07",
+      "price": 3.2302,
+      "changeBp": 0.1,
+      "previousAsOf": "2026-12-08",
       "frequency": "daily",
       "stale": false,
       "dataMeta": {
         "mode": "market",
         "status": "ok",
         "source": "ECB Data Portal",
-        "asOf": "2026-12-08",
-        "updatedAt": "2026-12-10T03:33:27Z",
+        "asOf": "2026-12-09",
+        "updatedAt": "2026-12-11T09:40:06Z",
         "frequency": "daily",
         "note": "欧元区 AAA 评级政府债收益率曲线的十年点，是本类里唯一一条日频的非美主权收益率"
       }
@@ -731,8 +722,8 @@
     "status": "partial",
     "total": 35,
     "counts": {
-      "market": 25,
-      "fallback": 10,
+      "market": 34,
+      "fallback": 1,
       "estimate": 0,
       "unknown": 0,
       "unavailable": 0
