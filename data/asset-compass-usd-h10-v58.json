@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "report_type": "asset_compass_v58_fed_h10_usd_research",
-  "generated_at": "2026-12-11T08:15:16.005474+00:00",
+  "generated_at": "2026-12-12T08:28:10.797770+00:00",
   "source_series_id": "DTWEXBGS",
   "source_owner": "Board of Governors of the Federal Reserve System",
   "distribution_channel": "Federal Reserve Board original H10 SDMX ZIP",
@@ -21,7 +21,7 @@
   "prior_baseline_std_pct": 1.375422,
   "research_z_score": 1.568327,
   "research_normalized_candidate": 0.65509,
-  "observed_calendar_days_old": 7,
+  "observed_calendar_days_old": 8,
   "fresh_for_research": true,
   "recent_observations": [
     {
