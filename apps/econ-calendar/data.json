@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-11T09:41:51Z",
-  "asOf": "2026-12-11",
+  "updatedAt": "2026-12-12T03:13:03Z",
+  "asOf": "2026-12-12",
   "source": "Forex Factory 经济日历",
   "weekOf": "2026-12-06 ~ 2026-12-12",
-  "count": 105,
+  "count": 103,
   "highCount": 23,
   "events": [
     {
@@ -1132,30 +1132,6 @@
       "impact": "low",
       "forecast": "-0.2%",
       "previous": "1.2%",
-      "actual": null
-    },
-    {
-      "ts": "2026-12-11T09:03:00Z",
-      "ccy": "CNY",
-      "country": "中国",
-      "flag": "🇨🇳",
-      "title": "货币供应 同比",
-      "titleEn": "M2 Money Supply y/y",
-      "impact": "low",
-      "forecast": "7.1%",
-      "previous": "7.1%",
-      "actual": null
-    },
-    {
-      "ts": "2026-12-11T09:03:00Z",
-      "ccy": "CNY",
-      "country": "中国",
-      "flag": "🇨🇳",
-      "title": "New Loans",
-      "titleEn": "New Loans",
-      "impact": "low",
-      "forecast": "220B",
-      "previous": "-100B",
       "actual": null
     },
     {
