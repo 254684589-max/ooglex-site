@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "report_type": "asset_compass_v59_bitcoin_mainnet_issuance_research",
-  "generated_at": "2026-12-11T07:39:41.636420+00:00",
+  "generated_at": "2026-12-12T07:45:18.446603+00:00",
   "asset_id": "bitcoin",
   "source_id": "bitcoin_mainnet_block_subsidy",
   "network": "bitcoin_mainnet",
@@ -10,28 +10,28 @@
   "citation_url": "https://blockstream.info/",
   "api_documentation": "https://github.com/Blockstream/esplora/blob/master/API.md",
   "observed_tip": {
-    "height": 979657,
-    "block_hash": "000000000000000000011dfc32bb2a25f4e863f324a73a98313f528c671979ec",
-    "block_timestamp": "2026-12-11T07:27:02+00:00"
+    "height": 979782,
+    "block_hash": "00000000000000000001ccf5f117332e326cdd6ebf7f10ec7cbd4b88815ec390",
+    "block_timestamp": "2026-12-12T07:43:47+00:00"
   },
   "historical_checkpoint": {
-    "height": 978649,
-    "block_hash": "00000000000000000000d214fb86c14b005ba67fe35e4a3c3b674f0ceac6a776",
-    "block_timestamp": "2026-12-03T17:19:43+00:00"
+    "height": 978774,
+    "block_hash": "00000000000000000000080f302db0221c80e315f9c9b313889e3167e726e341",
+    "block_timestamp": "2026-12-04T17:27:03+00:00"
   },
   "checkpoint_distance_blocks": 1008,
-  "nominal_subsidy_to_tip_sats": 2012393125000000,
-  "nominal_subsidy_to_tip_btc": 20123931.25,
+  "nominal_subsidy_to_tip_sats": 2012432187500000,
+  "nominal_subsidy_to_tip_btc": 20124321.875,
   "nominal_subsidy_new_over_1008_blocks_btc": 3150.0,
   "source_response_sha256": {
-    "tip_height": "ef556794f84d0412fc5855413ffb4b06f9739f23fb6fa1c55a03a3f6860aaf7f",
+    "tip_height": "cd40dce351cdb1c5dd646593a7b3107df85c478b6eac3e2ea3f6793f9cdc8576",
     "tip": {
-      "block_hash_lookup_sha256": "084a6d868559c9d4896c7a5109d4c3e33f03a326967cc9a2ff8135db02d7affc",
-      "block_header_sha256": "05156358bf944b6b9f912c05a35a18f44f348e53ac396ec46745aba98d2050ad"
+      "block_hash_lookup_sha256": "bf27e824a3c2632c330ddaee5c94beaf27596c15071fade9b8d46900b35fe4b9",
+      "block_header_sha256": "f9616dad00f4478efa6a452eb3cd64441191629b83d0f08fde8df4c71b11bde2"
     },
     "checkpoint": {
-      "block_hash_lookup_sha256": "4e42bb406c8e64cec689dd5c1903129a32622112c8f606d9694442f012f569fe",
-      "block_header_sha256": "86948d210b60f15fcce3863366ac788de4e1d8c824c81dd052479a6d1f2fbcd6"
+      "block_hash_lookup_sha256": "833937bdf7614a6e15c4ef77eca9f1ae5063322acfb68087ee4c921a7e7889ee",
+      "block_header_sha256": "1b358821bc27e7534f02940d6c532952322f49d852a183223b35fb5b50878a8e"
     }
   },
   "fresh_for_research": true,
