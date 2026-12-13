@@ -694,7 +694,21 @@
         "id": 7,
         "name": "destroyed"
        },
-       "image": null,
+       "image": {
+        "id": 2863,
+        "name": "Starship Booster 22 being lifted on pad",
+        "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_booste_image_20261213170737.jpg",
+        "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_booste_image_thumbnail_20261213170737.jpeg",
+        "credit": "SpaceX",
+        "license": {
+         "id": 1,
+         "name": "Unknown",
+         "priority": 9,
+         "link": null
+        },
+        "single_use": true,
+        "variants": []
+       },
        "details": "Fourth Block 3 Super Heavy booster to fly with various enhancements including Raptor 3 engines, integrated interstage and 3 grid fins instead of 4 used. Used on the 15th Starship flight test, the 2nd Starship flight to deploy satellites into stable Low Earth Orbit. It was the first Starship V3 booster to attempt landing back on its launch pad, but the landing was aborted due to engine problems and it made a controlled splashdown offshore that destroyed it.",
        "successful_landings": 0,
        "attempted_landings": 1,
@@ -831,10 +845,10 @@
        "serial_number": "S42",
        "is_placeholder": false,
        "image": {
-        "id": 2438,
-        "name": "Starship during stacking operations (Flight 10)",
-        "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_during_image_20250824175325.jpg",
-        "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_during_image_thumbnail_20250824175326.jpeg",
+        "id": 2859,
+        "name": "Starship Ship 42 after catch at Starbase",
+        "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_ship_4_image_20261213165929.jpg",
+        "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_ship_4_image_thumbnail_20261213165930.jpeg",
         "credit": "SpaceX",
         "license": {
          "id": 1,
@@ -9873,7 +9887,7 @@
     "abbrev": "Success",
     "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
    },
-   "last_updated": "2026-12-12T15:01:23Z",
+   "last_updated": "2026-12-13T14:31:44Z",
    "net": "2026-11-24T10:17:46Z",
    "net_precision": {
     "id": 0,
@@ -10363,8 +10377,8 @@
         "variants": []
        },
        "in_space": true,
-       "time_in_space": "P18DT4H40M17S",
-       "time_docked": "P16DT2H50M3S",
+       "time_in_space": "P19DT4H12M2S",
+       "time_docked": "P17DT2H21M48S",
        "flights_count": 1,
        "mission_ends_count": 0,
        "status": {
@@ -10615,7 +10629,7 @@
         "description": "Spacecraft burned up in the atmosphere"
        }
       },
-      "duration": "P18DT4H43M37.190351S",
+      "duration": "P19DT4H13M57.932569S",
       "turn_around_time": null,
       "response_mode": "detailed",
       "launch_crew": [],
@@ -14697,7 +14711,7 @@
     "abbrev": "Success",
     "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
    },
-   "last_updated": "2026-12-12T15:01:23Z",
+   "last_updated": "2026-12-13T14:31:44Z",
    "net": "2026-11-25T00:18:52Z",
    "net_precision": {
     "id": 0,
@@ -15299,8 +15313,8 @@
         "variants": []
        },
        "in_space": true,
-       "time_in_space": "P17DT14H39M11S",
-       "time_docked": "P17DT11H2M3S",
+       "time_in_space": "P18DT14H10M56S",
+       "time_docked": "P18DT10H33M48S",
        "flights_count": 1,
        "mission_ends_count": 0,
        "status": {
@@ -15504,7 +15518,7 @@
         "description": "Unpowered landing using parachute(s)."
        }
       },
-      "duration": "P17DT14H42M31.592174S",
+      "duration": "P18DT14H12M52.243352S",
       "turn_around_time": null,
       "response_mode": "detailed",
       "launch_crew": [
@@ -15555,7 +15569,7 @@
           "name": "Government"
          },
          "in_space": true,
-         "time_in_space": "P297DT1H18M59S",
+         "time_in_space": "P298DT52M25S",
          "eva_time": "PT22H13M",
          "age": 51,
          "date_of_birth": "1975-10-01",
@@ -15693,7 +15707,7 @@
           "name": "Government"
          },
          "in_space": true,
-         "time_in_space": "P17DT14H36M57S",
+         "time_in_space": "P18DT14H9M38S",
          "eva_time": "P0D",
          "age": 39,
          "date_of_birth": "1987-10-19",
@@ -15765,7 +15779,7 @@
           "name": "Government"
          },
          "in_space": true,
-         "time_in_space": "P297DT1H18M59S",
+         "time_in_space": "P298DT52M25S",
          "eva_time": "PT22H13M",
          "age": 51,
          "date_of_birth": "1975-10-01",
@@ -15834,7 +15848,7 @@
           "name": "Government"
          },
          "in_space": true,
-         "time_in_space": "P17DT14H36M57S",
+         "time_in_space": "P18DT14H9M38S",
          "eva_time": "P0D",
          "age": 39,
          "date_of_birth": "1987-10-19",
@@ -15903,7 +15917,7 @@
           "name": "Government"
          },
          "in_space": true,
-         "time_in_space": "P355DT22H27M8S",
+         "time_in_space": "P356DT22H19S",
          "eva_time": "PT13H24M",
          "age": 40,
          "date_of_birth": "1986-09-01",
@@ -19681,7 +19695,7 @@
     "abbrev": "Success",
     "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
    },
-   "last_updated": "2026-12-12T15:01:24Z",
+   "last_updated": "2026-12-13T14:31:44Z",
    "net": "2026-11-29T15:47:23Z",
    "net_precision": {
     "id": 0,
@@ -20916,8 +20930,8 @@
         "variants": []
        },
        "in_space": true,
-       "time_in_space": "P12DT23H10M40S",
-       "time_docked": "P11DT7H4M3S",
+       "time_in_space": "P13DT22H42M25S",
+       "time_docked": "P12DT6H35M48S",
        "flights_count": 1,
        "mission_ends_count": 0,
        "status": {
@@ -21246,7 +21260,7 @@
         "description": "Spacecraft burned up in the atmosphere"
        }
       },
-      "duration": "P12DT23H14M1.042696S",
+      "duration": "P13DT22H44M21.524071S",
       "turn_around_time": null,
       "response_mode": "detailed",
       "launch_crew": [],
@@ -25770,7 +25784,7 @@
     "abbrev": "Success",
     "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
    },
-   "last_updated": "2026-12-05T02:48:27Z",
+   "last_updated": "2026-12-13T19:44:34Z",
    "net": "2026-12-04T12:55:00Z",
    "net_precision": {
     "id": 1,
@@ -26983,7 +26997,7 @@
     "id": 6657,
     "name": "CHORUS",
     "type": "Earth Science",
-    "description": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardless of weather conditions, with daily access of up to 95% of the coverage area. From an industry-leading 700km-wide imaging swath down to sub-metre high resolution, CHORUS will provide the most extensive and unrivaled Earth observation radar imaging capacity available on the market in a single mission.\r\n\r\nAlso on board this mission are 2 satellites from ICEYE and PECCY.",
+    "description": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardless of weather conditions, with daily access of up to 95% of the coverage area. From an industry-leading 700km-wide imaging swath down to sub-metre high resolution, CHORUS will provide the most extensive and unrivaled Earth observation radar imaging capacity available on the market in a single mission.\r\n\r\nAlso on board this mission are 2 satellites from ICEYE and PECCY/Rose, suspected to be an experimental communication satellite for Amazon's Kuiper Government Solutions.",
     "image": null,
     "orbit": {
      "id": 8,
