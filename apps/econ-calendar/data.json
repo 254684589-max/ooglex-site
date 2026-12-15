@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-14T03:55:24Z",
-  "asOf": "2026-12-14",
+  "updatedAt": "2026-12-15T10:14:36Z",
+  "asOf": "2026-12-15",
   "source": "Forex Factory 经济日历",
   "weekOf": "2026-12-13 ~ 2026-12-19",
-  "count": 132,
+  "count": 131,
   "highCount": 21,
   "events": [
     {
@@ -79,7 +79,7 @@
       "actual": null
     },
     {
-      "ts": "2026-12-14T09:03:00Z",
+      "ts": "2026-12-14T09:02:00Z",
       "ccy": "CNY",
       "country": "中国",
       "flag": "🇨🇳",
@@ -91,7 +91,7 @@
       "actual": null
     },
     {
-      "ts": "2026-12-14T09:03:00Z",
+      "ts": "2026-12-14T09:02:00Z",
       "ccy": "CNY",
       "country": "中国",
       "flag": "🇨🇳",
@@ -136,18 +136,6 @@
       "impact": "high",
       "forecast": "1.9%",
       "previous": "1.8%",
-      "actual": null
-    },
-    {
-      "ts": "2026-12-14T13:30:00Z",
-      "ccy": "CAD",
-      "country": "加拿大",
-      "flag": "🇨🇦",
-      "title": "CPI（消费者物价指数） 同比",
-      "titleEn": "Common CPI y/y",
-      "impact": "medium",
-      "forecast": "2.6%",
-      "previous": "2.5%",
       "actual": null
     },
     {
@@ -254,7 +242,7 @@
       "title": "Fixed Asset Investment ytd/y",
       "titleEn": "Fixed Asset Investment ytd/y",
       "impact": "low",
-      "forecast": "-8.3%",
+      "forecast": "-8.4%",
       "previous": "-8.1%",
       "actual": null
     },
@@ -266,7 +254,7 @@
       "title": "工业产出 同比",
       "titleEn": "Industrial Production y/y",
       "impact": "low",
-      "forecast": "4.9%",
+      "forecast": "5.0%",
       "previous": "4.8%",
       "actual": null
     },
@@ -374,7 +362,7 @@
       "title": "PPI（生产者物价指数） 环比",
       "titleEn": "PPI m/m",
       "impact": "low",
-      "forecast": "0.8%",
+      "forecast": "0.4%",
       "previous": "0.9%",
       "actual": null
     },
@@ -386,7 +374,7 @@
       "title": "工业产出 环比",
       "titleEn": "Industrial Production m/m",
       "impact": "low",
-      "forecast": "-0.3%",
+      "forecast": "-0.1%",
       "previous": "0.2%",
       "actual": null
     },
@@ -398,7 +386,7 @@
       "title": "German ZEW Economic Sentiment",
       "titleEn": "German ZEW Economic Sentiment",
       "impact": "low",
-      "forecast": "31.2",
+      "forecast": "31.5",
       "previous": "35.6",
       "actual": null
     },
@@ -410,7 +398,7 @@
       "title": "ZEW Economic Sentiment",
       "titleEn": "ZEW Economic Sentiment",
       "impact": "low",
-      "forecast": "23.5",
+      "forecast": "23.3",
       "previous": "26.5",
       "actual": null
     },
@@ -434,7 +422,7 @@
       "title": "新屋开工",
       "titleEn": "Housing Starts",
       "impact": "low",
-      "forecast": "245K",
+      "forecast": "248K",
       "previous": "245K",
       "actual": null
     },
@@ -458,7 +446,7 @@
       "title": "Wholesale Sales m/m",
       "titleEn": "Wholesale Sales m/m",
       "impact": "low",
-      "forecast": "-1.8%",
+      "forecast": "-1.7%",
       "previous": "0.7%",
       "actual": null
     },
@@ -482,7 +470,7 @@
       "title": "PPI（生产者物价指数） 环比",
       "titleEn": "PPI m/m",
       "impact": "high",
-      "forecast": "-0.2%",
+      "forecast": "-0.1%",
       "previous": "0.3%",
       "actual": null
     },
@@ -494,7 +482,7 @@
       "title": "纽约联储制造业指数",
       "titleEn": "Empire State Manufacturing Index",
       "impact": "low",
-      "forecast": "10.3",
+      "forecast": "10.4",
       "previous": "7.8",
       "actual": null
     },
@@ -578,7 +566,7 @@
       "title": "TIC Long-Term Purchases",
       "titleEn": "TIC Long-Term Purchases",
       "impact": "low",
-      "forecast": null,
+      "forecast": "164.2B",
       "previous": "155.3B",
       "actual": null
     },
@@ -602,7 +590,7 @@
       "title": "经常账户",
       "titleEn": "Current Account",
       "impact": "low",
-      "forecast": "-9.30B",
+      "forecast": "-9.14B",
       "previous": "-1.67B",
       "actual": null
     },
@@ -662,7 +650,7 @@
       "title": "贸易帐",
       "titleEn": "Trade Balance",
       "impact": "low",
-      "forecast": "-0.81T",
+      "forecast": "-0.78T",
       "previous": "-0.77T",
       "actual": null
     },
@@ -758,7 +746,7 @@
       "title": "制造业 PMI 初值",
       "titleEn": "French Flash Manufacturing PMI",
       "impact": "medium",
-      "forecast": "48.0",
+      "forecast": "47.9",
       "previous": "47.9",
       "actual": null
     },
@@ -794,7 +782,7 @@
       "title": "服务业 PMI 初值",
       "titleEn": "German Flash Services PMI",
       "impact": "medium",
-      "forecast": "54.7",
+      "forecast": "54.6",
       "previous": "54.0",
       "actual": null
     },
@@ -866,7 +854,7 @@
       "title": "贸易帐",
       "titleEn": "Italian Trade Balance",
       "impact": "low",
-      "forecast": "3.22B",
+      "forecast": "2.87B",
       "previous": "2.08B",
       "actual": null
     },
@@ -938,7 +926,7 @@
       "title": "Capacity Utilization Rate",
       "titleEn": "Capacity Utilization Rate",
       "impact": "low",
-      "forecast": "76.8%",
+      "forecast": "76.7%",
       "previous": "76.4%",
       "actual": null
     },
@@ -986,7 +974,7 @@
       "title": "Business Inventories m/m",
       "titleEn": "Business Inventories m/m",
       "impact": "low",
-      "forecast": "0.6%",
+      "forecast": "0.7%",
       "previous": "0.5%",
       "actual": null
     },
@@ -998,7 +986,7 @@
       "title": "NAHB Housing Market Index",
       "titleEn": "NAHB Housing Market Index",
       "impact": "low",
-      "forecast": "25",
+      "forecast": "26",
       "previous": "25",
       "actual": null
     },
@@ -1046,7 +1034,7 @@
       "title": "就业人数变化",
       "titleEn": "Employment Change",
       "impact": "high",
-      "forecast": "20.5K",
+      "forecast": "23.0K",
       "previous": "-43.5K",
       "actual": null
     },
@@ -1142,7 +1130,7 @@
       "title": "英央行利率决议",
       "titleEn": "MPC Official Bank Rate Votes",
       "impact": "high",
-      "forecast": "6-0-3",
+      "forecast": "5-0-4",
       "previous": "9-0-0",
       "actual": null
     },
@@ -1190,7 +1178,7 @@
       "title": "Foreign Securities Purchases",
       "titleEn": "Foreign Securities Purchases",
       "impact": "low",
-      "forecast": null,
+      "forecast": "15.48B",
       "previous": "19.46B",
       "actual": null
     },
@@ -1202,7 +1190,7 @@
       "title": "PPI（生产者物价指数） 环比",
       "titleEn": "IPPI m/m",
       "impact": "low",
-      "forecast": "-0.2%",
+      "forecast": "-0.1%",
       "previous": "0.3%",
       "actual": null
     },
@@ -1226,7 +1214,7 @@
       "title": "RMPI m/m",
       "titleEn": "RMPI m/m",
       "impact": "low",
-      "forecast": "-2.2%",
+      "forecast": "-2.3%",
       "previous": "-1.0%",
       "actual": null
     },
@@ -1238,7 +1226,7 @@
       "title": "Philly Fed Manufacturing Index",
       "titleEn": "Philly Fed Manufacturing Index",
       "impact": "medium",
-      "forecast": "11.8",
+      "forecast": "12.3",
       "previous": "6.3",
       "actual": null
     },
@@ -1310,7 +1298,7 @@
       "title": "成屋签约销售 环比",
       "titleEn": "Pending Home Sales m/m",
       "impact": "low",
-      "forecast": "1.0%",
+      "forecast": "-0.1%",
       "previous": "-4.7%",
       "actual": null
     },
@@ -1466,7 +1454,7 @@
       "title": "零售销售 环比",
       "titleEn": "Retail Sales m/m",
       "impact": "medium",
-      "forecast": "-0.2%",
+      "forecast": "-0.3%",
       "previous": "0.7%",
       "actual": null
     },
@@ -1526,7 +1514,7 @@
       "title": "零售销售 环比",
       "titleEn": "Retail Sales m/m",
       "impact": "low",
-      "forecast": "-1.2%",
+      "forecast": "-1.4%",
       "previous": "0.8%",
       "actual": null
     },
@@ -1538,7 +1526,7 @@
       "title": "经常账户",
       "titleEn": "Current Account",
       "impact": "low",
-      "forecast": "-324B",
+      "forecast": "-327B",
       "previous": "-246B",
       "actual": null
     },
