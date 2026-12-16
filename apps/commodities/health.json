@@ -1,13 +1,13 @@
 {
   "contractVersion": 1,
   "dataset": "commodities",
-  "generatedAt": "2026-12-16T05:12:05Z",
+  "generatedAt": "2026-12-16T23:13:48Z",
   "status": "healthy",
   "historyStatus": "tracked",
-  "lastAttemptAt": "2026-12-16T05:12:05Z",
-  "lastSuccessfulAt": "2026-12-16T05:12:05Z",
+  "lastAttemptAt": "2026-12-16T23:13:48Z",
+  "lastSuccessfulAt": "2026-12-16T23:13:48Z",
   "consecutiveFailures": 0,
-  "publishedSnapshotAt": "2026-12-16T05:12:05Z",
+  "publishedSnapshotAt": "2026-12-16T23:13:48Z",
   "snapshotPreserved": false,
   "failureReason": null,
   "coverage": {
@@ -52,7 +52,7 @@
         "unknown": 0,
         "unavailable": 0
       },
-      "lastSuccessAt": "2026-12-16T05:12:05Z"
+      "lastSuccessAt": "2026-12-16T23:13:48Z"
     },
     {
       "id": "fred-imf",
@@ -67,7 +67,7 @@
         "unknown": 0,
         "unavailable": 0
       },
-      "lastSuccessAt": "2026-12-16T05:12:05Z"
+      "lastSuccessAt": "2026-12-16T23:13:48Z"
     }
   ],
   "recovery": {
