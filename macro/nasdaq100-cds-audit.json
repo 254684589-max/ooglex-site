@@ -1,13 +1,13 @@
 {
   "admitted_par_spreads": 0,
   "last_run": {
-    "attempted_at": "2026-12-16T07:00:05.021630+00:00",
+    "attempted_at": "2026-12-16T22:12:55.360416+00:00",
     "attempts": {
       "2026-12-09": "network_error",
       "2026-12-10": "network_error",
       "2026-12-11": "network_error",
       "2026-12-14": "network_error",
-      "2026-12-15": "new_report"
+      "2026-12-15": "network_error"
     }
   },
   "publication_enabled": false,
