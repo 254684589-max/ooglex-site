@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-15T11:21:30Z",
-  "asOf": "2026-12-15",
+  "updatedAt": "2026-12-16T05:14:01Z",
+  "asOf": "2026-12-16",
   "source": "Forex Factory 经济日历",
   "weekOf": "2026-12-13 ~ 2026-12-19",
-  "count": 131,
+  "count": 132,
   "highCount": 21,
   "events": [
     {
@@ -487,6 +487,18 @@
       "actual": null
     },
     {
+      "ts": "2026-12-15T14:13:00Z",
+      "ccy": "NZD",
+      "country": "新西兰",
+      "flag": "🇳🇿",
+      "title": "GDT Price Index",
+      "titleEn": "GDT Price Index",
+      "impact": "low",
+      "forecast": null,
+      "previous": "-3.6%",
+      "actual": null
+    },
+    {
       "ts": "2026-12-15T15:00:00Z",
       "ccy": "USD",
       "country": "美国",
@@ -496,18 +508,6 @@
       "impact": "low",
       "forecast": null,
       "previous": null,
-      "actual": null
-    },
-    {
-      "ts": "2026-12-15T15:50:00Z",
-      "ccy": "NZD",
-      "country": "新西兰",
-      "flag": "🇳🇿",
-      "title": "GDT Price Index",
-      "titleEn": "GDT Price Index",
-      "impact": "low",
-      "forecast": null,
-      "previous": "-3.6%",
       "actual": null
     },
     {
@@ -619,18 +619,6 @@
       "actual": null
     },
     {
-      "ts": "2026-12-15T23:30:00Z",
-      "ccy": "AUD",
-      "country": "澳大利亚",
-      "flag": "🇦🇺",
-      "title": "MI Leading Index m/m",
-      "titleEn": "MI Leading Index m/m",
-      "impact": "low",
-      "forecast": null,
-      "previous": "0.0%",
-      "actual": null
-    },
-    {
       "ts": "2026-12-15T23:50:00Z",
       "ccy": "JPY",
       "country": "日本",
@@ -652,6 +640,18 @@
       "impact": "low",
       "forecast": "-0.78T",
       "previous": "-0.77T",
+      "actual": null
+    },
+    {
+      "ts": "2026-12-16T00:02:00Z",
+      "ccy": "AUD",
+      "country": "澳大利亚",
+      "flag": "🇦🇺",
+      "title": "MI Leading Index m/m",
+      "titleEn": "MI Leading Index m/m",
+      "impact": "low",
+      "forecast": null,
+      "previous": "0.0%",
       "actual": null
     },
     {
@@ -962,7 +962,7 @@
       "title": "服务业 PMI 初值",
       "titleEn": "Flash Services PMI",
       "impact": "low",
-      "forecast": "54.4",
+      "forecast": "54.5",
       "previous": "54.7",
       "actual": null
     },
@@ -986,7 +986,7 @@
       "title": "NAHB Housing Market Index",
       "titleEn": "NAHB Housing Market Index",
       "impact": "low",
-      "forecast": "26",
+      "forecast": "25",
       "previous": "25",
       "actual": null
     },
@@ -998,7 +998,7 @@
       "title": "原油库存",
       "titleEn": "Crude Oil Inventories",
       "impact": "low",
-      "forecast": null,
+      "forecast": "2.1M",
       "previous": "2.4M",
       "actual": null
     },
@@ -1147,6 +1147,18 @@
       "actual": null
     },
     {
+      "ts": "2026-12-17T12:00:00Z",
+      "ccy": "GBP",
+      "country": "英国",
+      "flag": "🇬🇧",
+      "title": "BOE Inflation Letter",
+      "titleEn": "BOE Inflation Letter",
+      "impact": "low",
+      "forecast": null,
+      "previous": null,
+      "actual": null
+    },
+    {
       "ts": "2026-12-17T13:15:00Z",
       "ccy": "EUR",
       "country": "欧元区",
@@ -1202,7 +1214,7 @@
       "title": "房价指数 环比",
       "titleEn": "NHPI m/m",
       "impact": "low",
-      "forecast": null,
+      "forecast": "-0.1%",
       "previous": "-0.2%",
       "actual": null
     },
@@ -1298,7 +1310,7 @@
       "title": "成屋签约销售 环比",
       "titleEn": "Pending Home Sales m/m",
       "impact": "low",
-      "forecast": "-0.1%",
+      "forecast": "0.2%",
       "previous": "-4.7%",
       "actual": null
     },
@@ -1310,7 +1322,7 @@
       "title": "天然气库存",
       "titleEn": "Natural Gas Storage",
       "impact": "low",
-      "forecast": null,
+      "forecast": "-43B",
       "previous": "-23B",
       "actual": null
     },
@@ -1526,7 +1538,7 @@
       "title": "经常账户",
       "titleEn": "Current Account",
       "impact": "low",
-      "forecast": "-327B",
+      "forecast": "-328B",
       "previous": "-246B",
       "actual": null
     },
