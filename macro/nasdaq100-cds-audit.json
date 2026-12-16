@@ -1,13 +1,13 @@
 {
   "admitted_par_spreads": 0,
   "last_run": {
-    "attempted_at": "2026-12-15T11:24:05.327849+00:00",
+    "attempted_at": "2026-12-16T07:00:05.021630+00:00",
     "attempts": {
-      "2026-12-08": "unchanged",
-      "2026-12-09": "unchanged",
-      "2026-12-10": "unchanged",
-      "2026-12-11": "unchanged",
-      "2026-12-14": "new_report"
+      "2026-12-09": "network_error",
+      "2026-12-10": "network_error",
+      "2026-12-11": "network_error",
+      "2026-12-14": "network_error",
+      "2026-12-15": "new_report"
     }
   },
   "publication_enabled": false,
@@ -654,6 +654,26 @@
         "report_generated_at": "2026-12-14T19:00:09-05:00",
         "report_rows": 24,
         "sha256": "2b7a6be94624711379c82069107d57b40f7fe64a3667ae8f9eccf81e9117802c",
+        "verified_reference_entities": 0
+      }
+    ],
+    "2026-12-15": [
+      {
+        "admitted_par_spreads": 0,
+        "candidate_issuer_count": 2,
+        "candidate_issuer_ids": [
+          "intc",
+          "nvda"
+        ],
+        "classification_counts": {
+          "contract_excluded": 6,
+          "coupon_collision": 2,
+          "unmatched_label": 17
+        },
+        "first_retrieved_at": "2026-12-16T07:00:05.021615+00:00",
+        "report_generated_at": "2026-12-15T19:00:02-05:00",
+        "report_rows": 25,
+        "sha256": "6d83b641f05373b5356cfc0fd456cbbf2f27f12825f9ac796e72b0a59da95ea7",
         "verified_reference_entities": 0
       }
     ]
