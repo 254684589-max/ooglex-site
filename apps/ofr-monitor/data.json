@@ -1,28 +1,28 @@
 {
-  "updatedAt": "2026-12-16T23:16:08Z",
-  "asOf": "2026-12-14",
+  "updatedAt": "2026-12-17T21:08:33Z",
+  "asOf": "2026-12-15",
   "source": "U.S. Office of Financial Research (OFR)",
   "fsi": {
-    "value": -1.41,
-    "change": -0.15,
-    "yearAgo": -2.93,
+    "value": -1.32,
+    "change": 0.09,
+    "yearAgo": -2.86,
     "regions": {
-      "us": -0.61,
-      "oae": -0.37,
-      "em": -0.43
+      "us": -0.57,
+      "oae": -0.32,
+      "em": -0.42
     },
     "categories": [
       {
         "name": "信用",
-        "value": -0.72
+        "value": -0.69
       },
       {
         "name": "股票估值",
-        "value": -0.3
+        "value": -0.27
       },
       {
         "name": "融资",
-        "value": -0.12
+        "value": -0.14
       },
       {
         "name": "避险资产",
@@ -30,11 +30,10 @@
       },
       {
         "name": "波动率",
-        "value": 0.04
+        "value": 0.1
       }
     ],
     "spark": [
-      -2.286,
       -2.422,
       -2.433,
       -2.586,
@@ -293,37 +292,38 @@
       -1.728,
       -1.393,
       -1.262,
-      -1.411
+      -1.411,
+      -1.317
     ],
-    "asOf": "2026-12-14",
+    "asOf": "2026-12-15",
     "url": "https://www.financialresearch.gov/financial-stress-index/"
   },
   "funding": {
-    "asOf": "2026-12-15",
+    "asOf": "2026-12-16",
     "url": "https://www.financialresearch.gov/short-term-funding-monitor/",
     "sofr": {
-      "value": 4.2,
-      "change": 0.06
+      "value": 4.18,
+      "change": -0.02
     },
     "effr": {
       "value": 4.14,
       "change": 0.0
     },
-    "sofrVol": 3.336
+    "sofrVol": 3.297
   },
   "mmf": {
-    "total": 8.473,
-    "change": 0.077,
-    "asOf": "2026-10-31",
+    "total": 8.629,
+    "change": 0.156,
+    "asOf": "2026-11-30",
     "url": "https://www.financialresearch.gov/money-market-funds/"
   },
   "hedge": {
     "note": "季度",
     "url": "https://www.financialresearch.gov/hedge-fund-monitor/",
-    "asOf": "2026-06-30",
-    "gav": 13.86,
-    "nav": 5.51,
-    "leverage": 2.52
+    "asOf": "2026-09-30",
+    "gav": 13.87,
+    "nav": 5.57,
+    "leverage": 2.49
   },
   "bank": {
     "note": "年度核定",
