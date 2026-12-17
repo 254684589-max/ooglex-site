@@ -67,6 +67,6 @@ func _initialize():
 	for audio in g.sounds.values():audio.stop()
 	g.queue_free()
 	await process_frame
-	await create_timer(.14).timeout
+	await create_timer(.65).timeout
 	print("PASS story")
 	quit()
