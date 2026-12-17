@@ -30,7 +30,7 @@ func _draw():
 		panel(0,0,w,44)
 		panel(0,h-44,w,44)
 		var x=c*1.45
-			
+
 		if mode=="title":
 			for i in 34:panel(x-145-i*3,h*.23-i*2,290+i*6,h*.33+i*4,Color(0,.035,.065,.023))
 			words("听 潮 录",x,h*.38,76)
