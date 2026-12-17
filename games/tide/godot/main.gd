@@ -15,6 +15,8 @@ func _ready():
 	hero.position.z=13
 	add_child(guard)
 	guard.create(true)
+	hero.sample_cuts()
+	guard.sample_cuts()
 	guard.position.z=-4
 	guard.rotation.y=PI
 	add_child(cam)
@@ -83,6 +85,11 @@ func change(next):
 	print("TIDE ",phase)
 func reset():
 	hp=100
+	queued=-1
+	impact=0
+	stop=0
+	flash=0
+	recoil=0
 	boss=155
 	tide=0
 	turn=0
@@ -155,11 +162,25 @@ func move_axis():
 	var axis=Input.get_vector("ui_left","ui_right","ui_up","ui_down")
 	axis+=Vector2(int(Input.is_key_pressed(KEY_D))-int(Input.is_key_pressed(KEY_A)),int(Input.is_key_pressed(KEY_S))-int(Input.is_key_pressed(KEY_W)))+stick
 	return Vector3(axis.x,0,axis.y).limit_length(1.).rotated(Vector3.UP,yaw)
+var queued=-1
+var impact=0.
+var stop=0.
+var recoil=0.
+var spark=Vector3.ZERO
+var flash=0.
+
+func clash(p:Vector3,heavy=false):
+	spark=p
+	flash=.21
+	stop=.072 if heavy else .041
+	recoil=.085 if heavy else .033
+
 func act(i):
-	if frozen or phase!="duel" or cooldown>0:return
-	var to=guard.position-hero.position
-	to.y=0
-	to=to.normalized()
+	if frozen or phase!="duel":return
+	if cooldown>0:
+		if cooldown<=.145:queued=i
+		return
+	queued=-1
 	if i==1:
 		defend=.38
 		cooldown=.54
@@ -174,23 +195,29 @@ func act(i):
 		if i==3 and tide<2:
 			speak("化解两次后可施展回潮",.9)
 			return
-		var heavy=i==3
-		cooldown=.49 if heavy else .29
-		swing=.32
 		combo=combo%3+1 if link>0 else 1
-		link=.79
+		hero.style=4 if i==3 else combo
+		hero.duration=[0.,.34,.33,.43,.57][hero.style]
+		swing=hero.duration
+		cooldown=swing
+		impact=swing*.41
+		link=.81
 		play("cut")
-		if distance()>(4.7 if heavy else 2.94):
-			speak("距离过远",.55)
-			return
-		hero.position+=to*clampf(distance()-1.67,0.,3.1 if heavy else .55)
-		var amount=46 if heavy else ([0,6,8,12][combo] if opening>0 else 2)
-		if heavy:tide=0
-		if opening>0 or heavy:stun=.26
-		else:play("clang")
-		boss-=amount
-		speak(("回潮" if heavy else ("连斩" if opening>0 else "格挡"))+"　-"+str(amount),.43)
-		check()
+
+func resolve_cut():
+	var heavy=hero.style==4
+	var point=hero.contact(guard)
+	if point==null:
+		speak("距离过远",.39)
+		return
+	var amount=46 if heavy else ([0,6,8,12][combo] if opening>0 else 2)
+	if heavy:tide=0
+	if opening>0 or heavy:stun=.26
+	else:play("clang")
+	boss-=amount
+	clash(point,heavy)
+	speak(("回潮" if heavy else ("连斩" if opening>0 else "格挡"))+"　-"+str(amount),.43)
+	check()
 func check():
 	if hp<=0:change("lost")
 	elif boss<=0:
@@ -198,19 +225,38 @@ func check():
 		play("bell")
 		speak("守闸人　　别杀我。那三声，是你师父教他们敲的。",4.)
 func battle(dt):
+	if cooldown<=0 and queued!=-1:
+		var next=queued
+		queued=-1
+		act(next)
+	if impact>0:
+		var diff=guard.position-hero.position
+		diff.y=0
+		var limit=4.7 if hero.style==4 else 2.98
+		if diff.length()<limit:
+			hero.position+=diff.normalized()*minf(maxf(0.,diff.length()-1.57),dt*(14. if hero.style==4 else 6.))
+		impact=maxf(0.,impact-dt)
+		if impact==0:
+			resolve_cut()
+			if phase!="duel":return 0.
 	timeout-=dt
 	var to=hero.position-guard.position
 	to.y=0
 	to=to.normalized()
 	guard.rotation.y=atan2(-to.x,-to.z)
 	hero.rotation.y=atan2(to.x,to.z)
-	var walking=distance()>2.13 and timeout>.38 and opening<=0
-	if walking:guard.position+=to*minf(distance()-2.,3.36*dt)
+	var walking=distance()>1.84 and timeout>.09 and opening<=0
+	if walking:guard.position+=to*minf(distance()-1.79,3.36*dt)
+	if timeout<=.19 and strike<=0 and timeout>0:
+		guard.style=2 if red() else 3
+		guard.duration=.46
+		strike=.46
 	if timeout<=0:
-		strike=.37
-		var close=distance()<3.05
+		var contact=guard.contact(hero)
+		var close=contact!=null
 		var ok=(dodge>0 if red() else defend>0)
-		if ok and distance()<4.4:
+		if ok and (close or (red() and distance()<3.25)):
+			clash((hero.position+guard.position)*.5+Vector3.UP*1.32,true)
 			tide=mini(2,tide+1)
 			boss-=8
 			opening=1.16
@@ -220,6 +266,9 @@ func battle(dt):
 		elif close and dodge<=0:
 			hp-=29 if red() else 21
 			hurt=.33
+			impact=0
+			swing=0
+			clash(contact)
 			hero.position+=to*.31
 			play("cut")
 			speak("受创",.5)
@@ -245,6 +294,9 @@ func _input(e):
 	if e is InputEventKey and e.pressed and not e.echo:
 		match e.keycode:
 			KEY_ESCAPE,KEY_P:pause_toggle()
+			KEY_Q:
+				stage.set_economy(not stage.economy)
+				speak("轻量画质" if stage.economy else "标准画质",1.1)
 			KEY_M:
 				mute=not mute
 				AudioServer.set_bus_mute(0,mute)
@@ -275,6 +327,9 @@ func press(p,idx):
 	if phase in ["title","lost","end","reveal","talk"]:
 		advance()
 		return
+	if p.x>hud.size.x-202 and p.x<=hud.size.x-98 and p.y<90:
+		stage.set_economy(not stage.economy)
+		return
 	if p.x>hud.size.x-98 and p.y<90:
 		pause_toggle()
 		return
@@ -294,9 +349,15 @@ func _process(delta):
 	if frozen:
 		hud.queue_redraw()
 		return
-	var dt=minf(.08,delta)
+	if stop>0 and phase=="duel":
+		stop-=delta
+		return
+	var dt=minf(.064,delta)
+	flash=maxf(0.,flash-dt)
+	recoil=move_toward(recoil,0.,dt*.48)
 	seconds+=dt
 	time+=dt
+	stage.weather(time)
 	ttl-=dt
 	for property in ["cooldown","swing","strike","hurt","stun","opening","defend","dodge","link"]:
 		set(property,maxf(0,get(property)-dt))
@@ -330,15 +391,15 @@ func _process(delta):
 	elif phase=="reveal":
 		lock.rotation.z=smoothstep(.2,2.6,seconds)*PI*.667
 		if seconds>7:advance()
-	hero.pose(dt,minf(1,move.length()),sin(swing/.32*PI),float(defend>0),sin(dodge/.38*PI),hurt*3,0.,minf(seconds*2,1) if phase=="lost" else 0.)
-	guard.pose(dt,walk,sin(strike/.37*PI),0,0,stun*2.4,clampf((.98-timeout)*2,0,1) if phase=="duel" else 0.,fall)
+	hero.pose(dt,minf(1,move.length()),swing,float(defend>0),sin(dodge/.38*PI),hurt*3,0.,minf(seconds*2,1) if phase=="lost" else 0.)
+	guard.pose(dt,walk,strike,0,0,stun*2.4,clampf((.98-timeout)*2,0,1) if phase=="duel" else 0.,fall)
 	camera(dt)
 	hud.queue_redraw()
 func camera(dt):
 	var pos=hero.position
 	var forward=Vector3.FORWARD.rotated(Vector3.UP,yaw)
 	var side=Vector3.RIGHT.rotated(Vector3.UP,yaw)
-	var target=pos+Vector3.UP*1.49+forward*3.6+side*.68
+	var target=pos+Vector3.UP*1.56+forward*3.6+side*.68
 	var eye=pos-forward*3.61+side*.68+Vector3.UP*(1.68+pitch*5)
 	match phase:
 		"title":
@@ -350,12 +411,20 @@ func camera(dt):
 		"duel","key","lost":
 			var mid=(hero.position+guard.position)*.5
 			target=mid+Vector3.UP*.99
-			eye=pos-forward*3.1+side*2.1+Vector3.UP*2.46
+			eye=pos-forward*3.1+side*2.42+Vector3.UP*2.26
 		"reveal","end":
 			eye=Vector3(1.2,1.5,-11.2-minf(seconds*.19,1.2))
 			target=Vector3(0,2.4,-16)
+	if phase=="duel" and absf(eye.x)>4.35:
+		eye.y+=clampf((absf(eye.x)-4.35)*.63,0.,1.6)
+	if phase in ["walk","gate"] and eye.z < -14.15:
+		eye.y+=1.65
+		target=pos+Vector3.UP*.97
 	eye.z=maxf(-14.27,eye.z)
 	if phase in ["duel","walk","gate","key"]:eye.x=clampf(eye.x,-4.38,4.38)
 	cam.position=cam.position.lerp(eye,1.-exp(-dt*11.)) if seconds>.1 else eye
 	cam.look_at(target)
+	var focus=52. if phase=="talk" else (56. if phase=="duel" else 60.)
+	cam.fov=lerpf(cam.fov,focus-recoil*42.,1.-exp(-dt*8.))
+	cam.position+=cam.basis.x*recoil*cos(time*87.)+cam.basis.y*(.013*sin(time*1.4)+recoil*sin(time*53.))
 	if hurt>.08:cam.position.x+=randf_range(-.045,.045)
