@@ -27,7 +27,7 @@ func go():
 	for audio in g.sounds.values():audio.stop()
 	g.queue_free()
 	await process_frame
-	await create_timer(.15).timeout
+	await create_timer(.65).timeout
 	quit()
 func snap(n):
 	await RenderingServer.frame_post_draw
