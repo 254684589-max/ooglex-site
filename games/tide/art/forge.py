@@ -8,8 +8,8 @@ root=Path(__file__).resolve().parent
 server=FastMCP('Tide Forge')
 @server.tool()
 def forge_sluice()->str:
-    """Export the Tide bronze lock, lamellar armor and travel hat using Blender."""
-    r=subprocess.run(['blender','-b','--factory-startup','--python-exit-code','1','-P',str(root/'model.py')],cwd=root,capture_output=True,text=True,timeout=100)
+    """Export the Tide bronze lock, lamellar armor and travel hat plus both skinned fighters using Blender."""
+    r=subprocess.run(['blender','-b','--factory-startup','--python-exit-code','1','-P',str(root/'model.py'),'-P',str(root/'rig.py')],cwd=root,capture_output=True,text=True,timeout=100)
     if r.returncode:raise RuntimeError((r.stdout+r.stderr)[-1600:])
     return '\n'.join(l for l in r.stdout.splitlines() if 'TIDE' in l or 'Blender ' in l)
 async def build():
