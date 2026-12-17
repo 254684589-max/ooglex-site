@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-16T16:14:25Z",
+  "updatedAt": "2026-12-17T11:48:08Z",
   "frequency": "daily",
-  "status": "partial",
+  "status": "ok",
   "demo": false,
   "sources": {
     "celestrak": {
@@ -19,32 +19,32 @@
   },
   "items": {
     "celestrak/stations": {
-      "ok": false,
-      "detail": "抓取失败: <urlopen error timed out>；保留上一份"
+      "ok": true,
+      "detail": "11 颗"
     },
     "celestrak/visual": {
-      "ok": false,
-      "detail": "抓取失败: <urlopen error timed out>；保留上一份"
+      "ok": true,
+      "detail": "154 颗"
     },
     "celestrak/gps-ops": {
-      "ok": false,
-      "detail": "抓取失败: <urlopen error timed out>；保留上一份"
+      "ok": true,
+      "detail": "32 颗"
     },
     "celestrak/glo-ops": {
-      "ok": false,
-      "detail": "抓取失败: <urlopen error timed out>；保留上一份"
+      "ok": true,
+      "detail": "25 颗"
     },
     "celestrak/galileo": {
-      "ok": false,
-      "detail": "抓取失败: <urlopen error timed out>；保留上一份"
+      "ok": true,
+      "detail": "32 颗"
     },
     "celestrak/geo": {
-      "ok": false,
-      "detail": "抓取失败: <urlopen error timed out>；保留上一份"
+      "ok": true,
+      "detail": "550 颗"
     },
     "launches": {
       "ok": true,
-      "detail": "28 条发射记录"
+      "detail": "30 条发射记录"
     }
   }
 }
