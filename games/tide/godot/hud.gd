@@ -19,12 +19,12 @@ func _draw():
 	var h=size.y
 	var c=w/2.
 	var mode=game.phase
-	for i in 185:
+	for i in (66 if game.stage.economy else 164):
 		var y=fposmod(i*137+game.time*(740+i%6*57),h)
-		var p=Vector2(fposmod(i*229-y*.235,w),y)
-		draw_line(p,p+Vector2(-4,17),Color(.77,.89,1,.19),1.)
-	for i in 42:
-		var a=(1.-i/42.)*.039
+		var p=Vector2(fposmod(i*229-y*(.21+.07*sin(game.time*.7)),w),y)
+		draw_line(p,p+Vector2(-4,17),Color(.77,.89,1,.14),1.)
+	for i in 28:
+		var a=(1.-i/28.)*.039
 		draw_rect(Rect2(i*3,i*2,w-i*6,h-i*4),Color(0,.036,.072,a),false,6)
 	if mode=="title" or mode=="end":
 		panel(0,0,w,44)
@@ -63,7 +63,16 @@ func _draw():
 	panel(48,70,maxf(0,game.hp*2.64),8,Color("ba4836"))
 	for j in 2:draw_circle(Vector2(56+j*26,96),7,GOLD if game.tide>j else INK)
 	words("||",w-53,59,29)
+	words("轻量" if game.stage.economy else "标准",w-148,55,21,GOLD)
 	if mode=="duel":
+		if game.flash>0 and not game.cam.is_position_behind(game.spark):
+			var src=game.cam.unproject_position(game.spark)
+			var t=1.-game.flash/.21
+			for i in 23:
+				var axis=Vector2.from_angle(sin(i*2.4)*.74+(PI if i%2 else 0.)-.44)
+				var p=src+axis*(4+t*(36+i%7*19))+Vector2.DOWN*t*t*49
+				draw_line(p,p+axis*(1.-t)*(6+i%5*4),Color(1.,.55+i%3*.18,.21,1.-t*t),2.)
+			draw_circle(src,14*(1.-t),Color(1.,.78,.44,.39*(1.-t)))
 		words("守 闸 人",c,50,25)
 		panel(c-186,65,372,8)
 		panel(c-186,65,game.boss*2.4,8,GOLD)
@@ -86,7 +95,7 @@ func _draw():
 	else:
 		var objective={"walk":"循 声 上 桥","key":"靠 近 守 闸 人","gate":"持 铜 钥 前 往 闸 门"}
 		words(objective.get(mode,""),c,61,26,GOLD)
-		words("WASD 移动    /    右键拖动环视    /    E 交互    /    M 声音    /    P 暂停",c,h-24,18)
+		words("WASD 移动    /    右键拖动环视    /    E 交互    /    M 声音   /   Q 画质   /   P 暂停",c,h-24,18)
 	if game.ttl>0:
 		var y=h-164 if mode=="duel" else h-103
 		panel(c-352,y-36,704,55,Color("04131bb8"))
