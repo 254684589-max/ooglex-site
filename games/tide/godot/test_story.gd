@@ -4,6 +4,10 @@ func _initialize():
 	root.add_child.call_deferred(g)
 	await process_frame
 	g.set_process(false)
+	assert(g.hero.rig.get_bone_count()==23 and g.guard.rig.get_bone_count()==23)
+	g.stage.set_economy(true)
+	assert(not g.stage.key_light.shadow_enabled)
+	g.stage.set_economy(false)
 	g.advance()
 	var event=InputEventKey.new()
 	event.keycode=KEY_W
@@ -23,6 +27,19 @@ func _initialize():
 	g._process(.06)
 	assert(g.timeout==left)
 	g.pause_toggle()
+	var start=g.hero.position
+	g.hero.position=g.guard.position+Vector3.BACK*1.7
+	for style in range(1,5):
+		g.hero.style=style
+		assert(g.hero.contact(g.guard)!=null)
+	g.hero.position=start
+	assert(g.hero.contact(g.guard)==null)
+	g.act(0)
+	assert(g.boss==155 and g.impact>0)
+	for i in 11:g._process(.02)
+	assert(g.boss==155)
+	g.act(0)
+	assert(g.queued==0)
 	for i in 940:
 		g._process(.02)
 		if g.phase=="lost":break
