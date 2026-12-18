@@ -10,7 +10,7 @@ func go():
 	g.advance()
 	g.stick=Vector2.UP
 	var dialogue=0
-	for i in 264:
+	for i in 600:
 		if g.phase=="talk":
 			g.stick=Vector2.ZERO
 			dialogue+=1

@@ -1,222 +1,228 @@
-<!doctype html>
-<html lang="zh-CN"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>听潮录 · 断潮桥</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#081315;color:#ede4cc;font-family:Georgia,'Noto Serif CJK SC',serif;display:grid;place-items:center;min-height:100svh}
-main{width:min(1120px,96vw,150vh);user-select:none}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
-header,footer{padding:12px 0;color:#abbaaF;font-size:13px}strong{font-size:22px;color:#ead9b0;letter-spacing:.3em}
-button{cursor:pointer;touch-action:manipulation;background:#112123;color:#e5d7ba;border:1px solid #56605a;font:inherit;padding:8px 13px}
-button:hover,button:active{background:#354344}nav button{flex:1;padding:12px 0}nav{margin-top:10px}kbd{margin-right:10px;color:#d8ad63}
-section{position:relative;border:1px solid #655a43}canvas{width:100%;display:block}
-#intro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(#05141922,#04131620 43%,#021013cb);text-shadow:0 2px 6px black}
-h1{margin:0;font-weight:500;letter-spacing:.2em;padding-left:.2em;font-size:clamp(32px,6vw,82px)}p{margin:10px;font-size:clamp(12px,1.6vw,18px)}#go{background:#9c3828;border:1px solid #dd976a;padding:10px 32px;letter-spacing:4px;margin-top:10px}
-[hidden]{display:none!important}small{letter-spacing:.18em;color:#ecc683}footer{flex-wrap:wrap}
-@media(max-width:700px){kbd{display:none}header,footer{font-size:12px}main{width:98vw}strong{font-size:17px}nav{gap:4px}nav button{font-size:14px}canvas{aspect-ratio:1.55}footer{justify-content:center}}
-@media(max-height:500px){footer,header strong,header span{display:none}header{position:absolute;top:1px;right:1px;z-index:2;padding:0}header button{padding:3px}main{width:min(98vw,155svh)}canvas{aspect-ratio:2}nav{margin-top:3px}nav button{padding:7px}}
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/favicon.svg">
+<script src="/assets/access-gate.js?v=20260926p"></script>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>听潮录 · 三更水</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #242424;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		#status{background:radial-gradient(circle at 50% 65%,#22394b,#07111c);text-align:center;color:#e8d5ab;font-family:serif}
+.intro{position:absolute;top:43%;width:100%;transform:translateY(-50%);line-height:1.6}
+.intro p,.intro a{color:#b3c4cb;font-size:13px}
+h1{font-weight:400;font-size:clamp(32px,8vh,72px);margin:1vh 0}
+#status-progress{accent-color:#c9a568}
+#status-notice{position:relative;background:#120f12}
 </style>
-<main>
-<header><strong>听潮录</strong><span>序  ·  断潮桥</span><div><button id="sound">声音 开</button> <button id="pause">暂停</button></div></header>
-<section><canvas width="1200" height="620"></canvas>
-<div id="intro"><small>壹　／　夜渡</small><h1>断潮桥</h1><p>桥下潮声三响，守闸人拔了刀。</p><button id="go">拔刀应战</button></div></section>
-<nav></nav>
-<footer><span>金圈合拢时招架　·　红圈合拢时闪身</span><span>化解后连斩　·　两次化解可用回潮</span></footer>
-</main>
-<script>
-const $=s=>document.querySelector(s), c=$('canvas'), g=c.getContext('2d'),intro=$('#intro')
-const gold='#ffe0a0',red='#ff7150',ink='#091619'
-let seed=132,rand=()=> (seed=seed*16807%2147483647)/2147483647
-function path(color,...pts){
- g.beginPath();for(let i=0;i<pts.length;i+=2)g.lineTo(pts[i],pts[i+1])
- g.fillStyle=color;g.fill()
-}
-function line(color,w,...pts){
- g.beginPath();for(let i=0;i<pts.length;i+=2)g.lineTo(pts[i],pts[i+1])
- g.strokeStyle=color;g.lineWidth=w;g.stroke()
-}
-function box(color,x,y,w,h){g.fillStyle=color;g.fillRect(x,y,w,h)}
-function disc(color,x,y,r){g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
-function glow(x,y,r,color){
- let d=g.createRadialGradient(x,y,0,x,y,r);d.addColorStop(0,color);d.addColorStop(1,color.slice(0,7)+'00');disc(d,x,y,r)
-}
-function label(t,x,y,n,col=gold){
- g.fillStyle=col;g.font=n+'px "Noto Serif CJK SC",serif';g.textAlign='center';g.fillText(t,x,y)
-}
-let sky=g.createLinearGradient(0,0,0,620)
-for(let [p,v] of [[0,'#112833'],[.6,'#9fbebe'],[.68,'#557d83'],[1,'#0a171c']])sky.addColorStop(p,v)
-box(sky,0,0,1200,620)
-glow(752,166,258,'#fff4cd99');disc('#ffefd0',752,166,72)
-for(let j=0;j<3;j++){
- let col=['#739196','#476971','#24444d'][j]
- for(let x=-40;x<1260;x+=35){
- let y=205+j*62+Math.sin(x/81+j)*35+rand()*55
- path(col,x-165,386,x-27,y+22,x,y,x+11,y+5,x+95,386)
- }
-}
-function tower(x,y,s){
- g.save();g.translate(x,y);g.scale(s,s)
- for(let i=0;i<5;i++){
- let w=44+i*11,h=i*44
- box('#193039',-w*.61,h,w*1.22,49)
- for(let k=-2;k<=2;k++)box(rand()<.5?'#da9756':'#694c36',k*w*.2,h+8,4,11)
- path('#102730',-w,h-13,-w*.77,h-7,0,h-33,w*.77,h-7,w,h-13,w*.78,h+3,-w*.78,h+3)
- }
- line(ink,3,0,-61,0,-20);g.restore()
-}
-tower(325,185,1);tower(966,258,.63);tower(105,285,.5)
-for(let i=0;i<170;i++)box('#cfe4d412',rand()*1200,240+rand()*156,rand()*245,rand()*4)
-box('#11252c',0,443,1200,180)
-for(let i=0;i<1600;i++){
- let x=rand()*1200,y=443+rand()*177
- box(Math.abs(x-600)<130*rand()?'#acd7cf52':'#69979b32',x,y,rand()*67,rand()*3)
-}
-for(let x=-400;x<1600;x+=83)line('#07191f',2,x,443,x+(x-600)*.42,620)
-for(let y of [448,468,497,544,610])line('#06151b',3,0,y,1200,y)
-for(let y of [384,401,430])box('#10202a',0,y,1200,8)
-for(let x=0;x<1300;x+=120){box(ink,x-9,367,18,82);disc(ink,x,365,11)}
-for(let x of [120,1080]){
- box('#091821',x-10,0,20,450)
- line(ink,10,x-65,107,x+65,107)
- for(let z of [x-48,x+48]){
- line(ink,2,z,107,z,270);glow(z,191,100,'#ff782d99')
- box('#bd3821',z-15,159,30,62);box('#ffb75e',z-10,163,20,52)
- for(let y=162;y<221;y+=10)box('#70201788',z-15,y,30,2)
- line('#c04822',5,z,221,z,248)
- for(let i=0;i<80;i++)box('#ff9a4a45',z+rand()*100-50,450+rand()*170,rand()*33,2)
- }
-}
-for(let i=0;i<24000;i++)box('#ffffff10',rand()*1200,rand()*620,1,1)
-const bg=document.createElement('canvas');bg.width=1200;bg.height=620;bg.getContext('2d').drawImage(c,0,0)
-let opening=0,mode='intro',hp,boss,charge,timer,turn,def,guard,cd,combo,chain,swing,strike,msg,ttl,clock=0,particles=[],audio,mute=false
-function tone(f){
- if(mute||!window.AudioContext)return
- audio??=new AudioContext()
- let o=audio.createOscillator(),a=audio.createGain(),t=audio.currentTime
- o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(f*.45,t+.18)
- a.gain.value=.12;a.gain.exponentialRampToValueAtTime(.001,t+.32)
- o.connect(a).connect(audio.destination);o.start();o.stop(t+.33)
-}
-function reset(){
- opening=0;hp=100;boss=160;timer=2;charge=turn=guard=cd=combo=chain=swing=strike=ttl=0;particles=[];mode='play';intro.hidden=true;tone(260)
-}
-function end(win){
- mode='end';intro.hidden=false;$('h1').textContent=win?'潮落':'失手'
- $('p').textContent=win?'刀背击落铜钥。闸下，还有人在敲门。':'看准光圈，金色招架，红色闪身。'
- $('#go').textContent='再战一局'
-}
-function pause(){
- if(mode==='play'){mode='pause';intro.hidden=false;$('h1').textContent='暂歇';$('p').textContent='金色招架　红色闪身';$('#go').textContent='继续'}
- else if(mode==='pause'){mode='play';intro.hidden=true}
-}
-$('#pause').onclick=pause;$('#go').onclick=()=>mode==='pause'?pause():reset()
-$('#sound').onclick=e=>{mute=!mute;e.target.textContent=mute?'声音 关':'声音 开'}
-window.onblur=()=>{if(mode==='play')pause()}
-function effect(t,color,f,x){
- msg=t;ttl=.52;tone(f)
- for(let i=0;i<26;i++)particles.push({color,x,y:391,vx:Math.random()*740-370,vy:Math.random()*500-380,l:.32})
-}
-function act(i){
- if(mode!=='play'||cd>0)return
- if(i===1||i===2){def=i;guard=.32;cd=.49;tone(170);return}
- if(i===3&&charge<2)return
- let heavy=i===3
- combo=chain>0?combo%3+1:1;chain=.7
- let damage=heavy?48:opening>0?[0,4,6,10][combo]:1
- boss-=damage;cd=heavy?.42:.24;swing=cd
- if(heavy)charge=0
- effect((heavy?'回潮':opening<=0?'格挡':('一二三'[combo-1]+'斩'))+'  −'+damage,gold,heavy?105:340,675)
- if(boss<=0)end(true)
-}
-let buttons=['连斩','招架','闪身','回潮'].map((t,i)=>{
- let b=document.createElement('button');b.innerHTML='<kbd>'+'JKLI'[i]+'</kbd>'+t
- b.onclick=()=>act(i);$('nav').append(b);return b
-})
-onkeydown=e=>{
- if(e.repeat)return
- if(e.code==='Escape')pause()
- let i=['KeyJ','KeyK','KeyL','KeyI'].indexOf(e.code)
- if(i>=0)act(i)
-}
-function kind(){return [1,2,1,1,2,2,1][turn%7]}
-function step(dt){
- opening-=dt;timer-=dt;guard-=dt;cd-=dt;swing-=dt;strike-=dt;chain-=dt;ttl-=dt
- if(timer<=0){
- let good=guard>=0&&def===kind()
- strike=.26
- if(good){opening=.95;charge=Math.min(2,charge+1);boss-=7;effect(def===1?'架开':'掠影',gold,980,565)}
- else{hp-=kind()===1?19:26;effect('受创',red,80,455)}
- turn++;timer=boss<=80?1.28:1.78
- if(hp<=0||boss<=0)end(hp>0)
- }
-}
-function fighter(x,side,hit,block,dodge,wind){
- let enemy=side<0,trim=enemy?'#dc9c62':'#a5d4cb',cloth=enemy?'#642e25':'#17434a'
- g.save();g.translate(x,505);g.scale(side,1)
- g.translate(hit*94-dodge*85,0)
- g.scale(1,.99+.012*Math.sin(clock*3+x)-hit*.1-dodge*.21)
- g.fillStyle='#020b11aa';g.beginPath();g.ellipse(0,1,97,9,0,0,7);g.fill()
- path(ink,-22,-85,32,-84,66,-8,83,0,42,0,0,-53,-53,-6,-48,0,-91,0)
- path(ink,-27,-135,8,-153,34,-89,74,-26,-5,-42,-106,-16,-64,-74)
- path(cloth,-22,-135,7,-143,25,-96,-23,-54,-87,-29)
- line(trim,2,-78,-34,-22,-64,8,-136)
- path('#070f17',-18,-151,-2,-184,23,-171,22,-139,4,-127)
- line(trim,3,11,-157,23,-158)
- if(enemy){path(ink,-62,-161,2,-198,70,-161);line(trim,2,-62,-161,70,-161)}
- else{disc(ink,-7,-185,13);path(ink,-10,-174,-35,-177,-60,-141,-100,-131,-54,-128,-12,-157)}
- let flap=Math.sin(clock*5)*7
- path('#c34028',11,-139,-44,-150,-112,-133+flap,-155,-146+flap,-112,-123+flap,-39,-139,8,-129)
- line('#aa7340',7,-30,-89,29,-97)
- let h=block?60:76,k=wind?-167:block?-109:-81-hit*40
- line(ink,25,4,-126,28,-101,h,k);line(cloth,14,4,-130,28,-105,h,k)
- g.translate(h,k);g.rotate(wind?-2.12:block?-1.28:-.37+hit*.65)
- line('#a77549',6,-24,0,22,0);line(gold,4,13,-12,13,12)
- path('#bfdad7',16,-4,150,-4,174,-12,157,0,16,5)
- line('#fffbe4',2,16,5,157,0,174,-12)
- if(hit>.1){g.strokeStyle='#fff2c5aa';g.lineWidth=5;g.beginPath();g.arc(0,0,158,-1.2,0);g.stroke()}
- g.restore()
-}
-function draw(dt){
- g.drawImage(bg,0,0)
- for(let i=0;i<260;i++){
- let y=(i*37+clock*710)%640,x=(i*89-y*.22+1300)%1250
- line('#d6f9ff40',1,x,y,x-5,y+22)
- }
- let active=mode==='play'||mode==='pause',warn=active&&timer<.88
- fighter(390,1,swing>0?Math.sin(Math.min(1,swing/.24)*Math.PI):0,guard>0&&def===1,guard>0&&def===2,false)
- fighter(810,-1,strike>0?strike/.26:0,false,0,warn)
- if(!active)return
- box('#031016aa',0,0,1200,112)
- label('沈 砚',110,53,30);label('守 闸 人',1080,53,30);label('断 潮 桥',600,70,31)
- for(let i of [0,1]){
- box('#4e4940',60+i*690,73,390,9)
- let w=390*(i?boss/160:hp/100);box(i?red:'#a8ded1',i?1140-w:60,73,w,9)
- disc(charge>i?gold:'#645c52',75+i*30,99,8)
- }
- if(warn){
- let col=kind()===1?gold:red
- glow(810,232,100,'#111820ee')
- for(let r of [51,51+timer*76]){
- g.strokeStyle=col;g.lineWidth=4;g.beginPath();g.arc(810,232,r,0,7);g.stroke()
- }
- label(kind()===1?'架':'闪',810,247,43,col)
- if(timer<=.32)label('此刻',810,158,29,col)
- }
- if(ttl>0){box('#07141b99',486,198,228,53);label(msg,600,235,33)}
- for(let p of particles){
- line(p.color,3,p.x,p.y,p.x+p.vx*.045,p.y+p.vy*.045)
- p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=950*dt
- }
- particles=particles.filter(p=>p.l>0)
- buttons[3].style.color=charge===2?gold:'#85908c'
- buttons[3].style.background=charge===2?'#963723':''
- label(charge===2?'潮满 · 可用回潮':guard>0?(def===1?'招架':'闪身'):opening>0?'破势 · 连斩':boss<=80?'急潮 · 攻势加快':'听潮  '+charge+' / 2',600,580,29)
-}
-let last=0
-function frame(now){
- let dt=Math.min(.06,(now-last)/1000);last=now
- if(mode!=='pause')clock+=dt
- if(mode==='play')step(dt)
- draw(mode==='play'?dt:0);requestAnimationFrame(frame)
-}
-requestAnimationFrame(frame)
-</script></html>
+
+
+
+	</head>
+	<body>
+		<canvas id="canvas">
+			浏览器不支持画布。
+		</canvas>
+
+		<noscript>
+			请启用 JavaScript，再刷新页面。
+		</noscript>
+
+		<div id="status">
+			<div class="intro"><span>序章　/　三更水</span><h1>听 潮 录</h1><div>山路初探　·　正在载入九阙潮城</div><p>首次加载约 45 MB，需 WebGL 2。手机请横屏。</p><a href="../../hub/">返回游戏中心</a>　<a href="GODOT_LICENSE.txt">引擎许可</a>　<a href="FONT_LICENSE.txt">字体许可</a></div>
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<script src="tide-500d08d766.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"tide-500d08d766","experimentalVK":false,"fileSizes":{"tide-500d08d766.pck":5953648,"tide-500d08d766.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>

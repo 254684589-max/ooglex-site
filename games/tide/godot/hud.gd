@@ -37,7 +37,7 @@ func _draw():
 			rule(x-122,h*.43,244)
 			words("序  章     ·     三 更 水",x,h*.51,27,GOLD)
 			panel(x-115,h*.68,230,58,Color("78251be0"))
-			words("踏 上 断 潮 桥",x,h*.68+39,25)
+			words("下 山 赴 潮 城",x,h*.68+39,25)
 			words("点 击 进 入    /    ENTER",x,h*.68+95,17)
 		else:
 			panel(0,0,w,h,Color("030e19b9"))
@@ -94,7 +94,9 @@ func _draw():
 		words("金架红闪　·　圈合时出手　·　化解两次可用潮",c,h-18,18,GOLD)
 	else:
 		var objective={"walk":"循 声 上 桥","key":"靠 近 守 闸 人","gate":"持 铜 钥 前 往 闸 门"}
-		words(objective.get(mode,""),c,61,26,GOLD)
+		if mode=="walk" and game.hero.position.z>20.:
+			words("九阙潮城　·　观潮崖" if game.hero.position.z>71 else "沿石阶下山　·　断潮桥 "+str(ceili(game.hero.position.z-20.))+" 米",c,61,26,GOLD)
+		else:words(objective.get(mode,""),c,61,26,GOLD)
 		words("WASD 移动    /    右键拖动环视    /    E 交互    /    M 声音   /   Q 画质   /   P 暂停",c,h-24,18)
 	if game.ttl>0:
 		var y=h-164 if mode=="duel" else h-103

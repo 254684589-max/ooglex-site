@@ -8,6 +8,18 @@ func go():
 	g.advance()
 	g._process(.05)
 	await snap("walk3")
+	g.yaw=-.93
+	g.pitch=.41
+	g.seconds=0.
+	g._process(.05)
+	await snap("riverp")
+	g.yaw=0.
+	g.pitch=.1
+	for z in [58.,39.,21.,13.]:
+		g.hero.position=g.Trail.limit(Vector3(0,0,z))
+		g.seconds=0.
+		g._process(.05)
+		await snap("trail"+str(int(z)))
 	g.hero.position.z=-1.8
 	g._process(.05)
 	await snap("talk3")

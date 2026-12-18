@@ -1,4 +1,5 @@
 extends Node3D
+const Trail=preload("res://approach.gd")
 var stage=preload("res://world.gd").new()
 var hero=preload("res://fighter.gd").new()
 var guard=preload("res://fighter.gd").new()
@@ -95,7 +96,7 @@ func reset():
 	turn=0
 	rings=0
 	has_key=false
-	hero.position=Vector3(0,0,13)
+	hero.position=Trail.limit(Vector3(0,0,77))
 	guard.position=Vector3(0,0,-4)
 	hero.rotation=Vector3.ZERO
 	guard.rotation=Vector3(0,PI,0)
@@ -280,9 +281,7 @@ func battle(dt):
 	return float(walking)
 
 func constrain(p):
-	p.x=clampf(p.x,-4.12,4.12)
-	p.z=clampf(p.z,-13.96,15.1)
-	return p
+	return Trail.limit(p)
 func pause_toggle():
 	if phase not in ["walk","duel","gate","key"]:return
 	frozen=not frozen
@@ -391,7 +390,9 @@ func _process(delta):
 	elif phase=="reveal":
 		lock.rotation.z=smoothstep(.2,2.6,seconds)*PI*.667
 		if seconds>7:advance()
+	var ground=Trail.floor_at(hero.position.z)
 	hero.pose(dt,minf(1,move.length()),swing,float(defend>0),sin(dodge/.38*PI),hurt*3,0.,minf(seconds*2,1) if phase=="lost" else 0.)
+	hero.position.y+=ground
 	guard.pose(dt,walk,strike,0,0,stun*2.4,clampf((.98-timeout)*2,0,1) if phase=="duel" else 0.,fall)
 	camera(dt)
 	hud.queue_redraw()
@@ -403,8 +404,8 @@ func camera(dt):
 	var eye=pos-forward*3.61+side*.68+Vector3.UP*(1.68+pitch*5)
 	match phase:
 		"title":
-			eye=Vector3(1.65+sin(time*.26)*.36,1.52,16.26)
-			target=Vector3(1.2,2.22,2)
+			eye=pos+Vector3(1.67+sin(time*.26)*.37,2.05,3.65)
+			target=Vector3(2.1,14.,47.)
 		"talk":
 			target=guard.position+Vector3.UP*1.47
 			eye=guard.position+Vector3(1.02,1.49,2.05)
@@ -421,7 +422,12 @@ func camera(dt):
 		eye.y+=1.65
 		target=pos+Vector3.UP*.97
 	eye.z=maxf(-14.27,eye.z)
-	if phase in ["duel","walk","gate","key"]:eye.x=clampf(eye.x,-4.38,4.38)
+	if phase=="walk" and pos.z>17.:
+		var amount=smoothstep(17.,24.,pos.z)
+		target.y-=amount*.97
+		eye.y=maxf(eye.y+amount*.43,Trail.height(eye.z)+1.21)
+		eye.x=clampf(eye.x,Trail.center(eye.z)-Trail.width(eye.z),Trail.center(eye.z)+Trail.width(eye.z))
+	elif phase in ["duel","walk","gate","key"]:eye.x=clampf(eye.x,-4.38,4.38)
 	cam.position=cam.position.lerp(eye,1.-exp(-dt*11.)) if seconds>.1 else eye
 	cam.look_at(target)
 	var focus=52. if phase=="talk" else (56. if phase=="duel" else 60.)

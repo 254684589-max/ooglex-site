@@ -14,8 +14,12 @@ func _initialize():
 	event.pressed=true
 	Input.parse_input_event(event)
 	await process_frame
-	for i in 200:
+	assert(g.hero.position.y>15)
+	var last=g.hero.position.y
+	for i in 1000:
 		g._process(.02)
+		assert(absf(g.hero.position.y-last)<.18)
+		last=g.hero.position.y
 		if g.phase=="talk":break
 	event.pressed=false
 	Input.parse_input_event(event)

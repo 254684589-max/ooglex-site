@@ -155,7 +155,7 @@ func create():
 	env.ambient_light_energy=.59
 	env.fog_enabled=true
 	env.fog_light_color=Color("395978")
-	env.fog_density=.021
+	env.fog_density=.0105
 	env.fog_sky_affect=.18
 	var we=WorldEnvironment.new()
 	we.environment=env
@@ -194,14 +194,15 @@ func create():
 	mat("water","214657").roughness=.14
 	var moon=mat("moon","fff4d2",null,1,false)
 	moon.disable_fog=true
-	piece("moon",Vector3(21,21,-69),Vector3.ONE*10,Vector3.ZERO,"orb")
-	halo(Vector3(20,20,-64),34,"dbfaff44")
+	piece("moon",Vector3(31,34,-91),Vector3.ONE*14,Vector3.ZERO,"orb")
+	halo(Vector3(30,33,-87),34,"dbfaff44")
 	for j in 58:
 		var a=j*TAU/58
-		var p=Vector3(cos(a),0,sin(a))*rng.randf_range(42,78)
+		if sin(a)>.1:continue
+		var p=Vector3(cos(a),0,sin(a))*rng.randf_range(93,118)
 		p.y=-9
-		piece("mount",p,Vector3(rng.randf_range(13,31),rng.randf_range(23,52),20),Vector3(0,0,rng.randf_range(-.34,.34)),"orb")
-	piece("water",Vector3(0,-3,0),Vector3(150,.1,150))
+		piece("mount",p,Vector3(rng.randf_range(13,31),rng.randf_range(42,91),20),Vector3(0,0,rng.randf_range(-.34,.34)),"orb")
+	preload("res://approach.gd").new().make(self)
 	piece("wall",Vector3(0,-2,1),Vector3(10,3.92,39))
 	var wet=ShaderMaterial.new()
 	wet.shader=preload("res://wet.gdshader")
@@ -226,11 +227,11 @@ func create():
 				piece("silk",p+Vector3(d*.16,1.96,0),Vector3(.035,1.8,.52))
 		for j in 4:
 			tower(d*rng.randf_range(17,29),j*16-29,-2,rng.randi_range(1,4),rng.randf_range(4,7))
-		for i in 12:
+		for i in 8:
 			var p=Vector3(d*rng.randf_range(10,17),-3,rng.randf_range(-30,25))
-			tree(p,rng.randf_range(5,13),false)
+			tree(p,rng.randf_range(4,10),false)
 		for z in [-12.,-3.,6.,15.]:
-			tree(Vector3(9.1*d,-3,z+1.6*d),rng.randf_range(7.4,10.3),true)
+			tree(Vector3(10.8*d,-3,z+1.6*d),rng.randf_range(6.3,8.1),true)
 		for j in 7:
 			var p=Vector3(d*(2.55+j*.61),3.56,-14.76)
 			piece("wood",p,Vector3(.19,2.19,.4))
