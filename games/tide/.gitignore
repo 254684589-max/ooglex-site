@@ -1,0 +1,10 @@
+godot/.godot/
+godot/*.jpg
+godot/*.otf
+godot/*.wav
+godot/*.glb
+godot/*.import
+godot/*.uid
+art/*.blend*
+art/MCP.log
+*.txt
