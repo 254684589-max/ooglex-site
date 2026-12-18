@@ -1,20 +1,20 @@
 extends RefCounted
-# Terrain and traversal share a height profile. The last tread joins the existing bridge at z=20.
-const TOP=80.
+# Terrain and traversal share a height profile. The last tread joins the existing bridge at z=134.
+const TOP=194.
 const STEP=.5
 const RISE=.165
 static func center(z):
-	var t=clampf((z-20.)/56.,0.,1.)
+	var t=clampf((z-134.)/56.,0.,1.)
 	return 3.9*sin(t*PI*2.)*sin(t*PI)
 static func width(z):
-	if z<20:return 4.12
-	return 2.32+2.4*smoothstep(69.,76.,z)+1.8*(1.-smoothstep(20.,26.,z))
+	if z<134:return 4.12
+	return 2.32+2.4*smoothstep(183.,190.,z)+1.8*(1.-smoothstep(134.,140.,z))
 static func height(z):
-	var n=clampf((z-20.)/STEP,0.,108.)
+	var n=clampf((z-134.)/STEP,0.,108.)
 	return (n-minf(maxf(n-32.,0.),6.)-minf(maxf(n-76.,0.),6.))*RISE
 static func floor_at(z):
-	var t=(z-20.)/STEP
-	return lerpf(height(20.+floor(t)*STEP),height(20.+ceil(t)*STEP),smoothstep(.0,.64,t-floor(t)))
+	var t=(z-134.)/STEP
+	return lerpf(height(134.+floor(t)*STEP),height(134.+ceil(t)*STEP),smoothstep(.0,.64,t-floor(t)))
 static func limit(pos):
 	pos.z=clampf(pos.z,-13.96,TOP)
 	var x=center(pos.z)
@@ -27,15 +27,16 @@ var rng=RandomNumberGenerator.new()
 func make(world):
 	scene=world
 	rng.seed=9673
-	var stone=scene.mat("granite","9eabb4",preload("res://stone_tiles_03.jpg"),.37)
+	var stone=scene.mat("granite","75838c",preload("res://stone_tiles_03.jpg"),.37)
 	stone.roughness=.58
 	scene.mat("bank","67796a",preload("res://rock_wall_02.jpg"),.29)
 	var river=ShaderMaterial.new()
 	river.shader=preload("res://river.gdshader")
+	river.set_shader_parameter("grain",scene.grain)
 	scene.mats["river"]=river
-	scene.piece("river",Vector3(0,-3.12,12),Vector3(254,.12,225))
+	scene.piece("river",Vector3(0,-3.12,59),Vector3(254,.12,333))
 	for j in range(123):
-		var z=20.+STEP*(j+.5)
+		var z=134.+STEP*(j+.5)
 		var x=center(z)
 		var w=width(z)+.47
 		var y=height(z+.25)
@@ -66,18 +67,20 @@ func ground():
 	field.fractal_octaves=5
 	var st=SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for z in range(-95,112,2):
+	for z in range(-95,230,2):
 		for x in range(-122,123,2):
 			var a=absf(x-center(z))
 			var n=field.get_noise_2d(x,z)
 			var ridge=smoothstep(43.,87.,absf(x)+maxf(-z-28.,0.)*.8)
-			var y=-5.2+ridge*(32.+39.*n)+n*2.7
-			if z>=20:
+			var crags=field.get_noise_2d(x*.82,z*.51)
+			var teeth=pow(1.-absf(crags),3.)
+			var y=-5.2+ridge*(19.+24.*n+teeth*7.)+n*2.7
+			if z>=134:
 				var edge=width(z)+.75
 				var rise=height(z)-.36
 				var drop=smoothstep(edge,edge+12.+4.*n,a)
 				var bank=lerpf(rise-maxf(a-edge,0.)*.28,y,drop)
-				y=bank+maxf(0.,z-82.)*.83
+				y=bank+maxf(0.,z-196.)*.83
 			st.add_vertex(Vector3(x,y,z))
 			if x> -122 and z> -95:
 				var i=int((z+95)/2)*123+int((x+122)/2)
@@ -85,7 +88,10 @@ func ground():
 	st.generate_normals()
 	var terrain=MeshInstance3D.new()
 	terrain.mesh=st.commit()
-	terrain.material_override=scene.mats.bank
+	var cliffs=ShaderMaterial.new()
+	cliffs.shader=preload("res://highlands.gdshader")
+	cliffs.set_shader_parameter("grain",scene.grain)
+	terrain.material_override=cliffs
 	scene.add_child(terrain)
 
 func city():
@@ -105,7 +111,7 @@ func city():
 		var x=i*12.
 		scene.tower(x,-46.-absf(i),9.,6 if i==0 else 3,5.1)
 	for d in [-1,1]:
-		for k in 11:
+		for k in 31:
 			var p=Vector3(d*(24.+rng.randf_range(-4.,4.)),-2.,k*5.-12.)
 			scene.piece("wall",p,Vector3(9.,6.,6.))
 			if k%3==0:scene.tower(p.x,p.z,1.,2,4.1)

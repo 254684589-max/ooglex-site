@@ -1,3 +1,11 @@
+# 听潮录 · P.3 本地试玩
+沿用下方 P.2 的路线与按键。Q 可切换轻量画质。git 版本需用 art/assets.py 下载并校验贴图。源码压缩包已含资源，Godot 4.7.2 可直接导入 godot/project.godot。使用 Poly Haven CC0 的 [石板](https://polyhaven.com/a/stone_tiles_03)、[石墙](https://polyhaven.com/a/rock_wall_02)、[木纹](https://polyhaven.com/a/rough_wood) 的 1K 颜色、OpenGL 法线和粗糙度图。art/assets.py 记录下载地址及 SHA-256。
+godot 目录下运行 `godot --resolution 960x540 -s benchmark.gd` 采集定点帧间隔，`godot -s review.gd` 在 /tmp 生成画面。分别保存两版截图后使用 `python art/compare.py 旧目录 新目录 对照.html`。网页试玩用 Web 预设导出，play 入口指向 P.3，保留 P.1 资源以便回退。
+
+# 听潮录 · P.2 本地试玩
+从观潮崖下山，面朝闸楼，依次探索左侧驿站、右侧茶铺、水神庙与守桥居。横向移动穿过牌匾下的入口，按 E 查看线索。水神庙后门通向检修廊，右键拖动转向，沿廊可回到桥上。战胜贺沉取钥后，先去桥左西库查看名墙，再靠近正门触发原样片结尾。塔楼上层仅供远观。
+重建时在原有角色生成流程后增加 `python art/forge.py pavilion`。运行 `python art/assets.py` 更新字体，在 godot 目录执行 `godot --headless --import`、`godot --headless -s test_story.gd`、`godot -s review.gd`。此处为 P.2 历史说明。章节以 STORY.md 为准，以下是旧版说明。
+
 # 听潮录 · 序章《三更水》
 P.1 为第三人称单场景试玩，play/ 已更新为 Godot Web 导出。Godot 入口为 godot/project.godot，续作以它为准。
 ## 试玩

@@ -15,12 +15,22 @@ func go():
 	await snap("riverp")
 	g.yaw=0.
 	g.pitch=.1
-	for z in [58.,39.,21.,13.]:
+	g.ttl=0
+	for z in [172.,153.,135.,96.,65.,38.,13.]:
 		g.hero.position=g.Trail.limit(Vector3(0,0,z))
 		g.seconds=0.
 		g._process(.05)
 		await snap("trail"+str(int(z)))
-	g.hero.position.z=-1.8
+	for view in [[-9.,120.,PI/2,"inn"],[3.,56.,-PI/2,"temple"],[14.9,44.,0.,"gallery"],[0.,46.,0.,"pagoda"]]:
+		g.hero.position=Vector3(view[0],0,view[1])
+		g.hero.rotation.y=view[2]
+		g.yaw=view[2]
+		g.pitch=-.21 if view[3]=="pagoda" else .1
+		g.seconds=0.
+		g._process(.05)
+		await snap(view[3])
+	g.yaw=0.
+	g.hero.position=Vector3(0,0,-1.8)
 	g._process(.05)
 	await snap("talk3")
 	g.advance()
@@ -33,6 +43,14 @@ func go():
 	g.act(0)
 	for i in 8:g._process(.02)
 	await snap("strike3")
+	g.change("gate")
+	g.has_key=true
+	g.hero.position=Vector3(-9.,0,-10.)
+	g.yaw=PI/2
+	g.hero.rotation.y=PI/2
+	g.seconds=0
+	g._process(.05)
+	await snap("archive")
 	g.change("reveal")
 	g._process(.05)
 	await snap("door3")

@@ -19,7 +19,7 @@ func _draw():
 	var h=size.y
 	var c=w/2.
 	var mode=game.phase
-	for i in (66 if game.stage.economy else 164):
+	for i in (0 if absf(game.hero.position.x)>6. else 66 if game.stage.economy else 40):
 		var y=fposmod(i*137+game.time*(740+i%6*57),h)
 		var p=Vector2(fposmod(i*229-y*(.21+.07*sin(game.time*.7)),w),y)
 		draw_line(p,p+Vector2(-4,17),Color(.77,.89,1,.14),1.)
@@ -94,8 +94,10 @@ func _draw():
 		words("金架红闪　·　圈合时出手　·　化解两次可用潮",c,h-18,18,GOLD)
 	else:
 		var objective={"walk":"循 声 上 桥","key":"靠 近 守 闸 人","gate":"持 铜 钥 前 往 闸 门"}
-		if mode=="walk" and game.hero.position.z>20.:
-			words("九阙潮城　·　观潮崖" if game.hero.position.z>71 else "沿石阶下山　·　断潮桥 "+str(ceili(game.hero.position.z-20.))+" 米",c,61,26,GOLD)
+		if mode=="walk" and game.hero.position.z>134.:
+			words("九阙潮城　·　观潮崖" if game.hero.position.z>185 else "沿石阶下山　·　断潮桥 "+str(ceili(game.hero.position.z-134.))+" 米",c,61,26,GOLD)
+		elif mode in ["walk","gate"] and game.Quay.hint(game.hero.position,game.has_key)!="":
+			words(game.Quay.hint(game.hero.position,game.has_key),c,61,26,GOLD)
 		else:words(objective.get(mode,""),c,61,26,GOLD)
 		words("WASD 移动    /    右键拖动环视    /    E 交互    /    M 声音   /   Q 画质   /   P 暂停",c,h-24,18)
 	if game.ttl>0:

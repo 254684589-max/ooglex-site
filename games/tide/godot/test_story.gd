@@ -7,7 +7,14 @@ func _initialize():
 	assert(g.hero.rig.get_bone_count()==23 and g.guard.rig.get_bone_count()==23)
 	g.stage.set_economy(true)
 	assert(not g.stage.key_light.shadow_enabled)
+	assert(not g.stage.rain.visible and not g.stage.banks[0].visible)
 	g.stage.set_economy(false)
+	assert(g.stage.rain.visible and g.stage.banks[0].visible)
+	var roofs=0
+	for node in g.stage.find_children("*","MeshInstance3D",true,false):
+		if node.mesh and node.mesh.get_surface_count()>0 and node.get_surface_override_material(0)==g.stage.mats.slate:roofs+=1
+	print("P3 weathered roofs ",roofs)
+	assert(roofs==14)
 	g.advance()
 	var event=InputEventKey.new()
 	event.keycode=KEY_W
@@ -16,7 +23,7 @@ func _initialize():
 	await process_frame
 	assert(g.hero.position.y>15)
 	var last=g.hero.position.y
-	for i in 1000:
+	for i in 2400:
 		g._process(.02)
 		assert(absf(g.hero.position.y-last)<.18)
 		last=g.hero.position.y
@@ -69,8 +76,34 @@ func _initialize():
 	g.advance()
 	assert(g.phase=="title" and not g.has_key)
 	for audio in g.sounds.values():audio.stop()
+	check_quay(g)
 	g.queue_free()
 	await process_frame
 	await create_timer(.65).timeout
+
 	print("PASS story")
 	quit()
+
+func check_quay(g):
+	var q=g.Quay
+	for h in q.HALLS:
+		var p=Vector3(4*h[1],0,h[0])
+		var step=Vector3(.1*h[1],0,0)
+		if h[0]<0:assert(q.slide(p,p+step*2,false)==p)
+		for i in 55:p=q.slide(p,p+step,true)
+		assert(absf(p.x)>9.)
+		g.hero.position=p
+		assert(g.inspect_hall() and g.notice==h[3])
+		for i in 50:p=q.slide(p,p+Vector3.BACK*.1,true)
+		assert(p.z<h[0]+3.4)
+		for i in 40:p=q.slide(p,p-step,true)
+		assert(absf(p.x)>6.5)
+	var pos=Vector3(4,0,56)
+	for dest in [Vector3(15,0,56),Vector3(15,0,32),Vector3(4,0,32),Vector3(15,0,32),Vector3(15,0,56),Vector3(4,0,56)]:
+		for i in 260:
+			var target=Vector3(dest.x,pos.y,dest.z)
+			var next=q.slide(pos,pos.move_toward(target,.1),false)
+			assert(absf(next.y-pos.y)<.07)
+			pos=next
+		assert(pos.distance_to(dest)<.01)
+	print("PASS halls, walls, key and two-way gallery")
