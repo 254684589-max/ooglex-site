@@ -1,13 +1,13 @@
 {
   "contractVersion": 1,
   "dataset": "bonds",
-  "generatedAt": "2026-12-17T21:06:17Z",
+  "generatedAt": "2026-12-18T21:51:16Z",
   "status": "healthy",
   "historyStatus": "tracked",
-  "lastAttemptAt": "2026-12-17T21:06:17Z",
-  "lastSuccessfulAt": "2026-12-17T21:06:17Z",
+  "lastAttemptAt": "2026-12-18T21:51:16Z",
+  "lastSuccessfulAt": "2026-12-18T21:51:16Z",
   "consecutiveFailures": 0,
-  "publishedSnapshotAt": "2026-12-17T21:06:17Z",
+  "publishedSnapshotAt": "2026-12-18T21:51:16Z",
   "snapshotPreserved": false,
   "failureReason": null,
   "coverage": {
@@ -52,7 +52,7 @@
         "unknown": 0,
         "unavailable": 0
       },
-      "lastSuccessAt": "2026-12-17T21:06:17Z"
+      "lastSuccessAt": "2026-12-18T21:51:16Z"
     },
     {
       "id": "ecb-data-portal",
@@ -67,7 +67,7 @@
         "unknown": 0,
         "unavailable": 0
       },
-      "lastSuccessAt": "2026-12-17T21:06:17Z"
+      "lastSuccessAt": "2026-12-18T21:51:16Z"
     }
   ],
   "recovery": {
