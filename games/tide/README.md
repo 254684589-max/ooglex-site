@@ -1,3 +1,6 @@
+# 听潮录 · P.3
+当前使用 Godot。试玩、操作与重建见 [PROLOGUE.md](PROLOGUE.md)，剧情见 [STORY.md](STORY.md)。以下为历史原型记录。
+
 # 听潮录 · 断潮桥
 0.1 完成，未部署。下一项见 docs/TIDE_ROADMAP.md 的 1.1。续作流程见 .claude/skills/tide/SKILL.md。
 ## 世界与序章

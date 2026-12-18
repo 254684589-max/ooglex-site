@@ -5,6 +5,33 @@ var glow_texture
 var key_light:DirectionalLight3D
 var lamps=[]
 var economy=false
+var grain
+var banks=[]
+var rain=preload("res://rain.gd").new()
+func weather_maps():
+	var noise=FastNoiseLite.new()
+	noise.seed=702
+	noise.frequency=.018
+	noise.fractal_octaves=6
+	var data=noise.get_seamless_image(512,512)
+	data.generate_mipmaps()
+	grain=ImageTexture.create_from_image(data)
+func mist():
+	var m=ShaderMaterial.new()
+	m.shader=preload("res://mist.gdshader")
+	m.set_shader_parameter("grain",grain)
+	for i in range(22):
+		var n=MeshInstance3D.new()
+		var q=QuadMesh.new()
+		q.size=Vector2(58.,8.+i%3*4.)
+		n.mesh=q
+		n.material_override=m
+		n.position=Vector3((1 if i%2 else -1)*(14.+i%4*6.),.6+i%5*.65,-35.+i*10.)
+		n.rotation.y=.8 if i%2 else -.8
+		n.cast_shadow=0
+		add_child(n)
+		banks.append(n)
+
 var rng=RandomNumberGenerator.new()
 func mat(key,col,texture=null,scale_uv=1.0,lit=true):
 	var m=StandardMaterial3D.new()
@@ -15,19 +42,31 @@ func mat(key,col,texture=null,scale_uv=1.0,lit=true):
 		m.uv1_triplanar=true
 		m.uv1_world_triplanar=true
 		m.uv1_scale=Vector3.ONE*scale_uv
+		m.normal_enabled=true
+		m.normal_scale=.69
+		m.roughness=.81
+		if key in ["wood","trim"]:
+			m.normal_texture=preload("res://rough_wood_nor_gl_1k.jpg")
+			m.roughness_texture=preload("res://rough_wood_rough_1k.jpg")
+		elif key=="granite":
+			m.normal_texture=preload("res://stone_tiles_03_nor_gl_1k.jpg")
+			m.roughness_texture=preload("res://stone_tiles_03_rough_1k.jpg")
+		else:
+			m.normal_texture=preload("res://rock_wall_02_nor_gl_1k.jpg")
+			m.roughness_texture=preload("res://rock_wall_02_rough_1k.jpg")
 	if not lit: m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
 	mats[key]=m
 	return m
 
 func piece(k,p,s,r=Vector3.ZERO,shape="box"):
-	var id=k+":"+shape
+	var id=k+":"+shape+":"+str(floori(p.z/36.))
 	if not batches.has(id): batches[id]=[]
 	batches[id].append(Transform3D(Basis.from_euler(r)*Basis.from_scale(s),p))
 
 func rod(k,a,b,w):
 	var v=b-a
 	var q=Quaternion(Vector3.UP,v.normalized())
-	var id=k+":box"
+	var id=k+":box:"+str(floori(a.z/36.))
 	if not batches.has(id): batches[id]=[]
 	batches[id].append(Transform3D(Basis(q)*Basis.from_scale(Vector3(w,v.length(),w)),(a+b)/2))
 
@@ -37,8 +76,8 @@ func bake():
 		match id.split(":")[1]:
 			"orb":
 				mesh=SphereMesh.new()
-				mesh.radial_segments=20
-				mesh.rings=7
+				mesh.radial_segments=12 if id.begins_with("lamp:") else 8
+				mesh.rings=4
 			"cone":
 				mesh=CylinderMesh.new()
 				mesh.radial_segments=12
@@ -54,6 +93,7 @@ func bake():
 		for i in mm.instance_count: mm.set_instance_transform(i,batches[id][i])
 		var n=MultiMeshInstance3D.new()
 		n.multimesh=mm
+		if id.split(":")[0] in ["lamp","brass","gold","window","joint","bamboo","silk"]:n.cast_shadow=0
 		add_child(n)
 	batches.clear()
 
@@ -86,12 +126,15 @@ func lamp(p,light=false):
 		piece("trim",p+Vector3.UP*d*.35,Vector3(.245,.08,.245))
 	piece("silk",p-Vector3.UP*.56,Vector3(.055,.37,.055))
 	halo(p+Vector3(0,0,.26),2.4,"ff702cb0")
-	if light and abs(p.z)<16:
+	if light:
 		var l=OmniLight3D.new()
 		l.position=p
 		l.light_color=Color("ff8745")
 		l.light_energy=4.85
-		l.omni_range=5.8
+		l.omni_range=4.72 if abs(p.x)>5. else 5.65
+		l.distance_fade_enabled=true
+		l.distance_fade_begin=13.
+		l.distance_fade_length=9.
 		add_child(l)
 		lamps.append(l)
 
@@ -142,20 +185,24 @@ func create():
 	var env=Environment.new()
 	env.background_mode=Environment.BG_SKY
 	env.sky=Sky.new()
-	var sky=ProceduralSkyMaterial.new()
-	sky.sky_top_color=Color("071226")
-	sky.sky_horizon_color=Color("668ca6")
-	sky.sky_curve=.19
-	sky.ground_horizon_color=Color("7aa5ae")
-	sky.ground_bottom_color=Color("132d3c")
-	sky.sun_angle_max=0
+	weather_maps()
+	add_child(rain)
+	var slate=ShaderMaterial.new()
+	slate.shader=preload("res://tiles.gdshader")
+	slate.set_shader_parameter("grain",grain)
+	slate.set_shader_parameter("wear",preload("res://rock_wall_02_rough_1k.jpg"))
+	mats["slate"]=slate
+	var sky=ShaderMaterial.new()
+	sky.shader=preload("res://night.gdshader")
+	sky.set_shader_parameter("grain",grain)
+	env.sky.radiance_size=Sky.RADIANCE_SIZE_64
 	env.sky.sky_material=sky
 	env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color=Color("9dc4e6")
-	env.ambient_light_energy=.59
+	env.ambient_light_color=Color("a0bed2")
+	env.ambient_light_energy=.52
 	env.fog_enabled=true
-	env.fog_light_color=Color("395978")
-	env.fog_density=.0105
+	env.fog_light_color=Color("335567")
+	env.fog_density=.0085
 	env.fog_sky_affect=.18
 	var we=WorldEnvironment.new()
 	we.environment=env
@@ -163,7 +210,7 @@ func create():
 	var sun=DirectionalLight3D.new()
 	key_light=sun
 	sun.rotation_degrees=Vector3(-38,-145,0)
-	sun.light_color=Color("b5dfff")
+	sun.light_color=Color("bbdcf3")
 	sun.light_energy=1.25
 	sun.shadow_enabled=true
 	sun.directional_shadow_max_distance=34
@@ -181,7 +228,8 @@ func create():
 	mat("trim","ac5035",preload("res://rough_wood.jpg"),.76)
 	mat("silk","b52917")
 	mat("tile","314557",preload("res://rock_wall_02.jpg"),.8)
-	mat("gold","ac8050")
+	mat("gold","ac8050").metallic=.48
+	mats.gold.roughness=.38
 	mat("brass","8f4123")
 	mat("window","df9353",null,1,false)
 	var paper=ShaderMaterial.new()
@@ -191,29 +239,44 @@ func create():
 	mat("wall","a4b1bb",preload("res://rock_wall_02.jpg"),.25)
 	mat("mount","1e3a4a")
 	mat("leaf","102b32")
+	mat("maple","a94320")
+	mat("ochre","ac742a")
+	var scatter=RandomNumberGenerator.new()
+	scatter.seed=441
+	for i in 58:
+		var x=scatter.randf_range(2.5,4.54)*(-1 if i%2 else 1)
+		var z=scatter.randf_range(-12.,132.)
+		for j in 8:
+			var p=Vector3(x+scatter.randf_range(-.49,.49),.009,z+scatter.randf_range(-1.3,1.3))
+			var a=scatter.randf()*TAU
+			for k in [-1,0,1]:
+				var offset=Vector3(.0,.0,.045).rotated(Vector3.UP,a+k*.71)
+				piece("maple" if i%3 else "ochre",p+offset,Vector3(.041,.008,.095),Vector3(.07,a+k*.71,0))
 	mat("water","214657").roughness=.14
-	var moon=mat("moon","fff4d2",null,1,false)
-	moon.disable_fog=true
-	piece("moon",Vector3(31,34,-91),Vector3.ONE*14,Vector3.ZERO,"orb")
-	halo(Vector3(30,33,-87),34,"dbfaff44")
-	for j in 58:
-		var a=j*TAU/58
-		if sin(a)>.1:continue
-		var p=Vector3(cos(a),0,sin(a))*rng.randf_range(93,118)
-		p.y=-9
-		piece("mount",p,Vector3(rng.randf_range(13,31),rng.randf_range(42,91),20),Vector3(0,0,rng.randf_range(-.34,.34)),"orb")
+	mist()
+	preload("res://grove.gd").new().make(self)
 	preload("res://approach.gd").new().make(self)
-	piece("wall",Vector3(0,-2,1),Vector3(10,3.92,39))
+	piece("wall",Vector3(0,-2,-14),Vector3(10,3.92,8))
 	var wet=ShaderMaterial.new()
 	wet.shader=preload("res://wet.gdshader")
 	wet.set_shader_parameter("stone",preload("res://stone_tiles_03.jpg"))
+	wet.set_shader_parameter("relief",preload("res://stone_tiles_03_nor_gl_1k.jpg"))
+	wet.set_shader_parameter("rough",preload("res://stone_tiles_03_rough_1k.jpg"))
+	wet.set_shader_parameter("grain",grain)
 	mats["wet"]=wet
-	piece("wet",Vector3(0,-.06,1),Vector3(9.98,.12,39))
+	piece("wet",Vector3(0,-.075,58),Vector3(9.98,.15,152))
 	for d in [-1,1]:
-		for z in range(-17,21,2):
+		for z in range(-17,134,2):
+			var entrance=preload("res://quay.gd").room(Vector3(4.8*d,0,z+1))
+			if not entrance.is_empty() and absf(z+1-entrance[0])<2.:continue
 			var p=Vector3(4.8*d,0,z)
 			piece("wall",p+Vector3.UP*.46,Vector3(.34,.96,.34))
 			piece("tile",p+Vector3.UP*.99,Vector3(.42,.12,.42))
+			if (z+13)%6!=0:
+				piece("wall",p+Vector3.UP*1.17,Vector3(.29,.36,.29),Vector3.ZERO,"orb")
+				for i in 6:
+					var a=i*TAU/6.
+					piece("granite",p+Vector3(.13*sin(a),1.12,.13*cos(a)),Vector3(.125,.24,.125),Vector3(.36,a,0),"orb")
 			piece("wall",p+Vector3(0,.16,1),Vector3(.31,.31,2))
 			for j in 6:
 				var off=p+Vector3(0,.55,.31+j*.28)
@@ -228,9 +291,13 @@ func create():
 		for j in 4:
 			tower(d*rng.randf_range(17,29),j*16-29,-2,rng.randi_range(1,4),rng.randf_range(4,7))
 		for i in 8:
-			var p=Vector3(d*rng.randf_range(10,17),-3,rng.randf_range(-30,25))
+			var p=Vector3(d*rng.randf_range(21,23),-3,rng.randf_range(-30,25))
 			tree(p,rng.randf_range(4,10),false)
-		for z in [-12.,-3.,6.,15.]:
+		for z in range(6,133,15):
+			var clear=true
+			for hall in preload("res://quay.gd").HALLS:
+				if d==hall[1] and absf(z+1.6*d-hall[0])<11.:clear=false
+			if not clear or (d==1 and z>=21 and z<=66):continue
 			tree(Vector3(10.8*d,-3,z+1.6*d),rng.randf_range(6.3,8.1),true)
 		for j in 7:
 			var p=Vector3(d*(2.55+j*.61),3.56,-14.76)
@@ -247,7 +314,7 @@ func create():
 		for j in 4:
 			for k in 6:
 				piece("gold",Vector3(d*(.24+j*.47),.55+k*.62,-15.72),Vector3.ONE*.095,Vector3.ZERO,"orb")
-	tower(0,-17,5,3,6.8)
+	preload("res://quay.gd").new().make(self)
 	roof(0,4.65,-16.6,6.9,2)
 	for i in range(-13,14):
 		var x=i*.46
@@ -326,12 +393,15 @@ func finish_leaves():
 
 func set_economy(enabled):
 	economy=enabled
+	rain.visible=not enabled
+	mats.wet.set_shader_parameter("economy",enabled)
+	for b in banks:b.visible=not enabled
 	key_light.shadow_enabled=not enabled
 	for l in lamps:l.visible=not enabled or l.position.z < -12
 	get_viewport().scaling_3d_scale=.7 if enabled else 1.
 
 func weather(t):
 	var gust=sin(t*.38)+.5*sin(t*1.73)
-	key_light.light_energy=1.14+.125*gust
+	key_light.light_energy=.94+.085*gust
 	for l in lamps:
-		l.light_energy=4.65+.28*sin(t*6.3+l.position.x)+.23*cos(t*10.1+l.position.z)
+		l.light_energy=(2.68 if absf(l.position.x)>5. else 4.15)+.28*sin(t*6.3+l.position.x)+.23*cos(t*10.1+l.position.z)

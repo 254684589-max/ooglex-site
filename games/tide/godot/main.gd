@@ -1,4 +1,5 @@
 extends Node3D
+const Quay=preload("res://quay.gd")
 const Trail=preload("res://approach.gd")
 var stage=preload("res://world.gd").new()
 var hero=preload("res://fighter.gd").new()
@@ -96,7 +97,7 @@ func reset():
 	turn=0
 	rings=0
 	has_key=false
-	hero.position=Trail.limit(Vector3(0,0,77))
+	hero.position=Trail.limit(Vector3(0,0,191))
 	guard.position=Vector3(0,0,-4)
 	hero.rotation=Vector3.ZERO
 	guard.rotation=Vector3(0,PI,0)
@@ -124,7 +125,16 @@ func play(n):
 func speak(t,d=2.4):
 	notice=t
 	ttl=d
+func inspect_hall():
+	var h=Quay.room(hero.position)
+	if hero.position.x>13.:
+		speak("锤痕还新。十年了，这条水道一直有人修。")
+	elif not h.is_empty() and absf(hero.position.x)>6.:
+		speak(h[3],4.5)
+	else:return false
+	return true
 func advance():
+	if phase in ["walk","gate"] and inspect_hall():return
 	match phase:
 		"title":
 			change("walk")
@@ -365,8 +375,10 @@ func _process(delta):
 	if phase in ["walk","duel","gate","key"]:
 		move=move_axis()
 		if dodge>0:move=direction*1.35
-		hero.position+=move*dt*(4.6 if phase!="duel" else 3.65)
-		hero.position=constrain(hero.position)
+		var next=hero.position+move*dt*(4.6 if phase!="duel" else 3.65)
+		if phase in ["walk","gate"] and next.z<=134. and hero.position.z<=134.:
+			hero.position=Quay.slide(hero.position,next,has_key)
+		else:hero.position=constrain(next)
 		if move.length()>.1 and phase!="duel":hero.rotation.y=lerp_angle(hero.rotation.y,atan2(-move.x,-move.z),minf(1,dt*13))
 	if phase=="walk":
 		if rings<3 and seconds>.5+.81*rings:
@@ -390,7 +402,7 @@ func _process(delta):
 	elif phase=="reveal":
 		lock.rotation.z=smoothstep(.2,2.6,seconds)*PI*.667
 		if seconds>7:advance()
-	var ground=Trail.floor_at(hero.position.z)
+	var ground=Trail.floor_at(hero.position.z)+Quay.depth(hero.position)
 	hero.pose(dt,minf(1,move.length()),swing,float(defend>0),sin(dodge/.38*PI),hurt*3,0.,minf(seconds*2,1) if phase=="lost" else 0.)
 	hero.position.y+=ground
 	guard.pose(dt,walk,strike,0,0,stun*2.4,clampf((.98-timeout)*2,0,1) if phase=="duel" else 0.,fall)
@@ -402,10 +414,11 @@ func camera(dt):
 	var side=Vector3.RIGHT.rotated(Vector3.UP,yaw)
 	var target=pos+Vector3.UP*1.56+forward*3.6+side*.68
 	var eye=pos-forward*3.61+side*.68+Vector3.UP*(1.68+pitch*5)
+	if phase=="walk" and pitch<0.:target.y-=pitch*5.
 	match phase:
 		"title":
 			eye=pos+Vector3(1.67+sin(time*.26)*.37,2.05,3.65)
-			target=Vector3(2.1,14.,47.)
+			target=Vector3(2.1,14.,161.)
 		"talk":
 			target=guard.position+Vector3.UP*1.47
 			eye=guard.position+Vector3(1.02,1.49,2.05)
@@ -422,13 +435,26 @@ func camera(dt):
 		eye.y+=1.65
 		target=pos+Vector3.UP*.97
 	eye.z=maxf(-14.27,eye.z)
-	if phase=="walk" and pos.z>17.:
-		var amount=smoothstep(17.,24.,pos.z)
+	if phase=="walk" and pos.z>131.:
+		var amount=smoothstep(131.,138.,pos.z)
 		target.y-=amount*.97
 		eye.y=maxf(eye.y+amount*.43,Trail.height(eye.z)+1.21)
 		eye.x=clampf(eye.x,Trail.center(eye.z)-Trail.width(eye.z),Trail.center(eye.z)+Trail.width(eye.z))
+	elif phase in ["walk","gate"] and absf(pos.x)>4.:
+		# Shorten the shoulder boom before it crosses door jambs or walls.
+		var pivot=pos+Vector3.UP*1.62
+		var desired=eye
+		eye=pivot
+		for i in range(1,25):
+			var sample=pivot.lerp(desired,i/24.)
+			if not Quay.allowed(sample,has_key):break
+			eye=sample
+		eye.y=clampf(eye.y,pos.y+1.35,pos.y+2.6)
+		target=pivot+forward*3.+Vector3.DOWN*pitch*2.
+		if eye.distance_to(pivot)<1.2:eye=pivot+forward*.34
 	elif phase in ["duel","walk","gate","key"]:eye.x=clampf(eye.x,-4.38,4.38)
 	cam.position=cam.position.lerp(eye,1.-exp(-dt*11.)) if seconds>.1 else eye
+	hero.visible=not (phase in ["walk","gate"] and absf(pos.x)>4. and cam.position.distance_to(pos+Vector3.UP*1.62)<1.25)
 	cam.look_at(target)
 	var focus=52. if phase=="talk" else (56. if phase=="duel" else 60.)
 	cam.fov=lerpf(cam.fov,focus-recoil*42.,1.-exp(-dt*8.))
