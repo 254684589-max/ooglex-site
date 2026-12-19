@@ -1,13 +1,13 @@
 {
   "contractVersion": 1,
   "dataset": "asset-tracker",
-  "generatedAt": "2026-12-18T21:50:47Z",
+  "generatedAt": "2026-12-19T23:23:22Z",
   "status": "degraded",
   "historyStatus": "tracked",
-  "lastAttemptAt": "2026-12-18T21:50:47Z",
-  "lastSuccessfulAt": "2026-12-18T21:50:47Z",
+  "lastAttemptAt": "2026-12-19T23:23:22Z",
+  "lastSuccessfulAt": "2026-12-19T23:23:22Z",
   "consecutiveFailures": 0,
-  "publishedSnapshotAt": "2026-12-18T21:50:47Z",
+  "publishedSnapshotAt": "2026-12-19T23:23:22Z",
   "snapshotPreserved": false,
   "failureReason": null,
   "coverage": {
@@ -15,14 +15,14 @@
     "publishedRecords": 133,
     "dynamicRecords": 133,
     "counts": {
-      "market": 131,
-      "fallback": 1,
+      "market": 130,
+      "fallback": 2,
       "estimate": 0,
       "unknown": 0,
       "unavailable": 1
     },
     "publishedCoveragePct": 100.0,
-    "freshCoveragePct": 98.5,
+    "freshCoveragePct": 97.74,
     "verifiedCoveragePct": 99.25,
     "availableCoveragePct": 99.25
   },
@@ -31,8 +31,8 @@
     "published": true,
     "producedRecords": 133,
     "counts": {
-      "market": 131,
-      "fallback": 1,
+      "market": 130,
+      "fallback": 2,
       "estimate": 0,
       "unknown": 0,
       "unavailable": 1
@@ -46,13 +46,13 @@
       "status": "degraded",
       "records": 133,
       "counts": {
-        "market": 131,
-        "fallback": 1,
+        "market": 130,
+        "fallback": 2,
         "estimate": 0,
         "unknown": 0,
         "unavailable": 1
       },
-      "lastSuccessAt": "2026-12-18T21:50:47Z"
+      "lastSuccessAt": "2026-12-19T23:23:22Z"
     }
   ],
   "recovery": {
