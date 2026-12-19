@@ -1,13 +1,13 @@
 {
   "admitted_par_spreads": 0,
   "last_run": {
-    "attempted_at": "2026-12-18T18:53:25.338113+00:00",
+    "attempted_at": "2026-12-19T18:22:22.027823+00:00",
     "attempts": {
-      "2026-12-11": "network_error",
-      "2026-12-14": "network_error",
-      "2026-12-15": "network_error",
-      "2026-12-16": "network_error",
-      "2026-12-17": "network_error"
+      "2026-12-14": "unchanged",
+      "2026-12-15": "unchanged",
+      "2026-12-16": "new_report",
+      "2026-12-17": "new_report",
+      "2026-12-18": "new_report"
     }
   },
   "publication_enabled": false,
@@ -674,6 +674,57 @@
         "report_generated_at": "2026-12-15T19:00:02-05:00",
         "report_rows": 25,
         "sha256": "6d83b641f05373b5356cfc0fd456cbbf2f27f12825f9ac796e72b0a59da95ea7",
+        "verified_reference_entities": 0
+      }
+    ],
+    "2026-12-16": [
+      {
+        "admitted_par_spreads": 0,
+        "candidate_issuer_count": 0,
+        "candidate_issuer_ids": [],
+        "classification_counts": {
+          "contract_excluded": 14,
+          "unmatched_label": 16
+        },
+        "first_retrieved_at": "2026-12-19T18:22:15.777970+00:00",
+        "report_generated_at": "2026-12-16T19:00:02-05:00",
+        "report_rows": 30,
+        "sha256": "8625c6d783471401186e3da6b3e9157872ce3992b4adec2d91dea4483c172217",
+        "verified_reference_entities": 0
+      }
+    ],
+    "2026-12-17": [
+      {
+        "admitted_par_spreads": 0,
+        "candidate_issuer_count": 0,
+        "candidate_issuer_ids": [],
+        "classification_counts": {
+          "contract_excluded": 6,
+          "unmatched_label": 16
+        },
+        "first_retrieved_at": "2026-12-19T18:22:18.944124+00:00",
+        "report_generated_at": "2026-12-17T19:00:02-05:00",
+        "report_rows": 22,
+        "sha256": "14d7f6a32dd7c5f74a079b61c6fe022472c128f2d62dc8a72591b85d586fb5ef",
+        "verified_reference_entities": 0
+      }
+    ],
+    "2026-12-18": [
+      {
+        "admitted_par_spreads": 0,
+        "candidate_issuer_count": 1,
+        "candidate_issuer_ids": [
+          "meta"
+        ],
+        "classification_counts": {
+          "contract_excluded": 4,
+          "coupon_collision": 1,
+          "unmatched_label": 6
+        },
+        "first_retrieved_at": "2026-12-19T18:22:22.027809+00:00",
+        "report_generated_at": "2026-12-18T19:00:04-05:00",
+        "report_rows": 11,
+        "sha256": "262119c26ca412608c0980ca728d8023f6935628209138115c40f8b0366a96ea",
         "verified_reference_entities": 0
       }
     ]
