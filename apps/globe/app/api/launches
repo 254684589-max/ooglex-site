@@ -4,764 +4,6 @@
  "previous": null,
  "results": [
   {
-   "id": "e0a11eb1-0bda-4872-b36b-140247fd5c60",
-   "url": "https://ll.thespacedevs.com/2.3.0/launches/e0a11eb1-0bda-4872-b36b-140247fd5c60/",
-   "name": "Long March 2D | Shijian 24",
-   "response_mode": "detailed",
-   "slug": "long-march-2d-shijian-24",
-   "launch_designator": "2026-259",
-   "status": {
-    "id": 3,
-    "name": "Launch Successful",
-    "abbrev": "Success",
-    "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
-   },
-   "last_updated": "2026-11-22T02:11:31Z",
-   "net": "2026-11-18T22:51:00Z",
-   "net_precision": {
-    "id": 1,
-    "name": "Minute",
-    "abbrev": "MIN",
-    "description": "The T-0 is accurate to the minute."
-   },
-   "window_end": "2026-11-18T23:05:00Z",
-   "window_start": "2026-11-18T22:43:00Z",
-   "image": {
-    "id": 1768,
-    "name": "[AUTO] Long March 2D - image",
-    "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long2520march25202d_image_20190222031211.jpeg",
-    "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193719.jpeg",
-    "credit": null,
-    "license": {
-     "id": 1,
-     "name": "Unknown",
-     "priority": 9,
-     "link": null
-    },
-    "single_use": true,
-    "variants": []
-   },
-   "infographic": null,
-   "probability": null,
-   "weather_concerns": null,
-   "failreason": "",
-   "hashtag": null,
-   "launch_service_provider": {
-    "response_mode": "normal",
-    "id": 88,
-    "url": "https://ll.thespacedevs.com/2.3.0/agencies/88/",
-    "name": "China Aerospace Science and Technology Corporation",
-    "abbrev": "CASC",
-    "type": {
-     "id": 1,
-     "name": "Government"
-    },
-    "featured": true,
-    "country": [
-     {
-      "id": 6,
-      "name": "China",
-      "alpha_2_code": "CN",
-      "alpha_3_code": "CHN",
-      "nationality_name": "Chinese",
-      "nationality_name_composed": "Sino"
-     }
-    ],
-    "description": "The China Aerospace Science and Technology Corporation (CASC) is the main contractor for the Chinese space program. It is state-owned and has a number of subordinate entities which design, develop and manufacture a range of spacecraft, launch vehicles, strategic and tactical missile systems, and ground equipment. It was officially established in July 1999 as part of a Chinese government reform drive, having previously been one part of the former China Aerospace Corporation. Various incarnations of the program date back to 1956.",
-    "administrator": "Chairman & President: Lei Fanpei",
-    "founding_year": 1999,
-    "launchers": "Long March",
-    "spacecraft": "",
-    "parent": null,
-    "image": {
-     "id": 8,
-     "name": "[AUTO] China Aerospace Science and Technology Corporation - image",
-     "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_image_20191228094408.jpeg",
-     "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184558.jpeg",
-     "credit": null,
-     "license": {
-      "id": 1,
-      "name": "Unknown",
-      "priority": 9,
-      "link": null
-     },
-     "single_use": true,
-     "variants": []
-    },
-    "logo": {
-     "id": 124,
-     "name": "[AUTO] China Aerospace Science and Technology Corporation - logo",
-     "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_logo_20220826093937.png",
-     "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184933.png",
-     "credit": null,
-     "license": {
-      "id": 1,
-      "name": "Unknown",
-      "priority": 9,
-      "link": null
-     },
-     "single_use": true,
-     "variants": []
-    },
-    "social_logo": {
-     "id": 50,
-     "name": "[AUTO] China Aerospace Science and Technology Corporation - social_logo",
-     "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_nation_20230604193716.png",
-     "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184746.png",
-     "credit": null,
-     "license": {
-      "id": 1,
-      "name": "Unknown",
-      "priority": 9,
-      "link": null
-     },
-     "single_use": true,
-     "variants": []
-    },
-    "total_launch_count": 633,
-    "consecutive_successful_launches": 24,
-    "successful_launches": 617,
-    "failed_launches": 16,
-    "pending_launches": 9,
-    "consecutive_successful_landings": 1,
-    "successful_landings": 1,
-    "failed_landings": 1,
-    "attempted_landings": 2,
-    "successful_landings_spacecraft": 3,
-    "failed_landings_spacecraft": 0,
-    "attempted_landings_spacecraft": 3,
-    "successful_landings_payload": 2,
-    "failed_landings_payload": 0,
-    "attempted_landings_payload": 2,
-    "info_url": "https://english.spacechina.com/",
-    "wiki_url": "https://en.wikipedia.org/wiki/China_Aerospace_Science_and_Technology_Corporation",
-    "social_media_links": []
-   },
-   "rocket": {
-    "id": 9299,
-    "configuration": {
-     "response_mode": "detailed",
-     "id": 17,
-     "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/17/",
-     "name": "Long March 2D",
-     "families": [
-      {
-       "response_mode": "detailed",
-       "id": 106,
-       "name": "Long March",
-       "manufacturer": [
-        {
-         "response_mode": "normal",
-         "id": 88,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/88/",
-         "name": "China Aerospace Science and Technology Corporation",
-         "abbrev": "CASC",
-         "type": {
-          "id": 1,
-          "name": "Government"
-         },
-         "featured": true,
-         "country": [
-          {
-           "id": 6,
-           "name": "China",
-           "alpha_2_code": "CN",
-           "alpha_3_code": "CHN",
-           "nationality_name": "Chinese",
-           "nationality_name_composed": "Sino"
-          }
-         ],
-         "description": "The China Aerospace Science and Technology Corporation (CASC) is the main contractor for the Chinese space program. It is state-owned and has a number of subordinate entities which design, develop and manufacture a range of spacecraft, launch vehicles, strategic and tactical missile systems, and ground equipment. It was officially established in July 1999 as part of a Chinese government reform drive, having previously been one part of the former China Aerospace Corporation. Various incarnations of the program date back to 1956.",
-         "administrator": "Chairman & President: Lei Fanpei",
-         "founding_year": 1999,
-         "launchers": "Long March",
-         "spacecraft": "",
-         "parent": null,
-         "image": {
-          "id": 8,
-          "name": "[AUTO] China Aerospace Science and Technology Corporation - image",
-          "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_image_20191228094408.jpeg",
-          "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184558.jpeg",
-          "credit": null,
-          "license": {
-           "id": 1,
-           "name": "Unknown",
-           "priority": 9,
-           "link": null
-          },
-          "single_use": true,
-          "variants": []
-         },
-         "logo": {
-          "id": 124,
-          "name": "[AUTO] China Aerospace Science and Technology Corporation - logo",
-          "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_logo_20220826093937.png",
-          "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184933.png",
-          "credit": null,
-          "license": {
-           "id": 1,
-           "name": "Unknown",
-           "priority": 9,
-           "link": null
-          },
-          "single_use": true,
-          "variants": []
-         },
-         "social_logo": {
-          "id": 50,
-          "name": "[AUTO] China Aerospace Science and Technology Corporation - social_logo",
-          "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_nation_20230604193716.png",
-          "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184746.png",
-          "credit": null,
-          "license": {
-           "id": 1,
-           "name": "Unknown",
-           "priority": 9,
-           "link": null
-          },
-          "single_use": true,
-          "variants": []
-         },
-         "total_launch_count": 633,
-         "consecutive_successful_launches": 24,
-         "successful_launches": 617,
-         "failed_launches": 16,
-         "pending_launches": 9,
-         "consecutive_successful_landings": 1,
-         "successful_landings": 1,
-         "failed_landings": 1,
-         "attempted_landings": 2,
-         "successful_landings_spacecraft": 3,
-         "failed_landings_spacecraft": 0,
-         "attempted_landings_spacecraft": 3,
-         "successful_landings_payload": 2,
-         "failed_landings_payload": 0,
-         "attempted_landings_payload": 2,
-         "info_url": "https://english.spacechina.com/",
-         "wiki_url": "https://en.wikipedia.org/wiki/China_Aerospace_Science_and_Technology_Corporation",
-         "social_media_links": []
-        }
-       ],
-       "parent": null,
-       "description": "",
-       "active": true,
-       "maiden_flight": "1970-04-24",
-       "total_launch_count": 686,
-       "consecutive_successful_launches": 24,
-       "successful_launches": 666,
-       "failed_launches": 20,
-       "pending_launches": 7,
-       "attempted_landings": 2,
-       "successful_landings": 1,
-       "failed_landings": 1,
-       "consecutive_successful_landings": 1
-      },
-      {
-       "response_mode": "detailed",
-       "id": 109,
-       "name": "Long March 2",
-       "manufacturer": [
-        {
-         "response_mode": "normal",
-         "id": 88,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/88/",
-         "name": "China Aerospace Science and Technology Corporation",
-         "abbrev": "CASC",
-         "type": {
-          "id": 1,
-          "name": "Government"
-         },
-         "featured": true,
-         "country": [
-          {
-           "id": 6,
-           "name": "China",
-           "alpha_2_code": "CN",
-           "alpha_3_code": "CHN",
-           "nationality_name": "Chinese",
-           "nationality_name_composed": "Sino"
-          }
-         ],
-         "description": "The China Aerospace Science and Technology Corporation (CASC) is the main contractor for the Chinese space program. It is state-owned and has a number of subordinate entities which design, develop and manufacture a range of spacecraft, launch vehicles, strategic and tactical missile systems, and ground equipment. It was officially established in July 1999 as part of a Chinese government reform drive, having previously been one part of the former China Aerospace Corporation. Various incarnations of the program date back to 1956.",
-         "administrator": "Chairman & President: Lei Fanpei",
-         "founding_year": 1999,
-         "launchers": "Long March",
-         "spacecraft": "",
-         "parent": null,
-         "image": {
-          "id": 8,
-          "name": "[AUTO] China Aerospace Science and Technology Corporation - image",
-          "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_image_20191228094408.jpeg",
-          "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184558.jpeg",
-          "credit": null,
-          "license": {
-           "id": 1,
-           "name": "Unknown",
-           "priority": 9,
-           "link": null
-          },
-          "single_use": true,
-          "variants": []
-         },
-         "logo": {
-          "id": 124,
-          "name": "[AUTO] China Aerospace Science and Technology Corporation - logo",
-          "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_logo_20220826093937.png",
-          "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184933.png",
-          "credit": null,
-          "license": {
-           "id": 1,
-           "name": "Unknown",
-           "priority": 9,
-           "link": null
-          },
-          "single_use": true,
-          "variants": []
-         },
-         "social_logo": {
-          "id": 50,
-          "name": "[AUTO] China Aerospace Science and Technology Corporation - social_logo",
-          "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_nation_20230604193716.png",
-          "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184746.png",
-          "credit": null,
-          "license": {
-           "id": 1,
-           "name": "Unknown",
-           "priority": 9,
-           "link": null
-          },
-          "single_use": true,
-          "variants": []
-         },
-         "total_launch_count": 633,
-         "consecutive_successful_launches": 24,
-         "successful_launches": 617,
-         "failed_launches": 16,
-         "pending_launches": 9,
-         "consecutive_successful_landings": 1,
-         "successful_landings": 1,
-         "failed_landings": 1,
-         "attempted_landings": 2,
-         "successful_landings_spacecraft": 3,
-         "failed_landings_spacecraft": 0,
-         "attempted_landings_spacecraft": 3,
-         "successful_landings_payload": 2,
-         "failed_landings_payload": 0,
-         "attempted_landings_payload": 2,
-         "info_url": "https://english.spacechina.com/",
-         "wiki_url": "https://en.wikipedia.org/wiki/China_Aerospace_Science_and_Technology_Corporation",
-         "social_media_links": []
-        }
-       ],
-       "parent": {
-        "response_mode": "normal",
-        "id": 106,
-        "name": "Long March",
-        "manufacturer": [
-         {
-          "response_mode": "normal",
-          "id": 88,
-          "url": "https://ll.thespacedevs.com/2.3.0/agencies/88/",
-          "name": "China Aerospace Science and Technology Corporation",
-          "abbrev": "CASC",
-          "type": {
-           "id": 1,
-           "name": "Government"
-          },
-          "featured": true,
-          "country": [
-           {
-            "id": 6,
-            "name": "China",
-            "alpha_2_code": "CN",
-            "alpha_3_code": "CHN",
-            "nationality_name": "Chinese",
-            "nationality_name_composed": "Sino"
-           }
-          ],
-          "description": "The China Aerospace Science and Technology Corporation (CASC) is the main contractor for the Chinese space program. It is state-owned and has a number of subordinate entities which design, develop and manufacture a range of spacecraft, launch vehicles, strategic and tactical missile systems, and ground equipment. It was officially established in July 1999 as part of a Chinese government reform drive, having previously been one part of the former China Aerospace Corporation. Various incarnations of the program date back to 1956.",
-          "administrator": "Chairman & President: Lei Fanpei",
-          "founding_year": 1999,
-          "launchers": "Long March",
-          "spacecraft": "",
-          "parent": null,
-          "image": {
-           "id": 8,
-           "name": "[AUTO] China Aerospace Science and Technology Corporation - image",
-           "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_image_20191228094408.jpeg",
-           "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184558.jpeg",
-           "credit": null,
-           "license": {
-            "id": 1,
-            "name": "Unknown",
-            "priority": 9,
-            "link": null
-           },
-           "single_use": true,
-           "variants": []
-          },
-          "logo": {
-           "id": 124,
-           "name": "[AUTO] China Aerospace Science and Technology Corporation - logo",
-           "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_logo_20220826093937.png",
-           "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184933.png",
-           "credit": null,
-           "license": {
-            "id": 1,
-            "name": "Unknown",
-            "priority": 9,
-            "link": null
-           },
-           "single_use": true,
-           "variants": []
-          },
-          "social_logo": {
-           "id": 50,
-           "name": "[AUTO] China Aerospace Science and Technology Corporation - social_logo",
-           "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_nation_20230604193716.png",
-           "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184746.png",
-           "credit": null,
-           "license": {
-            "id": 1,
-            "name": "Unknown",
-            "priority": 9,
-            "link": null
-           },
-           "single_use": true,
-           "variants": []
-          }
-         }
-        ],
-        "parent": null
-       },
-       "description": "",
-       "active": true,
-       "maiden_flight": "1974-11-05",
-       "total_launch_count": 238,
-       "consecutive_successful_launches": 44,
-       "successful_launches": 232,
-       "failed_launches": 6,
-       "pending_launches": 0,
-       "attempted_landings": 0,
-       "successful_landings": 0,
-       "failed_landings": 0,
-       "consecutive_successful_landings": 0
-      }
-     ],
-     "full_name": "Long March 2D",
-     "variant": "D",
-     "active": true,
-     "is_placeholder": false,
-     "manufacturer": {
-      "response_mode": "normal",
-      "id": 88,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/88/",
-      "name": "China Aerospace Science and Technology Corporation",
-      "abbrev": "CASC",
-      "type": {
-       "id": 1,
-       "name": "Government"
-      },
-      "featured": true,
-      "country": [
-       {
-        "id": 6,
-        "name": "China",
-        "alpha_2_code": "CN",
-        "alpha_3_code": "CHN",
-        "nationality_name": "Chinese",
-        "nationality_name_composed": "Sino"
-       }
-      ],
-      "description": "The China Aerospace Science and Technology Corporation (CASC) is the main contractor for the Chinese space program. It is state-owned and has a number of subordinate entities which design, develop and manufacture a range of spacecraft, launch vehicles, strategic and tactical missile systems, and ground equipment. It was officially established in July 1999 as part of a Chinese government reform drive, having previously been one part of the former China Aerospace Corporation. Various incarnations of the program date back to 1956.",
-      "administrator": "Chairman & President: Lei Fanpei",
-      "founding_year": 1999,
-      "launchers": "Long March",
-      "spacecraft": "",
-      "parent": null,
-      "image": {
-       "id": 8,
-       "name": "[AUTO] China Aerospace Science and Technology Corporation - image",
-       "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_image_20191228094408.jpeg",
-       "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184558.jpeg",
-       "credit": null,
-       "license": {
-        "id": 1,
-        "name": "Unknown",
-        "priority": 9,
-        "link": null
-       },
-       "single_use": true,
-       "variants": []
-      },
-      "logo": {
-       "id": 124,
-       "name": "[AUTO] China Aerospace Science and Technology Corporation - logo",
-       "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_logo_20220826093937.png",
-       "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184933.png",
-       "credit": null,
-       "license": {
-        "id": 1,
-        "name": "Unknown",
-        "priority": 9,
-        "link": null
-       },
-       "single_use": true,
-       "variants": []
-      },
-      "social_logo": {
-       "id": 50,
-       "name": "[AUTO] China Aerospace Science and Technology Corporation - social_logo",
-       "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_nation_20230604193716.png",
-       "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184746.png",
-       "credit": null,
-       "license": {
-        "id": 1,
-        "name": "Unknown",
-        "priority": 9,
-        "link": null
-       },
-       "single_use": true,
-       "variants": []
-      },
-      "total_launch_count": 633,
-      "consecutive_successful_launches": 24,
-      "successful_launches": 617,
-      "failed_launches": 16,
-      "pending_launches": 9,
-      "consecutive_successful_landings": 1,
-      "successful_landings": 1,
-      "failed_landings": 1,
-      "attempted_landings": 2,
-      "successful_landings_spacecraft": 3,
-      "failed_landings_spacecraft": 0,
-      "attempted_landings_spacecraft": 3,
-      "successful_landings_payload": 2,
-      "failed_landings_payload": 0,
-      "attempted_landings_payload": 2,
-      "info_url": "https://english.spacechina.com/",
-      "wiki_url": "https://en.wikipedia.org/wiki/China_Aerospace_Science_and_Technology_Corporation",
-      "social_media_links": []
-     },
-     "program": [],
-     "reusable": false,
-     "image": {
-      "id": 1768,
-      "name": "[AUTO] Long March 2D - image",
-      "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long2520march25202d_image_20190222031211.jpeg",
-      "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305193719.jpeg",
-      "credit": null,
-      "license": {
-       "id": 1,
-       "name": "Unknown",
-       "priority": 9,
-       "link": null
-      },
-      "single_use": true,
-      "variants": []
-     },
-     "info_url": null,
-     "wiki_url": "https://en.wikipedia.org/wiki/Long_March_(rocket_family)",
-     "description": "The Long March 2D, also known as the Chang Zheng 2D, CZ-2D and LM-2D, is a Chinese orbital carrier rocket. It is a 2-stage carrier rocket mainly used for launching LEO and SSO satellites.",
-     "alias": "",
-     "min_stage": 1,
-     "max_stage": 2,
-     "length": 38.3,
-     "diameter": 3.35,
-     "maiden_flight": "1992-08-09",
-     "launch_cost": 30000000,
-     "launch_mass": 232.0,
-     "leo_capacity": 3500.0,
-     "gto_capacity": 0.0,
-     "geo_capacity": null,
-     "sso_capacity": 1300.0,
-     "to_thrust": 2962.0,
-     "apogee": 500.0,
-     "total_launch_count": 104,
-     "consecutive_successful_launches": 72,
-     "successful_launches": 103,
-     "failed_launches": 1,
-     "pending_launches": 0,
-     "attempted_landings": 0,
-     "successful_landings": 0,
-     "failed_landings": 0,
-     "consecutive_successful_landings": 0,
-     "fastest_turnaround": "P1DT20H14M"
-    },
-    "launcher_stage": [],
-    "spacecraft_stage": [],
-    "payloads": []
-   },
-   "mission": {
-    "id": 7898,
-    "name": "Shijian 24",
-    "type": "Government/Top Secret",
-    "description": "Experimental Chinese satellite of unknown purposes.",
-    "image": null,
-    "orbit": {
-     "id": 17,
-     "name": "Sun-Synchronous Orbit",
-     "abbrev": "SSO",
-     "celestial_body": {
-      "response_mode": "list",
-      "id": 1,
-      "name": "Earth"
-     }
-    },
-    "agencies": [],
-    "info_urls": [],
-    "vid_urls": []
-   },
-   "pad": {
-    "id": 25,
-    "url": "https://ll.thespacedevs.com/2.3.0/pads/25/",
-    "active": true,
-    "agencies": [],
-    "name": "Launch Complex 9",
-    "image": {
-     "id": 2125,
-     "name": "CZ-4B liftoff from LC-9 (Gaofen-11-05)",
-     "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-4b_liftoff__image_20240719064703.jpeg",
-     "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-4b_liftoff__image_thumbnail_20240719064704.jpeg",
-     "credit": "中国航天科技集团",
-     "license": {
-      "id": 1,
-      "name": "Unknown",
-      "priority": 9,
-      "link": null
-     },
-     "single_use": false,
-     "variants": []
-    },
-    "description": "",
-    "info_url": null,
-    "wiki_url": null,
-    "map_url": "https://www.google.com/maps?q=38.863128,111.589567",
-    "latitude": 38.863128,
-    "longitude": 111.589567,
-    "country": {
-     "id": 6,
-     "name": "China",
-     "alpha_2_code": "CN",
-     "alpha_3_code": "CHN",
-     "nationality_name": "Chinese",
-     "nationality_name_composed": "Sino"
-    },
-    "map_image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/map_images/pad_25_20200803143501.jpg",
-    "total_launch_count": 82,
-    "orbital_launch_attempt_count": 82,
-    "fastest_turnaround": "P16DT20H3M",
-    "location": {
-     "response_mode": "normal",
-     "id": 19,
-     "url": "https://ll.thespacedevs.com/2.3.0/locations/19/",
-     "name": "Taiyuan Satellite Launch Center, People's Republic of China",
-     "celestial_body": {
-      "response_mode": "normal",
-      "id": 1,
-      "name": "Earth",
-      "type": {
-       "id": 1,
-       "name": "Planet"
-      },
-      "diameter": 12742000.0,
-      "mass": 5.972168e+24,
-      "gravity": 9.80655,
-      "length_of_day": "1 00:00:00",
-      "atmosphere": true,
-      "image": {
-       "id": 2040,
-       "name": "Earth (Apollo 17)",
-       "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/earth_2528apol_image_20240402194304.jpeg",
-       "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/earth_2528apol_image_thumbnail_20240402194305.jpeg",
-       "credit": "NASA",
-       "license": {
-        "id": 4,
-        "name": "NASA Image and Media Guidelines",
-        "priority": 0,
-        "link": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
-       },
-       "single_use": true,
-       "variants": []
-      },
-      "description": "Earth is the third planet from the Sun and the only astronomical object known to harbor life.",
-      "wiki_url": "https://en.wikipedia.org/wiki/Earth",
-      "total_attempted_launches": 7694,
-      "successful_launches": 7135,
-      "failed_launches": 559,
-      "total_attempted_landings": 1401,
-      "successful_landings": 1351,
-      "failed_landings": 50
-     },
-     "active": true,
-     "country": {
-      "id": 6,
-      "name": "China",
-      "alpha_2_code": "CN",
-      "alpha_3_code": "CHN",
-      "nationality_name": "Chinese",
-      "nationality_name_composed": "Sino"
-     },
-     "description": "The Taiyuan Satellite Launch Center is a People's Republic of China space and defense launch facility. It is situated in Kelan County, Xinzhou, Shanxi Province and is the second of four launch sites having been founded in March 1966 and coming into full operation in 1968.",
-     "image": {
-      "id": 1369,
-      "name": "[AUTO] Long March 2D | 6 x Jilin-1, Qilu-2/3 & others - image",
-      "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long2520march_image_20230907134308.jpeg",
-      "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192538.jpeg",
-      "credit": null,
-      "license": {
-       "id": 1,
-       "name": "Unknown",
-       "priority": 9,
-       "link": null
-      },
-      "single_use": true,
-      "variants": []
-     },
-     "map_image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/map_images/location_19_20200803142421.jpg",
-     "longitude": 111.608,
-     "latitude": 38.8491,
-     "timezone_name": "Asia/Shanghai",
-     "total_launch_count": 167,
-     "total_landing_count": 0
-    }
-   },
-   "webcast_live": false,
-   "program": [],
-   "orbital_launch_attempt_count": 7441,
-   "location_launch_attempt_count": 164,
-   "pad_launch_attempt_count": 81,
-   "agency_launch_attempt_count": 625,
-   "orbital_launch_attempt_count_year": 268,
-   "location_launch_attempt_count_year": 15,
-   "pad_launch_attempt_count_year": 4,
-   "agency_launch_attempt_count_year": 55,
-   "flightclub_url": null,
-   "updates": [
-    {
-     "id": 16797,
-     "profile_image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/profile_images/cosmic2520penguin_profile_20210817212020.png",
-     "comment": "Launch success.",
-     "info_url": "https://m.weibo.cn/detail/5366863670542433",
-     "created_by": "Cosmic_Penguin",
-     "created_on": "2026-11-18T23:26:00Z"
-    },
-    {
-     "id": 16754,
-     "profile_image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/profile_images/cosmic2520penguin_profile_20210817212020.png",
-     "comment": "Added launch per NOTAMs; Payload and launch vehicle identities uncertain.",
-     "info_url": "https://forum.nasaspaceflight.com/index.php?topic=57867.msg2840235#msg2840235",
-     "created_by": "Cosmic_Penguin",
-     "created_on": "2026-11-12T19:18:00Z"
-    }
-   ],
-   "info_urls": [],
-   "vid_urls": [],
-   "timeline": [],
-   "pad_turnaround": "P60DT12H1M",
-   "mission_patches": []
-  },
-  {
    "id": "a2975167-7c6f-4403-99e1-b40df17c8140",
    "url": "https://ll.thespacedevs.com/2.3.0/launches/a2975167-7c6f-4403-99e1-b40df17c8140/",
    "name": "Long March 8A | SatNet LEO Group 30",
@@ -876,9 +118,9 @@
      "single_use": true,
      "variants": []
     },
-    "total_launch_count": 633,
-    "consecutive_successful_launches": 24,
-    "successful_launches": 617,
+    "total_launch_count": 634,
+    "consecutive_successful_launches": 25,
+    "successful_launches": 618,
     "failed_launches": 16,
     "pending_launches": 9,
     "consecutive_successful_landings": 1,
@@ -980,9 +222,9 @@
           "single_use": true,
           "variants": []
          },
-         "total_launch_count": 633,
-         "consecutive_successful_launches": 24,
-         "successful_launches": 617,
+         "total_launch_count": 634,
+         "consecutive_successful_launches": 25,
+         "successful_launches": 618,
          "failed_launches": 16,
          "pending_launches": 9,
          "consecutive_successful_landings": 1,
@@ -1008,7 +250,7 @@
        "consecutive_successful_launches": 24,
        "successful_launches": 666,
        "failed_launches": 20,
-       "pending_launches": 7,
+       "pending_launches": 9,
        "attempted_landings": 2,
        "successful_landings": 1,
        "failed_landings": 1,
@@ -1091,9 +333,9 @@
           "single_use": true,
           "variants": []
          },
-         "total_launch_count": 633,
-         "consecutive_successful_launches": 24,
-         "successful_launches": 617,
+         "total_launch_count": 634,
+         "consecutive_successful_launches": 25,
+         "successful_launches": 618,
          "failed_launches": 16,
          "pending_launches": 9,
          "consecutive_successful_landings": 1,
@@ -1199,7 +441,7 @@
        "consecutive_successful_launches": 20,
        "successful_launches": 20,
        "failed_launches": 0,
-       "pending_launches": 0,
+       "pending_launches": 1,
        "attempted_landings": 0,
        "successful_landings": 0,
        "failed_landings": 0,
@@ -1282,9 +524,9 @@
        "single_use": true,
        "variants": []
       },
-      "total_launch_count": 633,
-      "consecutive_successful_launches": 24,
-      "successful_launches": 617,
+      "total_launch_count": 634,
+      "consecutive_successful_launches": 25,
+      "successful_launches": 618,
       "failed_launches": 16,
       "pending_launches": 9,
       "consecutive_successful_landings": 1,
@@ -5093,7 +4335,7 @@
     "abbrev": "Success",
     "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
    },
-   "last_updated": "2026-12-17T15:00:16Z",
+   "last_updated": "2026-12-18T14:59:44Z",
    "net": "2026-11-24T10:17:46Z",
    "net_precision": {
     "id": 0,
@@ -5583,8 +4825,8 @@
         "variants": []
        },
        "in_space": true,
-       "time_in_space": "P23DT4H39M45S",
-       "time_docked": "P21DT2H49M31S",
+       "time_in_space": "P24DT4H39M20S",
+       "time_docked": "P22DT2H49M6S",
        "flights_count": 1,
        "mission_ends_count": 0,
        "status": {
@@ -5835,7 +5077,7 @@
         "description": "Spacecraft burned up in the atmosphere"
        }
       },
-      "duration": "P23DT4H42M29.839028S",
+      "duration": "P24DT4H41M58.125402S",
       "turn_around_time": null,
       "response_mode": "detailed",
       "launch_crew": [],
@@ -6511,7 +5753,7 @@
     "consecutive_successful_launches": 17,
     "successful_launches": 314,
     "failed_launches": 15,
-    "pending_launches": 49,
+    "pending_launches": 50,
     "consecutive_successful_landings": 0,
     "successful_landings": 0,
     "failed_landings": 0,
@@ -6715,7 +5957,7 @@
          "consecutive_successful_launches": 17,
          "successful_launches": 314,
          "failed_launches": 15,
-         "pending_launches": 49,
+         "pending_launches": 50,
          "consecutive_successful_landings": 0,
          "successful_landings": 0,
          "failed_landings": 0,
@@ -6822,7 +6064,7 @@
        "consecutive_successful_launches": 30,
        "successful_launches": 259,
        "failed_launches": 12,
-       "pending_launches": 50,
+       "pending_launches": 49,
        "attempted_landings": 0,
        "successful_landings": 0,
        "failed_landings": 0,
@@ -6926,7 +6168,7 @@
          "consecutive_successful_launches": 17,
          "successful_launches": 314,
          "failed_launches": 15,
-         "pending_launches": 49,
+         "pending_launches": 50,
          "consecutive_successful_landings": 0,
          "successful_landings": 0,
          "failed_landings": 0,
@@ -7130,7 +6372,7 @@
        "consecutive_successful_launches": 10,
        "successful_launches": 10,
        "failed_launches": 0,
-       "pending_launches": 50,
+       "pending_launches": 49,
        "attempted_landings": 0,
        "successful_landings": 0,
        "failed_landings": 0,
@@ -9917,7 +9159,7 @@
     "abbrev": "Success",
     "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
    },
-   "last_updated": "2026-12-17T15:00:16Z",
+   "last_updated": "2026-12-18T14:59:44Z",
    "net": "2026-11-25T00:18:52Z",
    "net_precision": {
     "id": 0,
@@ -10019,9 +9261,9 @@
      "single_use": true,
      "variants": []
     },
-    "total_launch_count": 633,
-    "consecutive_successful_launches": 24,
-    "successful_launches": 617,
+    "total_launch_count": 634,
+    "consecutive_successful_launches": 25,
+    "successful_launches": 618,
     "failed_launches": 16,
     "pending_launches": 9,
     "consecutive_successful_landings": 1,
@@ -10123,9 +9365,9 @@
           "single_use": true,
           "variants": []
          },
-         "total_launch_count": 633,
-         "consecutive_successful_launches": 24,
-         "successful_launches": 617,
+         "total_launch_count": 634,
+         "consecutive_successful_launches": 25,
+         "successful_launches": 618,
          "failed_launches": 16,
          "pending_launches": 9,
          "consecutive_successful_landings": 1,
@@ -10151,7 +9393,7 @@
        "consecutive_successful_launches": 24,
        "successful_launches": 666,
        "failed_launches": 20,
-       "pending_launches": 7,
+       "pending_launches": 9,
        "attempted_landings": 2,
        "successful_landings": 1,
        "failed_landings": 1,
@@ -10234,9 +9476,9 @@
           "single_use": true,
           "variants": []
          },
-         "total_launch_count": 633,
-         "consecutive_successful_launches": 24,
-         "successful_launches": 617,
+         "total_launch_count": 634,
+         "consecutive_successful_launches": 25,
+         "successful_launches": 618,
          "failed_launches": 16,
          "pending_launches": 9,
          "consecutive_successful_landings": 1,
@@ -10342,7 +9584,7 @@
        "consecutive_successful_launches": 44,
        "successful_launches": 232,
        "failed_launches": 6,
-       "pending_launches": 0,
+       "pending_launches": 1,
        "attempted_landings": 0,
        "successful_landings": 0,
        "failed_landings": 0,
@@ -10425,9 +9667,9 @@
        "single_use": true,
        "variants": []
       },
-      "total_launch_count": 633,
-      "consecutive_successful_launches": 24,
-      "successful_launches": 617,
+      "total_launch_count": 634,
+      "consecutive_successful_launches": 25,
+      "successful_launches": 618,
       "failed_launches": 16,
       "pending_launches": 9,
       "consecutive_successful_landings": 1,
@@ -10519,8 +9761,8 @@
         "variants": []
        },
        "in_space": true,
-       "time_in_space": "P22DT14H38M39S",
-       "time_docked": "P22DT11H1M32S",
+       "time_in_space": "P23DT14H38M14S",
+       "time_docked": "P23DT11H1M6S",
        "flights_count": 1,
        "mission_ends_count": 0,
        "status": {
@@ -10724,7 +9966,7 @@
         "description": "Unpowered landing using parachute(s)."
        }
       },
-      "duration": "P22DT14H41M24.223214S",
+      "duration": "P23DT14H40M52.330983S",
       "turn_around_time": null,
       "response_mode": "detailed",
       "launch_crew": [
@@ -10775,7 +10017,7 @@
           "name": "Government"
          },
          "in_space": true,
-         "time_in_space": "P302DT1H17M55S",
+         "time_in_space": "P303DT1H18M4S",
          "eva_time": "PT22H13M",
          "age": 51,
          "date_of_birth": "1975-10-01",
@@ -10913,7 +10155,7 @@
           "name": "Government"
          },
          "in_space": true,
-         "time_in_space": "P22DT14H35M47S",
+         "time_in_space": "P23DT14H35M44S",
          "eva_time": "P0D",
          "age": 39,
          "date_of_birth": "1987-10-19",
@@ -10985,7 +10227,7 @@
           "name": "Government"
          },
          "in_space": true,
-         "time_in_space": "P302DT1H17M55S",
+         "time_in_space": "P303DT1H18M4S",
          "eva_time": "PT22H13M",
          "age": 51,
          "date_of_birth": "1975-10-01",
@@ -11054,7 +10296,7 @@
           "name": "Government"
          },
          "in_space": true,
-         "time_in_space": "P22DT14H35M47S",
+         "time_in_space": "P23DT14H35M44S",
          "eva_time": "P0D",
          "age": 39,
          "date_of_birth": "1987-10-19",
@@ -11123,7 +10365,7 @@
           "name": "Government"
          },
          "in_space": true,
-         "time_in_space": "P360DT22H26M4S",
+         "time_in_space": "P361DT22H26M9S",
          "eva_time": "PT13H24M",
          "age": 40,
          "date_of_birth": "1986-09-01",
@@ -11777,9 +11019,9 @@
      "single_use": true,
      "variants": []
     },
-    "total_launch_count": 633,
-    "consecutive_successful_launches": 24,
-    "successful_launches": 617,
+    "total_launch_count": 634,
+    "consecutive_successful_launches": 25,
+    "successful_launches": 618,
     "failed_launches": 16,
     "pending_launches": 9,
     "consecutive_successful_landings": 1,
@@ -11881,9 +11123,9 @@
           "single_use": true,
           "variants": []
          },
-         "total_launch_count": 633,
-         "consecutive_successful_launches": 24,
-         "successful_launches": 617,
+         "total_launch_count": 634,
+         "consecutive_successful_launches": 25,
+         "successful_launches": 618,
          "failed_launches": 16,
          "pending_launches": 9,
          "consecutive_successful_landings": 1,
@@ -11909,7 +11151,7 @@
        "consecutive_successful_launches": 24,
        "successful_launches": 666,
        "failed_launches": 20,
-       "pending_launches": 7,
+       "pending_launches": 9,
        "attempted_landings": 2,
        "successful_landings": 1,
        "failed_landings": 1,
@@ -11992,9 +11234,9 @@
           "single_use": true,
           "variants": []
          },
-         "total_launch_count": 633,
-         "consecutive_successful_launches": 24,
-         "successful_launches": 617,
+         "total_launch_count": 634,
+         "consecutive_successful_launches": 25,
+         "successful_launches": 618,
          "failed_launches": 16,
          "pending_launches": 9,
          "consecutive_successful_landings": 1,
@@ -12100,7 +11342,7 @@
        "consecutive_successful_launches": 44,
        "successful_launches": 232,
        "failed_launches": 6,
-       "pending_launches": 0,
+       "pending_launches": 1,
        "attempted_landings": 0,
        "successful_landings": 0,
        "failed_landings": 0,
@@ -12183,9 +11425,9 @@
        "single_use": true,
        "variants": []
       },
-      "total_launch_count": 633,
-      "consecutive_successful_launches": 24,
-      "successful_launches": 617,
+      "total_launch_count": 634,
+      "consecutive_successful_launches": 25,
+      "successful_launches": 618,
       "failed_launches": 16,
       "pending_launches": 9,
       "consecutive_successful_landings": 1,
@@ -12610,8 +11852,8 @@
      "variants": []
     },
     "total_launch_count": 103,
-    "consecutive_successful_launches": 61,
-    "successful_launches": 98,
+    "consecutive_successful_launches": 62,
+    "successful_launches": 99,
     "failed_launches": 4,
     "pending_launches": 56,
     "consecutive_successful_landings": 4,
@@ -12713,8 +11955,8 @@
        "variants": []
       },
       "total_launch_count": 103,
-      "consecutive_successful_launches": 61,
-      "successful_launches": 98,
+      "consecutive_successful_launches": 62,
+      "successful_launches": 99,
       "failed_launches": 4,
       "pending_launches": 56,
       "consecutive_successful_landings": 4,
@@ -12766,8 +12008,8 @@
      "to_thrust": 162.0,
      "apogee": null,
      "total_launch_count": 103,
-     "consecutive_successful_launches": 61,
-     "successful_launches": 98,
+     "consecutive_successful_launches": 62,
+     "successful_launches": 99,
      "failed_launches": 4,
      "pending_launches": 53,
      "attempted_landings": 9,
@@ -13493,9 +12735,9 @@
      "single_use": true,
      "variants": []
     },
-    "total_launch_count": 633,
-    "consecutive_successful_launches": 24,
-    "successful_launches": 617,
+    "total_launch_count": 634,
+    "consecutive_successful_launches": 25,
+    "successful_launches": 618,
     "failed_launches": 16,
     "pending_launches": 9,
     "consecutive_successful_landings": 1,
@@ -13597,9 +12839,9 @@
           "single_use": true,
           "variants": []
          },
-         "total_launch_count": 633,
-         "consecutive_successful_launches": 24,
-         "successful_launches": 617,
+         "total_launch_count": 634,
+         "consecutive_successful_launches": 25,
+         "successful_launches": 618,
          "failed_launches": 16,
          "pending_launches": 9,
          "consecutive_successful_landings": 1,
@@ -13625,7 +12867,7 @@
        "consecutive_successful_launches": 24,
        "successful_launches": 666,
        "failed_launches": 20,
-       "pending_launches": 7,
+       "pending_launches": 9,
        "attempted_landings": 2,
        "successful_landings": 1,
        "failed_landings": 1,
@@ -13708,9 +12950,9 @@
           "single_use": true,
           "variants": []
          },
-         "total_launch_count": 633,
-         "consecutive_successful_launches": 24,
-         "successful_launches": 617,
+         "total_launch_count": 634,
+         "consecutive_successful_launches": 25,
+         "successful_launches": 618,
          "failed_launches": 16,
          "pending_launches": 9,
          "consecutive_successful_landings": 1,
@@ -13899,9 +13141,9 @@
        "single_use": true,
        "variants": []
       },
-      "total_launch_count": 633,
-      "consecutive_successful_launches": 24,
-      "successful_launches": 617,
+      "total_launch_count": 634,
+      "consecutive_successful_launches": 25,
+      "successful_launches": 618,
       "failed_launches": 16,
       "pending_launches": 9,
       "consecutive_successful_landings": 1,
@@ -13952,11 +13194,11 @@
      "sso_capacity": 6400.0,
      "to_thrust": 7230.0,
      "apogee": null,
-     "total_launch_count": 29,
-     "consecutive_successful_launches": 29,
-     "successful_launches": 29,
+     "total_launch_count": 30,
+     "consecutive_successful_launches": 30,
+     "successful_launches": 30,
      "failed_launches": 0,
-     "pending_launches": 1,
+     "pending_launches": 0,
      "attempted_landings": 0,
      "successful_landings": 0,
      "failed_landings": 0,
@@ -14023,8 +13265,8 @@
      "nationality_name_composed": "Sino"
     },
     "map_image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/map_images/pad_launch_complex_9a_20220330003717.jpg",
-    "total_launch_count": 31,
-    "orbital_launch_attempt_count": 31,
+    "total_launch_count": 32,
+    "orbital_launch_attempt_count": 32,
     "fastest_turnaround": "P19DT18H28M",
     "location": {
      "response_mode": "normal",
@@ -14097,7 +13339,7 @@
      "longitude": 111.608,
      "latitude": 38.8491,
      "timezone_name": "Asia/Shanghai",
-     "total_launch_count": 167,
+     "total_launch_count": 168,
      "total_landing_count": 0
     }
    },
@@ -14251,9 +13493,9 @@
      "single_use": true,
      "variants": []
     },
-    "total_launch_count": 633,
-    "consecutive_successful_launches": 24,
-    "successful_launches": 617,
+    "total_launch_count": 634,
+    "consecutive_successful_launches": 25,
+    "successful_launches": 618,
     "failed_launches": 16,
     "pending_launches": 9,
     "consecutive_successful_landings": 1,
@@ -14355,9 +13597,9 @@
           "single_use": true,
           "variants": []
          },
-         "total_launch_count": 633,
-         "consecutive_successful_launches": 24,
-         "successful_launches": 617,
+         "total_launch_count": 634,
+         "consecutive_successful_launches": 25,
+         "successful_launches": 618,
          "failed_launches": 16,
          "pending_launches": 9,
          "consecutive_successful_landings": 1,
@@ -14383,7 +13625,7 @@
        "consecutive_successful_launches": 24,
        "successful_launches": 666,
        "failed_launches": 20,
-       "pending_launches": 7,
+       "pending_launches": 9,
        "attempted_landings": 2,
        "successful_landings": 1,
        "failed_landings": 1,
@@ -14466,9 +13708,9 @@
           "single_use": true,
           "variants": []
          },
-         "total_launch_count": 633,
-         "consecutive_successful_launches": 24,
-         "successful_launches": 617,
+         "total_launch_count": 634,
+         "consecutive_successful_launches": 25,
+         "successful_launches": 618,
          "failed_launches": 16,
          "pending_launches": 9,
          "consecutive_successful_landings": 1,
@@ -14657,9 +13899,9 @@
        "single_use": true,
        "variants": []
       },
-      "total_launch_count": 633,
-      "consecutive_successful_launches": 24,
-      "successful_launches": 617,
+      "total_launch_count": 634,
+      "consecutive_successful_launches": 25,
+      "successful_launches": 618,
       "failed_launches": 16,
       "pending_launches": 9,
       "consecutive_successful_landings": 1,
@@ -14841,7 +14083,7 @@
      "longitude": 111.608,
      "latitude": 38.8491,
      "timezone_name": "Asia/Shanghai",
-     "total_launch_count": 167,
+     "total_launch_count": 168,
      "total_landing_count": 0
     }
    },
@@ -14901,7 +14143,7 @@
     "abbrev": "Success",
     "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
    },
-   "last_updated": "2026-12-17T15:00:16Z",
+   "last_updated": "2026-12-18T14:59:44Z",
    "net": "2026-11-29T15:47:23Z",
    "net_precision": {
     "id": 0,
@@ -16136,8 +15378,8 @@
         "variants": []
        },
        "in_space": true,
-       "time_in_space": "P17DT23H10M9S",
-       "time_docked": "P16DT7H3M32S",
+       "time_in_space": "P18DT23H9M43S",
+       "time_docked": "P17DT7H3M6S",
        "flights_count": 1,
        "mission_ends_count": 0,
        "status": {
@@ -16466,7 +15708,7 @@
         "description": "Spacecraft burned up in the atmosphere"
        }
       },
-      "duration": "P17DT23H12M53.543874S",
+      "duration": "P18DT23H12M21.56059S",
       "turn_around_time": null,
       "response_mode": "detailed",
       "launch_crew": [],
@@ -19975,7 +19217,7 @@
        "consecutive_successful_launches": 7,
        "successful_launches": 37,
        "failed_launches": 4,
-       "pending_launches": 0,
+       "pending_launches": 1,
        "attempted_landings": 0,
        "successful_landings": 0,
        "failed_landings": 0,
@@ -26595,9 +25837,9 @@
      "single_use": true,
      "variants": []
     },
-    "total_launch_count": 633,
-    "consecutive_successful_launches": 24,
-    "successful_launches": 617,
+    "total_launch_count": 634,
+    "consecutive_successful_launches": 25,
+    "successful_launches": 618,
     "failed_launches": 16,
     "pending_launches": 9,
     "consecutive_successful_landings": 1,
@@ -26699,9 +25941,9 @@
           "single_use": true,
           "variants": []
          },
-         "total_launch_count": 633,
-         "consecutive_successful_launches": 24,
-         "successful_launches": 617,
+         "total_launch_count": 634,
+         "consecutive_successful_launches": 25,
+         "successful_launches": 618,
          "failed_launches": 16,
          "pending_launches": 9,
          "consecutive_successful_landings": 1,
@@ -26727,7 +25969,7 @@
        "consecutive_successful_launches": 24,
        "successful_launches": 666,
        "failed_launches": 20,
-       "pending_launches": 7,
+       "pending_launches": 9,
        "attempted_landings": 2,
        "successful_landings": 1,
        "failed_landings": 1,
@@ -26810,9 +26052,9 @@
           "single_use": true,
           "variants": []
          },
-         "total_launch_count": 633,
-         "consecutive_successful_launches": 24,
-         "successful_launches": 617,
+         "total_launch_count": 634,
+         "consecutive_successful_launches": 25,
+         "successful_launches": 618,
          "failed_launches": 16,
          "pending_launches": 9,
          "consecutive_successful_landings": 1,
@@ -27001,9 +26243,9 @@
        "single_use": true,
        "variants": []
       },
-      "total_launch_count": 633,
-      "consecutive_successful_launches": 24,
-      "successful_launches": 617,
+      "total_launch_count": 634,
+      "consecutive_successful_launches": 25,
+      "successful_launches": 618,
       "failed_launches": 16,
       "pending_launches": 9,
       "consecutive_successful_landings": 1,
@@ -27058,7 +26300,7 @@
      "consecutive_successful_launches": 41,
      "successful_launches": 60,
      "failed_launches": 1,
-     "pending_launches": 0,
+     "pending_launches": 1,
      "attempted_landings": 0,
      "successful_landings": 0,
      "failed_landings": 0,
@@ -27353,9 +26595,9 @@
      "single_use": true,
      "variants": []
     },
-    "total_launch_count": 633,
-    "consecutive_successful_launches": 24,
-    "successful_launches": 617,
+    "total_launch_count": 634,
+    "consecutive_successful_launches": 25,
+    "successful_launches": 618,
     "failed_launches": 16,
     "pending_launches": 9,
     "consecutive_successful_landings": 1,
@@ -27457,9 +26699,9 @@
           "single_use": true,
           "variants": []
          },
-         "total_launch_count": 633,
-         "consecutive_successful_launches": 24,
-         "successful_launches": 617,
+         "total_launch_count": 634,
+         "consecutive_successful_launches": 25,
+         "successful_launches": 618,
          "failed_launches": 16,
          "pending_launches": 9,
          "consecutive_successful_landings": 1,
@@ -27485,7 +26727,7 @@
        "consecutive_successful_launches": 24,
        "successful_launches": 666,
        "failed_launches": 20,
-       "pending_launches": 7,
+       "pending_launches": 9,
        "attempted_landings": 2,
        "successful_landings": 1,
        "failed_landings": 1,
@@ -27568,9 +26810,9 @@
           "single_use": true,
           "variants": []
          },
-         "total_launch_count": 633,
-         "consecutive_successful_launches": 24,
-         "successful_launches": 617,
+         "total_launch_count": 634,
+         "consecutive_successful_launches": 25,
+         "successful_launches": 618,
          "failed_launches": 16,
          "pending_launches": 9,
          "consecutive_successful_landings": 1,
@@ -27759,9 +27001,9 @@
        "single_use": true,
        "variants": []
       },
-      "total_launch_count": 633,
-      "consecutive_successful_launches": 24,
-      "successful_launches": 617,
+      "total_launch_count": 634,
+      "consecutive_successful_launches": 25,
+      "successful_launches": 618,
       "failed_launches": 16,
       "pending_launches": 9,
       "consecutive_successful_landings": 1,
@@ -27816,7 +27058,7 @@
      "consecutive_successful_launches": 41,
      "successful_launches": 60,
      "failed_launches": 1,
-     "pending_launches": 0,
+     "pending_launches": 1,
      "attempted_landings": 0,
      "successful_landings": 0,
      "failed_landings": 0,
@@ -27957,7 +27199,7 @@
      "longitude": 111.608,
      "latitude": 38.8491,
      "timezone_name": "Asia/Shanghai",
-     "total_launch_count": 167,
+     "total_launch_count": 168,
      "total_landing_count": 0
     }
    },
@@ -32405,9 +31647,9 @@
      "single_use": true,
      "variants": []
     },
-    "total_launch_count": 633,
-    "consecutive_successful_launches": 24,
-    "successful_launches": 617,
+    "total_launch_count": 634,
+    "consecutive_successful_launches": 25,
+    "successful_launches": 618,
     "failed_launches": 16,
     "pending_launches": 9,
     "consecutive_successful_landings": 1,
@@ -32509,9 +31751,9 @@
           "single_use": true,
           "variants": []
          },
-         "total_launch_count": 633,
-         "consecutive_successful_launches": 24,
-         "successful_launches": 617,
+         "total_launch_count": 634,
+         "consecutive_successful_launches": 25,
+         "successful_launches": 618,
          "failed_launches": 16,
          "pending_launches": 9,
          "consecutive_successful_landings": 1,
@@ -32537,7 +31779,7 @@
        "consecutive_successful_launches": 24,
        "successful_launches": 666,
        "failed_launches": 20,
-       "pending_launches": 7,
+       "pending_launches": 9,
        "attempted_landings": 2,
        "successful_landings": 1,
        "failed_landings": 1,
@@ -32620,9 +31862,9 @@
           "single_use": true,
           "variants": []
          },
-         "total_launch_count": 633,
-         "consecutive_successful_launches": 24,
-         "successful_launches": 617,
+         "total_launch_count": 634,
+         "consecutive_successful_launches": 25,
+         "successful_launches": 618,
          "failed_launches": 16,
          "pending_launches": 9,
          "consecutive_successful_landings": 1,
@@ -32811,9 +32053,9 @@
        "single_use": true,
        "variants": []
       },
-      "total_launch_count": 633,
-      "consecutive_successful_launches": 24,
-      "successful_launches": 617,
+      "total_launch_count": 634,
+      "consecutive_successful_launches": 25,
+      "successful_launches": 618,
       "failed_launches": 16,
       "pending_launches": 9,
       "consecutive_successful_landings": 1,
@@ -33225,8 +32467,8 @@
      "variants": []
     },
     "total_launch_count": 103,
-    "consecutive_successful_launches": 61,
-    "successful_launches": 98,
+    "consecutive_successful_launches": 62,
+    "successful_launches": 99,
     "failed_launches": 4,
     "pending_launches": 56,
     "consecutive_successful_landings": 4,
@@ -33328,8 +32570,8 @@
        "variants": []
       },
       "total_launch_count": 103,
-      "consecutive_successful_launches": 61,
-      "successful_launches": 98,
+      "consecutive_successful_launches": 62,
+      "successful_launches": 99,
       "failed_launches": 4,
       "pending_launches": 56,
       "consecutive_successful_landings": 4,
@@ -33381,8 +32623,8 @@
      "to_thrust": 162.0,
      "apogee": null,
      "total_launch_count": 103,
-     "consecutive_successful_launches": 61,
-     "successful_launches": 98,
+     "consecutive_successful_launches": 62,
+     "successful_launches": 99,
      "failed_launches": 4,
      "pending_launches": 53,
      "attempted_landings": 9,
@@ -34334,12 +33576,12 @@
    "slug": "haste-blizzard",
    "launch_designator": null,
    "status": {
-    "id": 9,
-    "name": "Payload Deployed",
-    "abbrev": "Deployed",
-    "description": "Deployment of the payload(s) has been confirmed."
+    "id": 3,
+    "name": "Launch Successful",
+    "abbrev": "Success",
+    "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
    },
-   "last_updated": "2026-12-16T21:46:45Z",
+   "last_updated": "2026-12-18T17:20:49Z",
    "net": "2026-12-16T20:39:00Z",
    "net_precision": {
     "id": 1,
@@ -34442,8 +33684,8 @@
      "variants": []
     },
     "total_launch_count": 103,
-    "consecutive_successful_launches": 61,
-    "successful_launches": 98,
+    "consecutive_successful_launches": 62,
+    "successful_launches": 99,
     "failed_launches": 4,
     "pending_launches": 56,
     "consecutive_successful_landings": 4,
@@ -34545,8 +33787,8 @@
        "variants": []
       },
       "total_launch_count": 103,
-      "consecutive_successful_launches": 61,
-      "successful_launches": 98,
+      "consecutive_successful_launches": 62,
+      "successful_launches": 99,
       "failed_launches": 4,
       "pending_launches": 56,
       "consecutive_successful_landings": 4,
@@ -34598,8 +33840,8 @@
      "to_thrust": 162.0,
      "apogee": null,
      "total_launch_count": 103,
-     "consecutive_successful_launches": 61,
-     "successful_launches": 98,
+     "consecutive_successful_launches": 62,
+     "successful_launches": 99,
      "failed_launches": 4,
      "pending_launches": 53,
      "attempted_landings": 9,
@@ -34832,6 +34074,14 @@
    "agency_launch_attempt_count_year": 24,
    "flightclub_url": null,
    "updates": [
+    {
+     "id": 17096,
+     "profile_image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/profile_images/cosmic2520penguin_profile_20210817212020.png",
+     "comment": "Launch success.",
+     "info_url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-launches-first-mission-under-record-266m-contract-us",
+     "created_by": "Cosmic_Penguin",
+     "created_on": "2026-12-18T17:20:00Z"
+    },
     {
      "id": 17072,
      "profile_image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/profile_images/cosmic2520penguin_profile_20210817212020.png",
@@ -36689,6 +35939,764 @@
     }
    ],
    "pad_turnaround": "P3DT4H8M18S",
+   "mission_patches": []
+  },
+  {
+   "id": "71b49ac5-941f-4804-9943-e9346877914a",
+   "url": "https://ll.thespacedevs.com/2.3.0/launches/71b49ac5-941f-4804-9943-e9346877914a/",
+   "name": "Long March 6A | Yaogan 50-05",
+   "response_mode": "detailed",
+   "slug": "long-march-6a-yaogan-50-05",
+   "launch_designator": null,
+   "status": {
+    "id": 3,
+    "name": "Launch Successful",
+    "abbrev": "Success",
+    "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
+   },
+   "last_updated": "2026-12-18T18:11:20Z",
+   "net": "2026-12-18T17:12:00Z",
+   "net_precision": {
+    "id": 1,
+    "name": "Minute",
+    "abbrev": "MIN",
+    "description": "The T-0 is accurate to the minute."
+   },
+   "window_end": "2026-12-18T17:25:00Z",
+   "window_start": "2026-12-18T17:04:00Z",
+   "image": {
+    "id": 2450,
+    "name": "Long March 6A | SatNet LEO Group 05 launch",
+    "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_6a__image_20251209050223.jpeg",
+    "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_6a__image_thumbnail_20251209050224.jpeg",
+    "credit": "CCTV",
+    "license": {
+     "id": 1,
+     "name": "Unknown",
+     "priority": 9,
+     "link": null
+    },
+    "single_use": false,
+    "variants": []
+   },
+   "infographic": null,
+   "probability": null,
+   "weather_concerns": null,
+   "failreason": "",
+   "hashtag": null,
+   "launch_service_provider": {
+    "response_mode": "normal",
+    "id": 88,
+    "url": "https://ll.thespacedevs.com/2.3.0/agencies/88/",
+    "name": "China Aerospace Science and Technology Corporation",
+    "abbrev": "CASC",
+    "type": {
+     "id": 1,
+     "name": "Government"
+    },
+    "featured": true,
+    "country": [
+     {
+      "id": 6,
+      "name": "China",
+      "alpha_2_code": "CN",
+      "alpha_3_code": "CHN",
+      "nationality_name": "Chinese",
+      "nationality_name_composed": "Sino"
+     }
+    ],
+    "description": "The China Aerospace Science and Technology Corporation (CASC) is the main contractor for the Chinese space program. It is state-owned and has a number of subordinate entities which design, develop and manufacture a range of spacecraft, launch vehicles, strategic and tactical missile systems, and ground equipment. It was officially established in July 1999 as part of a Chinese government reform drive, having previously been one part of the former China Aerospace Corporation. Various incarnations of the program date back to 1956.",
+    "administrator": "Chairman & President: Lei Fanpei",
+    "founding_year": 1999,
+    "launchers": "Long March",
+    "spacecraft": "",
+    "parent": null,
+    "image": {
+     "id": 8,
+     "name": "[AUTO] China Aerospace Science and Technology Corporation - image",
+     "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_image_20191228094408.jpeg",
+     "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184558.jpeg",
+     "credit": null,
+     "license": {
+      "id": 1,
+      "name": "Unknown",
+      "priority": 9,
+      "link": null
+     },
+     "single_use": true,
+     "variants": []
+    },
+    "logo": {
+     "id": 124,
+     "name": "[AUTO] China Aerospace Science and Technology Corporation - logo",
+     "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_logo_20220826093937.png",
+     "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184933.png",
+     "credit": null,
+     "license": {
+      "id": 1,
+      "name": "Unknown",
+      "priority": 9,
+      "link": null
+     },
+     "single_use": true,
+     "variants": []
+    },
+    "social_logo": {
+     "id": 50,
+     "name": "[AUTO] China Aerospace Science and Technology Corporation - social_logo",
+     "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_nation_20230604193716.png",
+     "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184746.png",
+     "credit": null,
+     "license": {
+      "id": 1,
+      "name": "Unknown",
+      "priority": 9,
+      "link": null
+     },
+     "single_use": true,
+     "variants": []
+    },
+    "total_launch_count": 634,
+    "consecutive_successful_launches": 25,
+    "successful_launches": 618,
+    "failed_launches": 16,
+    "pending_launches": 9,
+    "consecutive_successful_landings": 1,
+    "successful_landings": 1,
+    "failed_landings": 1,
+    "attempted_landings": 2,
+    "successful_landings_spacecraft": 3,
+    "failed_landings_spacecraft": 0,
+    "attempted_landings_spacecraft": 3,
+    "successful_landings_payload": 2,
+    "failed_landings_payload": 0,
+    "attempted_landings_payload": 2,
+    "info_url": "https://english.spacechina.com/",
+    "wiki_url": "https://en.wikipedia.org/wiki/China_Aerospace_Science_and_Technology_Corporation",
+    "social_media_links": []
+   },
+   "rocket": {
+    "id": 9326,
+    "configuration": {
+     "response_mode": "detailed",
+     "id": 478,
+     "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/478/",
+     "name": "Long March 6A",
+     "families": [
+      {
+       "response_mode": "detailed",
+       "id": 106,
+       "name": "Long March",
+       "manufacturer": [
+        {
+         "response_mode": "normal",
+         "id": 88,
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/88/",
+         "name": "China Aerospace Science and Technology Corporation",
+         "abbrev": "CASC",
+         "type": {
+          "id": 1,
+          "name": "Government"
+         },
+         "featured": true,
+         "country": [
+          {
+           "id": 6,
+           "name": "China",
+           "alpha_2_code": "CN",
+           "alpha_3_code": "CHN",
+           "nationality_name": "Chinese",
+           "nationality_name_composed": "Sino"
+          }
+         ],
+         "description": "The China Aerospace Science and Technology Corporation (CASC) is the main contractor for the Chinese space program. It is state-owned and has a number of subordinate entities which design, develop and manufacture a range of spacecraft, launch vehicles, strategic and tactical missile systems, and ground equipment. It was officially established in July 1999 as part of a Chinese government reform drive, having previously been one part of the former China Aerospace Corporation. Various incarnations of the program date back to 1956.",
+         "administrator": "Chairman & President: Lei Fanpei",
+         "founding_year": 1999,
+         "launchers": "Long March",
+         "spacecraft": "",
+         "parent": null,
+         "image": {
+          "id": 8,
+          "name": "[AUTO] China Aerospace Science and Technology Corporation - image",
+          "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_image_20191228094408.jpeg",
+          "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184558.jpeg",
+          "credit": null,
+          "license": {
+           "id": 1,
+           "name": "Unknown",
+           "priority": 9,
+           "link": null
+          },
+          "single_use": true,
+          "variants": []
+         },
+         "logo": {
+          "id": 124,
+          "name": "[AUTO] China Aerospace Science and Technology Corporation - logo",
+          "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_logo_20220826093937.png",
+          "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184933.png",
+          "credit": null,
+          "license": {
+           "id": 1,
+           "name": "Unknown",
+           "priority": 9,
+           "link": null
+          },
+          "single_use": true,
+          "variants": []
+         },
+         "social_logo": {
+          "id": 50,
+          "name": "[AUTO] China Aerospace Science and Technology Corporation - social_logo",
+          "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_nation_20230604193716.png",
+          "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184746.png",
+          "credit": null,
+          "license": {
+           "id": 1,
+           "name": "Unknown",
+           "priority": 9,
+           "link": null
+          },
+          "single_use": true,
+          "variants": []
+         },
+         "total_launch_count": 634,
+         "consecutive_successful_launches": 25,
+         "successful_launches": 618,
+         "failed_launches": 16,
+         "pending_launches": 9,
+         "consecutive_successful_landings": 1,
+         "successful_landings": 1,
+         "failed_landings": 1,
+         "attempted_landings": 2,
+         "successful_landings_spacecraft": 3,
+         "failed_landings_spacecraft": 0,
+         "attempted_landings_spacecraft": 3,
+         "successful_landings_payload": 2,
+         "failed_landings_payload": 0,
+         "attempted_landings_payload": 2,
+         "info_url": "https://english.spacechina.com/",
+         "wiki_url": "https://en.wikipedia.org/wiki/China_Aerospace_Science_and_Technology_Corporation",
+         "social_media_links": []
+        }
+       ],
+       "parent": null,
+       "description": "",
+       "active": true,
+       "maiden_flight": "1970-04-24",
+       "total_launch_count": 686,
+       "consecutive_successful_launches": 24,
+       "successful_launches": 666,
+       "failed_launches": 20,
+       "pending_launches": 9,
+       "attempted_landings": 2,
+       "successful_landings": 1,
+       "failed_landings": 1,
+       "consecutive_successful_landings": 1
+      },
+      {
+       "response_mode": "detailed",
+       "id": 113,
+       "name": "Long March 6",
+       "manufacturer": [
+        {
+         "response_mode": "normal",
+         "id": 88,
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/88/",
+         "name": "China Aerospace Science and Technology Corporation",
+         "abbrev": "CASC",
+         "type": {
+          "id": 1,
+          "name": "Government"
+         },
+         "featured": true,
+         "country": [
+          {
+           "id": 6,
+           "name": "China",
+           "alpha_2_code": "CN",
+           "alpha_3_code": "CHN",
+           "nationality_name": "Chinese",
+           "nationality_name_composed": "Sino"
+          }
+         ],
+         "description": "The China Aerospace Science and Technology Corporation (CASC) is the main contractor for the Chinese space program. It is state-owned and has a number of subordinate entities which design, develop and manufacture a range of spacecraft, launch vehicles, strategic and tactical missile systems, and ground equipment. It was officially established in July 1999 as part of a Chinese government reform drive, having previously been one part of the former China Aerospace Corporation. Various incarnations of the program date back to 1956.",
+         "administrator": "Chairman & President: Lei Fanpei",
+         "founding_year": 1999,
+         "launchers": "Long March",
+         "spacecraft": "",
+         "parent": null,
+         "image": {
+          "id": 8,
+          "name": "[AUTO] China Aerospace Science and Technology Corporation - image",
+          "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_image_20191228094408.jpeg",
+          "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184558.jpeg",
+          "credit": null,
+          "license": {
+           "id": 1,
+           "name": "Unknown",
+           "priority": 9,
+           "link": null
+          },
+          "single_use": true,
+          "variants": []
+         },
+         "logo": {
+          "id": 124,
+          "name": "[AUTO] China Aerospace Science and Technology Corporation - logo",
+          "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_logo_20220826093937.png",
+          "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184933.png",
+          "credit": null,
+          "license": {
+           "id": 1,
+           "name": "Unknown",
+           "priority": 9,
+           "link": null
+          },
+          "single_use": true,
+          "variants": []
+         },
+         "social_logo": {
+          "id": 50,
+          "name": "[AUTO] China Aerospace Science and Technology Corporation - social_logo",
+          "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_nation_20230604193716.png",
+          "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184746.png",
+          "credit": null,
+          "license": {
+           "id": 1,
+           "name": "Unknown",
+           "priority": 9,
+           "link": null
+          },
+          "single_use": true,
+          "variants": []
+         },
+         "total_launch_count": 634,
+         "consecutive_successful_launches": 25,
+         "successful_launches": 618,
+         "failed_launches": 16,
+         "pending_launches": 9,
+         "consecutive_successful_landings": 1,
+         "successful_landings": 1,
+         "failed_landings": 1,
+         "attempted_landings": 2,
+         "successful_landings_spacecraft": 3,
+         "failed_landings_spacecraft": 0,
+         "attempted_landings_spacecraft": 3,
+         "successful_landings_payload": 2,
+         "failed_landings_payload": 0,
+         "attempted_landings_payload": 2,
+         "info_url": "https://english.spacechina.com/",
+         "wiki_url": "https://en.wikipedia.org/wiki/China_Aerospace_Science_and_Technology_Corporation",
+         "social_media_links": []
+        }
+       ],
+       "parent": {
+        "response_mode": "normal",
+        "id": 106,
+        "name": "Long March",
+        "manufacturer": [
+         {
+          "response_mode": "normal",
+          "id": 88,
+          "url": "https://ll.thespacedevs.com/2.3.0/agencies/88/",
+          "name": "China Aerospace Science and Technology Corporation",
+          "abbrev": "CASC",
+          "type": {
+           "id": 1,
+           "name": "Government"
+          },
+          "featured": true,
+          "country": [
+           {
+            "id": 6,
+            "name": "China",
+            "alpha_2_code": "CN",
+            "alpha_3_code": "CHN",
+            "nationality_name": "Chinese",
+            "nationality_name_composed": "Sino"
+           }
+          ],
+          "description": "The China Aerospace Science and Technology Corporation (CASC) is the main contractor for the Chinese space program. It is state-owned and has a number of subordinate entities which design, develop and manufacture a range of spacecraft, launch vehicles, strategic and tactical missile systems, and ground equipment. It was officially established in July 1999 as part of a Chinese government reform drive, having previously been one part of the former China Aerospace Corporation. Various incarnations of the program date back to 1956.",
+          "administrator": "Chairman & President: Lei Fanpei",
+          "founding_year": 1999,
+          "launchers": "Long March",
+          "spacecraft": "",
+          "parent": null,
+          "image": {
+           "id": 8,
+           "name": "[AUTO] China Aerospace Science and Technology Corporation - image",
+           "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_image_20191228094408.jpeg",
+           "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184558.jpeg",
+           "credit": null,
+           "license": {
+            "id": 1,
+            "name": "Unknown",
+            "priority": 9,
+            "link": null
+           },
+           "single_use": true,
+           "variants": []
+          },
+          "logo": {
+           "id": 124,
+           "name": "[AUTO] China Aerospace Science and Technology Corporation - logo",
+           "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_logo_20220826093937.png",
+           "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184933.png",
+           "credit": null,
+           "license": {
+            "id": 1,
+            "name": "Unknown",
+            "priority": 9,
+            "link": null
+           },
+           "single_use": true,
+           "variants": []
+          },
+          "social_logo": {
+           "id": 50,
+           "name": "[AUTO] China Aerospace Science and Technology Corporation - social_logo",
+           "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_nation_20230604193716.png",
+           "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184746.png",
+           "credit": null,
+           "license": {
+            "id": 1,
+            "name": "Unknown",
+            "priority": 9,
+            "link": null
+           },
+           "single_use": true,
+           "variants": []
+          }
+         }
+        ],
+        "parent": null
+       },
+       "description": "",
+       "active": true,
+       "maiden_flight": "2015-09-19",
+       "total_launch_count": 47,
+       "consecutive_successful_launches": 47,
+       "successful_launches": 47,
+       "failed_launches": 0,
+       "pending_launches": 1,
+       "attempted_landings": 0,
+       "successful_landings": 0,
+       "failed_landings": 0,
+       "consecutive_successful_landings": 0
+      }
+     ],
+     "full_name": "Long March 6A",
+     "variant": "A",
+     "active": true,
+     "is_placeholder": false,
+     "manufacturer": {
+      "response_mode": "normal",
+      "id": 88,
+      "url": "https://ll.thespacedevs.com/2.3.0/agencies/88/",
+      "name": "China Aerospace Science and Technology Corporation",
+      "abbrev": "CASC",
+      "type": {
+       "id": 1,
+       "name": "Government"
+      },
+      "featured": true,
+      "country": [
+       {
+        "id": 6,
+        "name": "China",
+        "alpha_2_code": "CN",
+        "alpha_3_code": "CHN",
+        "nationality_name": "Chinese",
+        "nationality_name_composed": "Sino"
+       }
+      ],
+      "description": "The China Aerospace Science and Technology Corporation (CASC) is the main contractor for the Chinese space program. It is state-owned and has a number of subordinate entities which design, develop and manufacture a range of spacecraft, launch vehicles, strategic and tactical missile systems, and ground equipment. It was officially established in July 1999 as part of a Chinese government reform drive, having previously been one part of the former China Aerospace Corporation. Various incarnations of the program date back to 1956.",
+      "administrator": "Chairman & President: Lei Fanpei",
+      "founding_year": 1999,
+      "launchers": "Long March",
+      "spacecraft": "",
+      "parent": null,
+      "image": {
+       "id": 8,
+       "name": "[AUTO] China Aerospace Science and Technology Corporation - image",
+       "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_image_20191228094408.jpeg",
+       "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184558.jpeg",
+       "credit": null,
+       "license": {
+        "id": 1,
+        "name": "Unknown",
+        "priority": 9,
+        "link": null
+       },
+       "single_use": true,
+       "variants": []
+      },
+      "logo": {
+       "id": 124,
+       "name": "[AUTO] China Aerospace Science and Technology Corporation - logo",
+       "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_logo_20220826093937.png",
+       "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184933.png",
+       "credit": null,
+       "license": {
+        "id": 1,
+        "name": "Unknown",
+        "priority": 9,
+        "link": null
+       },
+       "single_use": true,
+       "variants": []
+      },
+      "social_logo": {
+       "id": 50,
+       "name": "[AUTO] China Aerospace Science and Technology Corporation - social_logo",
+       "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/china2520aerospace2520science2520and2520technology2520corporation_nation_20230604193716.png",
+       "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184746.png",
+       "credit": null,
+       "license": {
+        "id": 1,
+        "name": "Unknown",
+        "priority": 9,
+        "link": null
+       },
+       "single_use": true,
+       "variants": []
+      },
+      "total_launch_count": 634,
+      "consecutive_successful_launches": 25,
+      "successful_launches": 618,
+      "failed_launches": 16,
+      "pending_launches": 9,
+      "consecutive_successful_landings": 1,
+      "successful_landings": 1,
+      "failed_landings": 1,
+      "attempted_landings": 2,
+      "successful_landings_spacecraft": 3,
+      "failed_landings_spacecraft": 0,
+      "attempted_landings_spacecraft": 3,
+      "successful_landings_payload": 2,
+      "failed_landings_payload": 0,
+      "attempted_landings_payload": 2,
+      "info_url": "https://english.spacechina.com/",
+      "wiki_url": "https://en.wikipedia.org/wiki/China_Aerospace_Science_and_Technology_Corporation",
+      "social_media_links": []
+     },
+     "program": [],
+     "reusable": false,
+     "image": {
+      "id": 2450,
+      "name": "Long March 6A | SatNet LEO Group 05 launch",
+      "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_6a__image_20251209050223.jpeg",
+      "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_6a__image_thumbnail_20251209050224.jpeg",
+      "credit": "CCTV",
+      "license": {
+       "id": 1,
+       "name": "Unknown",
+       "priority": 9,
+       "link": null
+      },
+      "single_use": false,
+      "variants": []
+     },
+     "info_url": null,
+     "wiki_url": "https://en.wikipedia.org/wiki/Long_March_6",
+     "description": "The Long March 6A is a Chinese launch vehicle of the Long March family, which was developed by the China Aerospace Science and Technology Corporation (CASC) and the Shanghai Academy of Spaceflight Technology (SAST). The vehicle is a further development of the Long March 6, with 2 YF-100 engines on the first stage as opposed to 1 on the Long March 6, augmented by 4 solid rocket boosters. The Long March 6A is China's first rocket with solid rocket boosters. The maiden launch of the Long March 6A took place 29 March 2022, successfully reaching orbit. It was also the first launch from the newly built launch complex 9A in Taiyuan.",
+     "alias": "",
+     "min_stage": 1,
+     "max_stage": 2,
+     "length": 50.0,
+     "diameter": 3.35,
+     "maiden_flight": "2022-03-29",
+     "launch_cost": null,
+     "launch_mass": 530.0,
+     "leo_capacity": null,
+     "gto_capacity": null,
+     "geo_capacity": null,
+     "sso_capacity": 6400.0,
+     "to_thrust": 7230.0,
+     "apogee": null,
+     "total_launch_count": 30,
+     "consecutive_successful_launches": 30,
+     "successful_launches": 30,
+     "failed_launches": 0,
+     "pending_launches": 0,
+     "attempted_landings": 0,
+     "successful_landings": 0,
+     "failed_landings": 0,
+     "consecutive_successful_landings": 0,
+     "fastest_turnaround": "P19DT18H28M"
+    },
+    "launcher_stage": [],
+    "spacecraft_stage": [],
+    "payloads": []
+   },
+   "mission": {
+    "id": 7926,
+    "name": "Yaogan 50-05",
+    "type": "Government/Top Secret",
+    "description": "The Yaogan 50-05 is a Chinese military “remote sensing” satellite of unknown purposes.",
+    "image": null,
+    "orbit": {
+     "id": 8,
+     "name": "Low Earth Orbit",
+     "abbrev": "LEO",
+     "celestial_body": {
+      "response_mode": "list",
+      "id": 1,
+      "name": "Earth"
+     }
+    },
+    "agencies": [],
+    "info_urls": [],
+    "vid_urls": []
+   },
+   "pad": {
+    "id": 200,
+    "url": "https://ll.thespacedevs.com/2.3.0/pads/200/",
+    "active": true,
+    "agencies": [],
+    "name": "Launch Complex 9A",
+    "image": {
+     "id": 2090,
+     "name": "CZ-6C liftoff from LC-9A (Maiden Flight)",
+     "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-6c_liftoff__image_20240507065634.jpg",
+     "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-6c_liftoff__image_thumbnail_20240507065635.jpeg",
+     "credit": "中国之声",
+     "license": {
+      "id": 1,
+      "name": "Unknown",
+      "priority": 9,
+      "link": null
+     },
+     "single_use": false,
+     "variants": []
+    },
+    "description": "",
+    "info_url": null,
+    "wiki_url": null,
+    "map_url": "https://www.google.com/maps?q=38.8583,111.5802",
+    "latitude": 38.8583,
+    "longitude": 111.5802,
+    "country": {
+     "id": 6,
+     "name": "China",
+     "alpha_2_code": "CN",
+     "alpha_3_code": "CHN",
+     "nationality_name": "Chinese",
+     "nationality_name_composed": "Sino"
+    },
+    "map_image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/map_images/pad_launch_complex_9a_20220330003717.jpg",
+    "total_launch_count": 32,
+    "orbital_launch_attempt_count": 32,
+    "fastest_turnaround": "P19DT18H28M",
+    "location": {
+     "response_mode": "normal",
+     "id": 19,
+     "url": "https://ll.thespacedevs.com/2.3.0/locations/19/",
+     "name": "Taiyuan Satellite Launch Center, People's Republic of China",
+     "celestial_body": {
+      "response_mode": "normal",
+      "id": 1,
+      "name": "Earth",
+      "type": {
+       "id": 1,
+       "name": "Planet"
+      },
+      "diameter": 12742000.0,
+      "mass": 5.972168e+24,
+      "gravity": 9.80655,
+      "length_of_day": "1 00:00:00",
+      "atmosphere": true,
+      "image": {
+       "id": 2040,
+       "name": "Earth (Apollo 17)",
+       "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/earth_2528apol_image_20240402194304.jpeg",
+       "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/earth_2528apol_image_thumbnail_20240402194305.jpeg",
+       "credit": "NASA",
+       "license": {
+        "id": 4,
+        "name": "NASA Image and Media Guidelines",
+        "priority": 0,
+        "link": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+       },
+       "single_use": true,
+       "variants": []
+      },
+      "description": "Earth is the third planet from the Sun and the only astronomical object known to harbor life.",
+      "wiki_url": "https://en.wikipedia.org/wiki/Earth",
+      "total_attempted_launches": 7694,
+      "successful_launches": 7135,
+      "failed_launches": 559,
+      "total_attempted_landings": 1401,
+      "successful_landings": 1351,
+      "failed_landings": 50
+     },
+     "active": true,
+     "country": {
+      "id": 6,
+      "name": "China",
+      "alpha_2_code": "CN",
+      "alpha_3_code": "CHN",
+      "nationality_name": "Chinese",
+      "nationality_name_composed": "Sino"
+     },
+     "description": "The Taiyuan Satellite Launch Center is a People's Republic of China space and defense launch facility. It is situated in Kelan County, Xinzhou, Shanxi Province and is the second of four launch sites having been founded in March 1966 and coming into full operation in 1968.",
+     "image": {
+      "id": 1369,
+      "name": "[AUTO] Long March 2D | 6 x Jilin-1, Qilu-2/3 & others - image",
+      "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long2520march_image_20230907134308.jpeg",
+      "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192538.jpeg",
+      "credit": null,
+      "license": {
+       "id": 1,
+       "name": "Unknown",
+       "priority": 9,
+       "link": null
+      },
+      "single_use": true,
+      "variants": []
+     },
+     "map_image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/map_images/location_19_20200803142421.jpg",
+     "longitude": 111.608,
+     "latitude": 38.8491,
+     "timezone_name": "Asia/Shanghai",
+     "total_launch_count": 168,
+     "total_landing_count": 0
+    }
+   },
+   "webcast_live": false,
+   "program": [],
+   "orbital_launch_attempt_count": 7470,
+   "location_launch_attempt_count": 168,
+   "pad_launch_attempt_count": 32,
+   "agency_launch_attempt_count": 634,
+   "orbital_launch_attempt_count_year": 297,
+   "location_launch_attempt_count_year": 19,
+   "pad_launch_attempt_count_year": 12,
+   "agency_launch_attempt_count_year": 64,
+   "flightclub_url": null,
+   "updates": [
+    {
+     "id": 17097,
+     "profile_image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/profile_images/cosmic2520penguin_profile_20210817212020.png",
+     "comment": "Launch success.",
+     "info_url": "https://m.weibo.cn/detail/5377658591379902",
+     "created_by": "Cosmic_Penguin",
+     "created_on": "2026-12-18T18:11:00Z"
+    },
+    {
+     "id": 17049,
+     "profile_image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/profile_images/cosmic2520penguin_profile_20210817212020.png",
+     "comment": "Added launch per NOTAMs; Payload and launch vehicle identities uncertain, probably with Yaogan-50 series reconnaissance satellites.",
+     "info_url": "https://forum.nasaspaceflight.com/index.php?topic=57867.msg2848726#msg2848726",
+     "created_by": "Cosmic_Penguin",
+     "created_on": "2026-12-14T07:36:00Z"
+    }
+   ],
+   "info_urls": [],
+   "vid_urls": [],
+   "timeline": [],
+   "pad_turnaround": "P21DT4H7M",
    "mission_patches": []
   }
  ]
