@@ -1,13 +1,13 @@
 {
   "contractVersion": 1,
   "dataset": "asset-ranking",
-  "generatedAt": "2026-12-21T01:57:56Z",
+  "generatedAt": "2026-12-22T07:54:13Z",
   "status": "healthy",
   "historyStatus": "tracked",
-  "lastAttemptAt": "2026-12-21T01:57:56Z",
-  "lastSuccessfulAt": "2026-12-21T01:57:56Z",
+  "lastAttemptAt": "2026-12-22T07:54:13Z",
+  "lastSuccessfulAt": "2026-12-22T07:54:13Z",
   "consecutiveFailures": 0,
-  "publishedSnapshotAt": "2026-12-21T01:57:56Z",
+  "publishedSnapshotAt": "2026-12-22T07:54:13Z",
   "snapshotPreserved": false,
   "failureReason": null,
   "coverage": {
@@ -52,7 +52,7 @@
         "unknown": 0,
         "unavailable": 0
       },
-      "lastSuccessAt": "2026-12-21T01:57:56Z"
+      "lastSuccessAt": "2026-12-22T07:54:13Z"
     },
     {
       "id": "coingecko",
@@ -67,7 +67,7 @@
         "unknown": 0,
         "unavailable": 0
       },
-      "lastSuccessAt": "2026-12-21T01:57:56Z"
+      "lastSuccessAt": "2026-12-22T07:54:13Z"
     },
     {
       "id": "companies-upstream",
@@ -82,13 +82,13 @@
         "unknown": 0,
         "unavailable": 0
       },
-      "lastSuccessAt": "2026-12-20T22:44:13Z",
+      "lastSuccessAt": "2026-12-22T01:18:34Z",
       "upstream": {
         "dataset": "companies",
         "contractKnown": true,
         "status": "healthy",
-        "lastAttemptAt": "2026-12-20T22:44:13Z",
-        "lastSuccessfulAt": "2026-12-20T22:44:13Z",
+        "lastAttemptAt": "2026-12-22T01:18:34Z",
+        "lastSuccessfulAt": "2026-12-22T01:18:34Z",
         "consecutiveFailures": 0,
         "snapshotPreserved": false,
         "snapshotAligned": true
@@ -107,7 +107,7 @@
         "unknown": 0,
         "unavailable": 0
       },
-      "lastSuccessAt": "2026-12-21T01:57:56Z"
+      "lastSuccessAt": "2026-12-22T07:54:13Z"
     }
   ],
   "recovery": {
