@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-22T10:40:17Z",
+  "updatedAt": "2026-12-23T10:43:16Z",
   "status": "ok",
   "frequency": "daily",
   "demo": false,
@@ -638,6 +638,54 @@
           "swap": 4.76,
           "treasury": 5.41,
           "spreadBp": -65.0,
+          "method": "close"
+        }
+      ]
+    },
+    {
+      "asOf": "2026-12-22",
+      "quality": "indicative",
+      "tenors": [
+        {
+          "years": 2,
+          "swap": 4.71,
+          "treasury": 4.85,
+          "spreadBp": -14.0,
+          "method": "close-thin"
+        },
+        {
+          "years": 3,
+          "swap": 4.64,
+          "treasury": 4.85,
+          "spreadBp": -21.0,
+          "method": "close-thin"
+        },
+        {
+          "years": 5,
+          "swap": 4.57,
+          "treasury": 4.86,
+          "spreadBp": -29.0,
+          "method": "close-thin"
+        },
+        {
+          "years": 7,
+          "swap": 4.58,
+          "treasury": 4.92,
+          "spreadBp": -34.0,
+          "method": "close-thin"
+        },
+        {
+          "years": 10,
+          "swap": 4.64,
+          "treasury": 5.02,
+          "spreadBp": -38.0,
+          "method": "close"
+        },
+        {
+          "years": 30,
+          "swap": 4.77,
+          "treasury": 5.41,
+          "spreadBp": -64.0,
           "method": "close"
         }
       ]
