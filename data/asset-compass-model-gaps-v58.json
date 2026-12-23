@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "report_type": "asset_compass_v58_six_asset_model_evidence",
-  "generated_at": "2026-12-22T21:41:45.144280+00:00",
+  "generated_at": "2026-12-23T21:37:02.582174+00:00",
   "status": "research_only_no_authorized_scores",
   "input_sha256": {
     "snapshot": "66ce6c08218b12de7dd78fcafb7f5e57a1fb4baa4c46ce9314e702b93024dc88",
@@ -10,7 +10,7 @@
     "v56": "cbea7b031b54aeb3a7a87a962ad393f094083650b87f517a3e06b69f47ba9291",
     "v57": "1d3e3775696bc91fc64c617f3730b27d7591c6157e7ec59c3316391192402f64",
     "v57_overlap": "1f95e150769f390d3b9a6a44a6f380c66afe8ac01b3efa0df8b569fe8f8b0ab9",
-    "v58_usd": "32c69c514e94a70b2aa4f518d828e73150aec84ba4a3aae3da48956eed00745c",
+    "v58_usd": "c61d617925947dbf48a0dd112f5b8face3f41a404b7dfc3319a5f08a3fed5bce",
     "history": "4fecb95fea7328ce170113ff3dfe294f37f00334f2aba0a301c7809a00066aae",
     "model": "a1d5a1a5f3dad358df8d770d639ef9d8eab78ba793360ad89355093daf4a4c4f"
   },
