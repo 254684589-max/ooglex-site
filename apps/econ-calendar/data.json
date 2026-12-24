@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-23T21:31:25Z",
-  "asOf": "2026-12-23",
+  "updatedAt": "2026-12-24T19:05:56Z",
+  "asOf": "2026-12-24",
   "source": "Forex Factory 经济日历",
   "weekOf": "2026-12-20 ~ 2026-12-26",
   "count": 51,
@@ -439,7 +439,7 @@
       "actual": null
     },
     {
-      "ts": "2026-12-24T01:05:00Z",
+      "ts": "2026-12-24T03:44:00Z",
       "ccy": "JPY",
       "country": "日本",
       "flag": "🇯🇵",
@@ -448,18 +448,6 @@
       "impact": "high",
       "forecast": null,
       "previous": null,
-      "actual": null
-    },
-    {
-      "ts": "2026-12-24T07:02:00Z",
-      "ccy": "CNY",
-      "country": "中国",
-      "flag": "🇨🇳",
-      "title": "Foreign Direct Investment ytd/y",
-      "titleEn": "Foreign Direct Investment ytd/y",
-      "impact": "low",
-      "forecast": null,
-      "previous": "-2.4%",
       "actual": null
     },
     {
@@ -556,6 +544,18 @@
       "impact": "holiday",
       "forecast": null,
       "previous": null,
+      "actual": null
+    },
+    {
+      "ts": "2026-12-25T07:02:00Z",
+      "ccy": "CNY",
+      "country": "中国",
+      "flag": "🇨🇳",
+      "title": "Foreign Direct Investment ytd/y",
+      "titleEn": "Foreign Direct Investment ytd/y",
+      "impact": "low",
+      "forecast": null,
+      "previous": "-2.4%",
       "actual": null
     },
     {
