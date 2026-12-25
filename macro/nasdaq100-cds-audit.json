@@ -1,13 +1,13 @@
 {
   "admitted_par_spreads": 0,
   "last_run": {
-    "attempted_at": "2026-12-24T19:59:21.133069+00:00",
+    "attempted_at": "2026-12-25T19:47:47.752510+00:00",
     "attempts": {
-      "2026-12-17": "network_error",
-      "2026-12-18": "network_error",
-      "2026-12-21": "network_error",
-      "2026-12-22": "network_error",
-      "2026-12-23": "network_error"
+      "2026-12-18": "unchanged",
+      "2026-12-21": "new_report",
+      "2026-12-22": "new_report",
+      "2026-12-23": "new_report",
+      "2026-12-24": "new_report"
     }
   },
   "publication_enabled": false,
@@ -725,6 +725,73 @@
         "report_generated_at": "2026-12-18T19:00:04-05:00",
         "report_rows": 11,
         "sha256": "262119c26ca412608c0980ca728d8023f6935628209138115c40f8b0366a96ea",
+        "verified_reference_entities": 0
+      }
+    ],
+    "2026-12-21": [
+      {
+        "admitted_par_spreads": 0,
+        "candidate_issuer_count": 2,
+        "candidate_issuer_ids": [
+          "meta",
+          "msft"
+        ],
+        "classification_counts": {
+          "contract_excluded": 1,
+          "coupon_collision": 2,
+          "unmatched_label": 11
+        },
+        "first_retrieved_at": "2026-12-25T19:47:37.728235+00:00",
+        "report_generated_at": "2026-12-21T19:00:06-05:00",
+        "report_rows": 14,
+        "sha256": "5752a31e1022f135882a72b8ce37e1c03fac1d3db062dbcc335f2a432e9c74f3",
+        "verified_reference_entities": 0
+      }
+    ],
+    "2026-12-22": [
+      {
+        "admitted_par_spreads": 0,
+        "candidate_issuer_count": 0,
+        "candidate_issuer_ids": [],
+        "classification_counts": {
+          "contract_excluded": 1,
+          "unmatched_label": 7
+        },
+        "first_retrieved_at": "2026-12-25T19:47:41.147950+00:00",
+        "report_generated_at": "2026-12-22T19:00:07-05:00",
+        "report_rows": 8,
+        "sha256": "b3e9fae58bce7e931ac4be1dfeeb4ea9869daa98b5bdc8f30631b8565b994560",
+        "verified_reference_entities": 0
+      }
+    ],
+    "2026-12-23": [
+      {
+        "admitted_par_spreads": 0,
+        "candidate_issuer_count": 0,
+        "candidate_issuer_ids": [],
+        "classification_counts": {
+          "contract_excluded": 1,
+          "unmatched_label": 10
+        },
+        "first_retrieved_at": "2026-12-25T19:47:44.459081+00:00",
+        "report_generated_at": "2026-12-23T19:00:06-05:00",
+        "report_rows": 11,
+        "sha256": "82a5f155219422b3dc7c3d8d909be1b1c76070d11794e5a8b431448431a8446f",
+        "verified_reference_entities": 0
+      }
+    ],
+    "2026-12-24": [
+      {
+        "admitted_par_spreads": 0,
+        "candidate_issuer_count": 0,
+        "candidate_issuer_ids": [],
+        "classification_counts": {
+          "unmatched_label": 3
+        },
+        "first_retrieved_at": "2026-12-25T19:47:47.752499+00:00",
+        "report_generated_at": "2026-12-24T19:00:05-05:00",
+        "report_rows": 3,
+        "sha256": "f866cafb6bb7add58f6fadcd5531229ba539fcb2332e120aa3391548347d6509",
         "verified_reference_entities": 0
       }
     ]
