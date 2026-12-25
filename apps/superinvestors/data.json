@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-18T05:59:31Z",
- "asOf": "2026-12-18",
+ "updatedAt": "2026-12-25T07:02:51Z",
+ "asOf": "2026-12-25",
  "source": "SEC EDGAR 13F-HR · AAII Investor Sentiment Survey",
  "investors": [
   {
@@ -2728,179 +2728,6 @@
      "ticker": "",
      "value": 10695615,
      "delta": null
-    }
-   ]
-  },
-  {
-   "zh": "理查德·普泽纳",
-   "en": "Richard Pzena",
-   "firm": "Pzena Investment",
-   "firmZh": "普泽纳投资管理",
-   "cik": "0001027796",
-   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Pzena_Logo.png/250px-Pzena_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "imgAlt": "",
-   "imgLogo": false,
-   "period": "2026-09-30",
-   "filed": "2026-10-30",
-   "value": 34097875562,
-   "stocks": 159,
-   "top10pct": 37.6,
-   "holdings": [
-    {
-     "name": "Magna Intl Inc",
-     "zh": "",
-     "ticker": "",
-     "value": 1925099831,
-     "pct": 5.65,
-     "chg": "trim",
-     "chgPct": -11.1
-    },
-    {
-     "name": "Baxter Intl Inc",
-     "zh": "",
-     "ticker": "",
-     "value": 1498215264,
-     "pct": 4.39,
-     "chg": "trim",
-     "chgPct": -4.4
-    },
-    {
-     "name": "Cognizant Technology Solutio",
-     "zh": "",
-     "ticker": "",
-     "value": 1425410075,
-     "pct": 4.18,
-     "chg": "trim",
-     "chgPct": -6.5
-    },
-    {
-     "name": "Humana Inc",
-     "zh": "哈门那",
-     "ticker": "HUM",
-     "value": 1392480954,
-     "pct": 4.08,
-     "chg": "trim",
-     "chgPct": -17.1
-    },
-    {
-     "name": "Skyworks Solutions Inc",
-     "zh": "",
-     "ticker": "",
-     "value": 1177067294,
-     "pct": 3.45,
-     "chg": "trim",
-     "chgPct": -13.8
-    },
-    {
-     "name": "Dollar Gen Corp",
-     "zh": "",
-     "ticker": "",
-     "value": 1159421731,
-     "pct": 3.4,
-     "chg": "trim",
-     "chgPct": -5.1
-    },
-    {
-     "name": "Corebridge Finl Inc",
-     "zh": "",
-     "ticker": "",
-     "value": 1121824776,
-     "pct": 3.29,
-     "chg": "hold",
-     "chgPct": null
-    },
-    {
-     "name": "Accenture PLC Ireland",
-     "zh": "",
-     "ticker": "",
-     "value": 1110247068,
-     "pct": 3.26,
-     "chg": "add",
-     "chgPct": 17.7
-    },
-    {
-     "name": "Ss&C Tech Hldgs",
-     "zh": "",
-     "ticker": "",
-     "value": 1009140630,
-     "pct": 2.96,
-     "chg": "add",
-     "chgPct": 18.6
-    },
-    {
-     "name": "Metlife Inc",
-     "zh": "大都会人寿",
-     "ticker": "",
-     "value": 995431460,
-     "pct": 2.92,
-     "chg": "trim",
-     "chgPct": -5.0
-    }
-   ],
-   "moves": [
-    {
-     "type": "add",
-     "name": "Accenture PLC Ireland",
-     "zh": "",
-     "ticker": "",
-     "value": 470354744,
-     "delta": 17.7
-    },
-    {
-     "type": "trim",
-     "name": "Cognizant Technology Solutio",
-     "zh": "",
-     "ticker": "",
-     "value": 397935244,
-     "delta": -6.5
-    },
-    {
-     "type": "trim",
-     "name": "Humana Inc",
-     "zh": "哈门那",
-     "ticker": "HUM",
-     "value": 356532728,
-     "delta": -17.1
-    },
-    {
-     "type": "trim",
-     "name": "Cvs Health Corp",
-     "zh": "CVS健康",
-     "ticker": "CVS",
-     "value": 335216882,
-     "delta": -12.5
-    },
-    {
-     "type": "add",
-     "name": "Globe Life Inc",
-     "zh": "",
-     "ticker": "",
-     "value": 334055446,
-     "delta": 156.6
-    },
-    {
-     "type": "add",
-     "name": "Ss&C Tech Hldgs",
-     "zh": "",
-     "ticker": "",
-     "value": 324321586,
-     "delta": 18.6
-    },
-    {
-     "type": "trim",
-     "name": "Magna Intl Inc",
-     "zh": "",
-     "ticker": "",
-     "value": 302212302,
-     "delta": -11.1
-    },
-    {
-     "type": "trim",
-     "name": "Ubs Group Ag",
-     "zh": "",
-     "ticker": "",
-     "value": 288163976,
-     "delta": -32.2
     }
    ]
   },
@@ -8450,7 +8277,7 @@
    "firm": "Weitz Investment",
    "firmZh": "魏茨投资管理",
    "cik": "0000883965",
-   "img": "data:image/png;base64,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",
+   "img": "",
    "imgAlt": "",
    "imgLogo": true,
    "period": "2026-09-30",
@@ -9364,6 +9191,42 @@
      "delta": -7.2
     }
    ]
+  },
+  {
+   "zh": "理查德·普泽纳",
+   "en": "Richard Pzena",
+   "firm": "Pzena Investment",
+   "firmZh": "普泽纳投资管理",
+   "cik": "0001027796",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Pzena_Logo.png/250px-Pzena_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "imgAlt": "",
+   "imgLogo": false,
+   "period": "2026-09-30",
+   "filed": "2026-12-18",
+   "value": 9554218,
+   "stocks": 1,
+   "top10pct": 100.0,
+   "holdings": [
+    {
+     "name": "Advisors Series Trust",
+     "zh": "",
+     "ticker": "",
+     "value": 9554218,
+     "pct": 100.0,
+     "chg": "add",
+     "chgPct": 19.1
+    }
+   ],
+   "moves": [
+    {
+     "type": "add",
+     "name": "Advisors Series Trust",
+     "zh": "",
+     "ticker": "",
+     "value": 1871521,
+     "delta": 19.1
+    }
+   ]
   }
  ],
  "topOwned": [
@@ -9371,8 +9234,8 @@
    "name": "Alphabet, Inc. - C Shares",
    "zh": "谷歌",
    "ticker": "GOOG",
-   "gurus": 37,
-   "value": 89910571501
+   "gurus": 36,
+   "value": 89883547802
   },
   {
    "name": "Amazon Inc",
@@ -9392,15 +9255,15 @@
    "name": "Microsoft Corporation",
    "zh": "微软",
    "ticker": "MSFT",
-   "gurus": 29,
-   "value": 42885202097
+   "gurus": 28,
+   "value": 42761596787
   },
   {
    "name": "Taiwan Semiconductor Manufacturing Co Ltd - Us ADR",
    "zh": "台积电",
    "ticker": "TSM",
-   "gurus": 29,
-   "value": 24048959566
+   "gurus": 28,
+   "value": 24047123401
   },
   {
    "name": "Visa Inc-A类",
@@ -9417,18 +9280,18 @@
    "value": 14221495217
   },
   {
-   "name": "Nvidia Corporation",
-   "zh": "英伟达",
-   "ticker": "NVDA",
-   "gurus": 24,
-   "value": 67858897798
-  },
-  {
    "name": "Mastercard Incorporated",
    "zh": "万事达",
    "ticker": "MA",
    "gurus": 24,
    "value": 12804814115
+  },
+  {
+   "name": "Nvidia Corporation",
+   "zh": "英伟达",
+   "ticker": "NVDA",
+   "gurus": 23,
+   "value": 67858556370
   },
   {
    "name": "Uber Technologies Inc",
@@ -12672,94 +12535,94 @@
   }
  ],
  "aaii": {
-  "asOf": "2026-12-17",
+  "asOf": "2026-09-10",
   "weeks": [
    {
-    "date": "2026-12-17",
-    "bull": 39.2,
-    "neutral": 20.6,
-    "bear": 40.2
+    "date": "2026-09-10",
+    "bull": 38.0,
+    "neutral": 22.7,
+    "bear": 39.3
    },
    {
-    "date": "2026-12-10",
-    "bull": 41.5,
+    "date": "2026-09-03",
+    "bull": 39.7,
+    "neutral": 22.7,
+    "bear": 37.6
+   },
+   {
+    "date": "2026-08-27",
+    "bull": 32.9,
     "neutral": 22.6,
-    "bear": 35.8
+    "bear": 44.4
    },
    {
-    "date": "2026-12-03",
-    "bull": 42.7,
-    "neutral": 22.6,
-    "bear": 34.7
+    "date": "2026-08-20",
+    "bull": 35.5,
+    "neutral": 24.6,
+    "bear": 39.9
    },
    {
-    "date": "2026-11-26",
-    "bull": 37.1,
-    "neutral": 17.5,
-    "bear": 45.4
+    "date": "2026-08-13",
+    "bull": 34.7,
+    "neutral": 27.4,
+    "bear": 37.9
    },
    {
-    "date": "2026-11-19",
-    "bull": 33.3,
-    "neutral": 24.4,
-    "bear": 42.2
+    "date": "2026-08-06",
+    "bull": 37.0,
+    "neutral": 25.0,
+    "bear": 38.0
    },
    {
-    "date": "2026-11-12",
-    "bull": 30.8,
-    "neutral": 17.8,
-    "bear": 51.4
+    "date": "2026-07-30",
+    "bull": 31.0,
+    "neutral": 26.9,
+    "bear": 42.1
    },
    {
-    "date": "2026-11-05",
-    "bull": 34.1,
-    "neutral": 17.5,
-    "bear": 48.4
+    "date": "2026-07-23",
+    "bull": 29.6,
+    "neutral": 28.1,
+    "bear": 42.3
    },
    {
-    "date": "2026-10-29",
-    "bull": 37.8,
-    "neutral": 20.7,
-    "bear": 41.4
+    "date": "2026-07-16",
+    "bull": 44.9,
+    "neutral": 22.2,
+    "bear": 32.9
    },
    {
-    "date": "2026-10-22",
-    "bull": 36.9,
-    "neutral": 17.3,
-    "bear": 45.8
+    "date": "2026-07-09",
+    "bull": 36.3,
+    "neutral": 26.5,
+    "bear": 37.2
    },
    {
-    "date": "2026-10-15",
-    "bull": 38.7,
-    "neutral": 19.7,
-    "bear": 41.6
+    "date": "2026-07-02",
+    "bull": 31.4,
+    "neutral": 26.4,
+    "bear": 42.3
    },
    {
-    "date": "2026-10-08",
-    "bull": 40.3,
-    "neutral": 20.8,
-    "bear": 39.0
-   },
-   {
-    "date": "2026-10-01",
-    "bull": 34.6,
+    "date": "2026-06-25",
+    "bull": 44.9,
     "neutral": 18.9,
-    "bear": 46.5
+    "bear": 36.1
    }
   ],
   "avg": {
    "bull": 37.6,
-   "neutral": 30.9,
-   "bear": 31.5
+   "neutral": 31.0,
+   "bear": 31.4
   },
-  "spread": -1.0,
+  "spread": -1.3,
   "hi52": {
    "bull": 49.5,
    "date": "2026-01-15"
   },
   "lo52": {
-   "bull": 28.8,
-   "date": "2026-09-17"
+   "bull": 29.6,
+   "date": "2026-07-23"
   }
  },
  "note": "13F 为机构按季度向 SEC 披露的美股多头持仓，最长滞后 45 天，且不含空头、债券与海外持仓；主权财富基金仅收录向 SEC 提交 13F 者（挪威、新加坡、加拿大等），ADIA、沙特 PIF、中投等不申报或经外部管理人持有，无公开美股持仓明细；国会议员交易来自 STOCK Act 披露（金额为区间估算，披露最长滞后 45 天）；AAII 情绪调查每周四发布。公司中文名为常用译名，以英文原名为准。人物头像来自维基百科与美国国会官方照片库。仅供参考，不构成投资建议。"
