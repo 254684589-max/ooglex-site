@@ -1,0 +1,18 @@
+name = "ooglex-motion-assets"
+main = "worker.mjs"
+compatibility_date = "2026-12-27"
+workers_dev = false
+
+routes = [
+  { pattern = "motion-api.ooglex.com", custom_domain = true }
+]
+
+[[r2_buckets]]
+binding = "ASSETS"
+bucket_name = "ooglex-motion-assets"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ooglex-motion-catalog"
+database_id = "REPLACE_WITH_CREATED_D1_ID"
+migrations_dir = "migrations"
