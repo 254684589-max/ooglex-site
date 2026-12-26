@@ -22,3 +22,4 @@
 {"checked_at":"2026-12-23T09:11:13.374727+00:00","run_id":"51294648393","operational_status":"alert","consecutive_alert_runs":14,"alert_severity":"critical","issues":[{"code":"snapshot_stale","detail":"快照生成已超过48小时：524.9小时"}]}
 {"checked_at":"2026-12-24T09:28:45.860413+00:00","run_id":"51555660473","operational_status":"alert","consecutive_alert_runs":15,"alert_severity":"critical","issues":[{"code":"snapshot_stale","detail":"快照生成已超过48小时：549.2小时"}]}
 {"checked_at":"2026-12-25T09:34:13.704341+00:00","run_id":"51763739078","operational_status":"alert","consecutive_alert_runs":16,"alert_severity":"critical","issues":[{"code":"snapshot_stale","detail":"快照生成已超过48小时：573.2小时"}]}
+{"checked_at":"2026-12-26T09:08:24.593689+00:00","run_id":"51926020016","operational_status":"alert","consecutive_alert_runs":17,"alert_severity":"critical","issues":[{"code":"snapshot_stale","detail":"快照生成已超过48小时：596.8小时"}]}
