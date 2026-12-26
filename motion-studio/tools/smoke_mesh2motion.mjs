@@ -11,10 +11,12 @@ assert.equal(manifest.schema,'ooglex.mesh2motion.v2');assert.ok(manifest.records
 assert.ok(manifest.models.length);for(const r of [...manifest.records,...manifest.models]){assert.ok(fs.existsSync(path.join(dir,r.path)));}
 for(const page of ['index.html','kaykit.html','accad.html','kinemiq.html'])assert.match(fs.readFileSync(path.join(dir,page),'utf8'),/href="\.\/mesh2motion\.html"/);
 const browserProbe=String.raw`
+import {thumbnailFrameIndex} from './pose-preview.js?v=467';
 const results=[];const check=(name,ok)=>{if(!ok)throw Error(name);results.push(name);};
 const wait=async(fn)=>{for(let i=0;i<160;i++){if(fn())return;await new Promise(r=>setTimeout(r,100));}throw Error('等待超时 '+document.querySelector('#error')?.textContent);};
 const $=id=>document.getElementById(id);
 try{
+check('same-frame thumbnail timestamp clamps negative elapsed',thumbnailFrameIndex(100,101,2,24)===0&&thumbnailFrameIndex(1100,100,2,24)===12);
 const entries=await (await fetch('./assets/mesh2motion/manifest.json')).json();
 await wait(()=>document.querySelectorAll('.clip').length===entries.records.length);
 check('real catalog cards',document.querySelectorAll('.clip').length===entries.records.length);
@@ -35,7 +37,7 @@ window.__mesh2motionResult={ok:true,results,viewport:innerWidth};
 const server=http.createServer((req,res)=>{
 const p=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname),file=path.resolve(root,'.'+p);
 if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end();return;}
-let content=fs.readFileSync(file);if(p==='/motion-studio/mesh2motion.html'){content=Buffer.from(content.toString().replace('<head>','<head><script>window.__mesh2motionErrors=[];addEventListener("error",e=>{if(e.message)window.__mesh2motionErrors.push(e.message)});addEventListener("unhandledrejection",e=>window.__mesh2motionErrors.push(String(e.reason)));</script>').replace('</body>','<script type="module">'+browserProbe+'</script></body>'));}
+let content=fs.readFileSync(file);if(p==='/motion-studio/mesh2motion.html'){content=Buffer.from(content.toString().replace('<head>','<head><script>window.__mesh2motionErrors=[];addEventListener("error",e=>{if(e.message)window.__mesh2motionErrors.push(e.error?.stack||e.message)});addEventListener("unhandledrejection",e=>window.__mesh2motionErrors.push(String(e.reason)));</script>').replace('</body>','<script type="module">'+browserProbe+'</script></body>'));}
 res.writeHead(200,{'Content-Type':({'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml'})[path.extname(file)]||'application/octet-stream'});res.end(content);
 });
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
