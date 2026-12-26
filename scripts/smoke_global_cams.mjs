@@ -6,7 +6,7 @@ import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = process.cwd();
-const PORT = 8877;
+let PORT;
 const APP_PATH = '/apps/global-cams/app.js';
 const CONFIG_PATH = '/apps/global-cams/config.js';
 const widths = [360, 768, 1280];
@@ -225,6 +225,11 @@ const server = http.createServer((req, res) => {
     res.end(buf);
     return;
   }
+  if (pathname === '/__gc_smoke_probe.js') {
+    res.writeHead(200, {'Content-Type':'text/javascript; charset=utf-8','Cache-Control':'no-store'});
+    res.end(probe);
+    return;
+  }
   if (pathname === CONFIG_PATH) {
     res.writeHead(200, {'Content-Type':'text/javascript; charset=utf-8','Cache-Control':'no-store'});
     res.end('window.OOGLEX_GLOBAL_CAMS = Object.freeze({windowCdnBase:""});');
@@ -249,7 +254,11 @@ const server = http.createServer((req, res) => {
     body = Buffer.from(JSON.stringify(data));
   }
   if (pathname === APP_PATH) {
-    body = Buffer.from(preamble + '\n' + body.toString('utf8') + '\n' + probe);
+    body = Buffer.from(preamble + '\n' + body.toString('utf8'));
+  }
+  // Run the probe separately so a synchronous app/WebGL error cannot suppress its diagnostics.
+  if (pathname === '/apps/global-cams/' || pathname === '/apps/global-cams/index.html') {
+    body = Buffer.from(body.toString('utf8').replace('</body>', '<script src="/__gc_smoke_probe.js"></script></body>'));
   }
   res.writeHead(200, {'Content-Type': mime(filePath), 'Cache-Control':'no-store'});
   res.end(body);
@@ -271,7 +280,7 @@ function cdpValue(wsUrl) {
         id: 1,
         method: 'Runtime.evaluate',
         params: {
-          expression: "document.getElementById('gc-smoke-result') && document.getElementById('gc-smoke-result').textContent",
+          expression: "({result: document.getElementById('gc-smoke-result')?.textContent || '', ready:document.readyState, rows:document.querySelectorAll('.window-row').length, errors:window.__gcSmokeErrors || [], status:document.querySelector('#status')?.textContent || '', url:location.href})",
           returnByValue: true
         }
       }));
@@ -297,11 +306,11 @@ async function readSmokeResult(port) {
   if (!res.ok) return '';
   const pages = await res.json();
   for (const page of pages) {
-    if (!page || page.type !== 'page' || !page.webSocketDebuggerUrl) continue;
+    if (!page || page.type !== 'page' || !page.webSocketDebuggerUrl || !page.url.includes('/apps/global-cams/')) continue;
     const value = await cdpValue(page.webSocketDebuggerUrl);
     if (value) return value;
   }
-  return '';
+  return null;
 }
 
 // 不用 --virtual-time-budget / --dump-dom。视频一开始循环播放，
@@ -310,20 +319,24 @@ async function readSmokeResult(port) {
 function runChrome(chrome, width) {
   return new Promise((resolve, reject) => {
     const height = width <= 480 ? 800 : width <= 800 ? 900 : 820;
-    const port = 36000 + width;
+    const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'gc-smoke-chrome-'));
     const args = [
-      '--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
+      // Use the repository's established software WebGL renderer on headless CI.
+      '--headless=new', '--no-sandbox', '--disable-dev-shm-usage',
+      '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
       '--hide-scrollbars', '--no-first-run', '--disable-background-networking',
       '--autoplay-policy=no-user-gesture-required',
       '--remote-debugging-address=127.0.0.1',
-      '--remote-debugging-port=' + port,
+      '--remote-debugging-port=0',
       '--remote-allow-origins=*',
-      '--user-data-dir=' + path.join(os.tmpdir(), 'gc-smoke-chrome-' + width + '-' + process.pid),
+      '--user-data-dir=' + profile,
       '--window-size=' + width + ',' + height,
       'http://127.0.0.1:' + PORT + '/apps/global-cams/?smoke=' + width
     ];
     const p = spawn(chrome, args, { stdio: ['ignore', 'ignore', 'pipe'], detached: true });
     let err = '';
+    let diagnostic = null;
+    let lastCdpError = '';
     let done = false;
     p.stderr.on('data', d => { err = (err + d).slice(-1500); });
     const stop = () => {
@@ -334,11 +347,13 @@ function runChrome(chrome, width) {
       done = true;
       clearTimeout(wall);
       stop();
+      // Chrome may still be exiting; retry profile deletion without masking test outcome.
+      fs.promises.rm(profile, {recursive:true, force:true, maxRetries:3, retryDelay:100}).catch(() => {});
       if (error) reject(error);
       else resolve(value);
     };
     const wall = setTimeout(() => {
-      finish(new Error('Chrome ' + width + ' timed out waiting for smoke result. ' + err.trim().slice(-400)));
+      finish(new Error('Chrome ' + width + ' timed out waiting for smoke result. page=' + JSON.stringify(diagnostic) + ' CDP=' + lastCdpError + ' stderr=' + err.trim().slice(-800)));
     }, 45000);
     p.on('error', error => finish(error));
     p.on('exit', code => {
@@ -351,12 +366,15 @@ function runChrome(chrome, width) {
       const started = Date.now();
       while (!done && Date.now() - started < 44000) {
         try {
-          const text = await readSmokeResult(port);
-          if (text) {
-            finish(null, text);
+          const port = Number(fs.readFileSync(path.join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0]);
+          if (!Number.isInteger(port) || port <= 0) throw Error('invalid DevTools port');
+          const value = await readSmokeResult(port);
+          if (value) diagnostic = value;
+          if (value?.result) {
+            finish(null, value.result);
             return;
           }
-        } catch {}
+        } catch (error) { lastCdpError = String(error); }
         await sleep(200);
       }
     })().catch(error => finish(error));
@@ -374,7 +392,8 @@ if (!chrome) {
   process.exit(2);
 }
 
-await new Promise(resolve => server.listen(PORT, '127.0.0.1', resolve));
+await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+PORT = server.address().port;
 const failures = [];
 
 try {
