@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-25T21:30:32Z",
-  "asOf": "2026-12-25",
-  "asOfSh": "2026-12-26 05:30",
+  "updatedAt": "2026-12-26T22:58:28Z",
+  "asOf": "2026-12-26",
+  "asOfSh": "2026-12-27 06:58",
   "live": true,
   "source": "FRED · EIA · Yahoo Finance · 交易所行情",
   "regime": {
@@ -467,7 +467,7 @@
           "val": "4.25%",
           "chg": "+0bp",
           "tone": "flat",
-          "asOf": "2026-12-25",
+          "asOf": "2026-12-26",
           "name": "联邦基金目标上限",
           "id": "DFEDTARU"
         },
@@ -475,7 +475,7 @@
           "val": "4.00%",
           "chg": "+0bp",
           "tone": "flat",
-          "asOf": "2026-12-25",
+          "asOf": "2026-12-26",
           "name": "联邦基金目标下限",
           "id": "DFEDTARL"
         },
@@ -546,8 +546,8 @@
           "changeBps": 0,
           "asOf": "2026-12-22",
           "previousAsOf": "2026-12-21",
-          "updatedAt": "2026-12-25T21:30:32Z",
-          "lastAttemptAt": "2026-12-25T21:30:32Z",
+          "updatedAt": "2026-12-26T22:58:28Z",
+          "lastAttemptAt": "2026-12-26T22:58:28Z",
           "source": {
             "name": "FRED / Federal Reserve H.15",
             "url": "https://fred.stlouisfed.org/series/DGS10",
@@ -895,8 +895,8 @@
       "changePct": 0.0775148192434072,
       "asOf": "2026-12-18",
       "previousAsOf": "2026-12-17",
-      "updatedAt": "2026-12-25T21:30:32Z",
-      "lastAttemptAt": "2026-12-25T21:30:32Z",
+      "updatedAt": "2026-12-26T22:58:28Z",
+      "lastAttemptAt": "2026-12-26T22:58:28Z",
       "source": {
         "name": "FRED / Federal Reserve H.10",
         "url": "https://fred.stlouisfed.org/series/DTWEXBGS",
@@ -951,7 +951,7 @@
       "asOf": "2026-12-15",
       "previousAsOf": "2026-12-14",
       "updatedAt": "2026-12-17T21:05:41Z",
-      "lastAttemptAt": "2026-12-25T21:30:32Z",
+      "lastAttemptAt": "2026-12-26T22:58:28Z",
       "source": {
         "name": "U.S. EIA / Cushing WTI Spot",
         "url": "https://www.eia.gov/dnav/pet/hist/rwtcd.htm",
