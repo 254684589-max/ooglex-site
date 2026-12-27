@@ -36,7 +36,8 @@ function fixture(dense=false){
 }
 const fixtures=[false,true].map(dense=>{
   const id=dense?'dense-motion':'test-motion',glb=fixture(dense),sha256=crypto.createHash('sha256').update(glb).digest('hex');
-  return {glb,record:{id,name:dense?'普通权重验收动作':'稀疏权重验收动作',category:'测试',duration:2,fps:30,frames:60,observed_frames:2,license:'仅测试夹具',files:[{kind:'white_mesh',size_bytes:glb.length,sha256,url:'/v1/assets/'+id+'/white_mesh'}]}};
+  const exports=dense?[]:['bvh','fbx'].map(kind=>({kind,size_bytes:1024,sha256:'0'.repeat(64),license:'独立格式测试授权',url:'/v1/assets/'+id+'/'+kind}));
+  return {glb,record:{id,name:dense?'普通权重验收动作':'稀疏权重验收动作',category:'测试',duration:2,fps:30,frames:60,observed_frames:2,license:'仅测试夹具',files:[{kind:'white_mesh',size_bytes:glb.length,sha256,url:'/v1/assets/'+id+'/white_mesh'},...exports]}};
 });
 // Validate both representations numerically, even in CI without a browser.
 const {parseFusion,poseAt}=await import(pathToFileURL(path.join(root,'motion-studio/kung-fu-mesh.mjs')).href);
@@ -61,6 +62,7 @@ const server=http.createServer((req,res)=>{
   const p=new URL(req.url,'http://127.0.0.1').pathname;
   const send=(type,body)=>{res.writeHead(200,{'content-type':type,'cache-control':'no-store'});res.end(body);};
   if(p==='/v1/collections/chinese-kung-fu')return send('application/json',JSON.stringify({collection:{id:'chinese-kung-fu',name:'中国功夫'},total:fixtures.length,offset:0,limit:60,records:fixtures.map(f=>f.record)}));
+  if(/\/(bvh|fbx)$/.test(p)){assetRequests.set(p,(assetRequests.get(p)||0)+1);res.writeHead(404);return res.end();}
   const asset=fixtures.find(f=>p===f.record.files[0].url);if(asset){assetRequests.set(p,(assetRequests.get(p)||0)+1);return send('model/gltf-binary',asset.glb);}
   if(p==='/motion-studio/chinese-kung-fu.mjs')return send('text/javascript',client.replace("const api='https://motion-api.ooglex.com'","const api="+JSON.stringify(origin)));
   if(p==='/motion-studio/chinese-kung-fu.html')return send('text/html; charset=utf-8',html.replace('<head>', '<head><script>window.smokeErrors=[];window.addEventListener("error",e=>window.smokeErrors.push(String(e.message||e.error)));window.addEventListener("unhandledrejection",e=>window.smokeErrors.push(String(e.reason)));</script>'));
@@ -99,6 +101,10 @@ try{
         await until(()=>read("!!document.querySelector('#screen canvas') && !document.querySelector('#play').disabled"),'hashed GLB preview');
         assert.match(await read("document.querySelector('#facts').textContent"),/网格形变.*60.*2/);
         assert.ok((await read("document.querySelector('#downloads a').href")).endsWith(fixtures[i].record.files[0].url+'?download=1'));
+        const links=await read("Array.from(document.querySelectorAll('#downloads a'),a=>({label:a.textContent,href:a.href,title:a.title}))");
+        assert.equal(links.length,i===0?3:1);
+        if(i===0){for(const [n,kind,label] of [[1,'bvh','骨骼 BVH'],[2,'fbx','骨骼 FBX']]){assert.ok(links[n].label.startsWith(label));assert.ok(links[n].href.endsWith('/'+kind+'?download=1'));assert.equal(links[n].title,'独立格式测试授权');}}
+        assert.ok(![...assetRequests.keys()].some(p=>/\/(bvh|fbx)$/.test(p)),'derived downloads must not be fetched during preview');
         await read("document.querySelector('#play').click()");
         await until(()=>read("Number(document.querySelector('#timeline').value)>.1"),'playback progress',10000);
         await read("(()=>{document.querySelector('#play').click(); const t=document.querySelector('#timeline');t.value='1';t.dispatchEvent(new Event('input',{bubbles:true}));})()");
