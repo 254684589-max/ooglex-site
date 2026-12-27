@@ -101,7 +101,7 @@ try{
         assert.ok((await read("document.querySelector('#downloads a').href")).endsWith(fixtures[i].record.files[0].url+'?download=1'));
         await read("document.querySelector('#play').click()");
         await until(()=>read("Number(document.querySelector('#timeline').value)>.1"),'playback progress',10000);
-        await read("document.querySelector('#play').click(); const t=document.querySelector('#timeline');t.value='1';t.dispatchEvent(new Event('input',{bubbles:true}));");
+        await read("(()=>{document.querySelector('#play').click(); const t=document.querySelector('#timeline');t.value='1';t.dispatchEvent(new Event('input',{bubbles:true}));})()");
         assert.equal(await read("Number(document.querySelector('#timeline').value)"),1);
         assert.match(await read("document.querySelector('#time').textContent"),/1\.00 \/ 2\.00/);
         assert.equal(await read("document.querySelector('#error').textContent"),'');
