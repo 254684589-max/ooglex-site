@@ -3,7 +3,7 @@ import {OrbitControls} from './vendor/examples/jsm/controls/OrbitControls.js';
 import {GLTFLoader} from './vendor/examples/jsm/loaders/GLTFLoader.js';
 import {parseFusion,poseAt} from './kung-fu-mesh.mjs';
 const api='https://motion-api.ooglex.com', $=id=>document.getElementById(id);
-const kinds={white_mesh:'白模 GLB',skeleton:'骨骼 GLB',bvh:'BVH',npz:'原始参数 NPZ',report:'验收记录',thumbnail:'封面'};
+const kinds={white_mesh:'白模 GLB',skeleton:'骨骼 GLB',bvh:'骨骼 BVH',fbx:'骨骼 FBX',npz:'原始参数 NPZ',report:'验收记录',thumbnail:'封面'};
 let records=[],offset=0,total=0,queryGeneration=0,loadGeneration=0,abort=null,viewer=null,selected=null,activeRecord=null,category='全部动作';
 const buffers=new Map(), MAX_CACHE=200*1024**2;
 let cacheBytes=0;
@@ -15,7 +15,7 @@ function coverURL(r){const thumb=r.files.find(f=>f.kind==='thumbnail');if(thumb)
 function loading(r,message){const screen=$('screen'),p=document.createElement('p');p.textContent=message;screen.replaceChildren();const src=r&&coverURL(r);if(src){const img=document.createElement('img');img.src=src;img.alt='';img.onerror=()=>img.remove();screen.append(img);}screen.append(p);}
 function progress(message,percent=null){$('progress').textContent=message;$('bar').style.width=percent==null?'0%':percent+'%';const p=$('screen').querySelector('p');if(p&&abort)p.textContent=message;}
 function fact(label,value){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value==null||value===''?'未提供':String(value);$('facts').append(dt,dd);}
-function facts(r){$('facts').replaceChildren();if(!r)return;fact('动作分类',r.category);fact('动画时长',Number(r.duration).toFixed(2)+' 秒');fact('采集帧率',r.fps?Number(r.fps)+' FPS':null);fact('输出帧数',r.frames);fact('实际关键帧',r.observed_frames);fact('授权',r.license);fact('资源来源','Ooglex Motion Studio');fact('已公开格式',r.files.filter(f=>f.kind!=='thumbnail').map(f=>kinds[f.kind]||f.kind).join('、'));}
+function facts(r){$('facts').replaceChildren();if(!r)return;fact('动作分类',r.category);fact('动画时长',Number(r.duration).toFixed(2)+' 秒');fact('采集帧率',r.fps?Number(r.fps)+' FPS':null);fact('输出帧数',r.frames);fact('实际关键帧',r.observed_frames);fact('授权',r.license);for(const f of r.files)if(f.license&&(f.kind==='bvh'||f.kind==='fbx'))fact(kinds[f.kind]+' 授权',f.license);fact('资源来源','Ooglex Motion Studio');fact('已公开格式',r.files.filter(f=>f.kind!=='thumbnail').map(f=>kinds[f.kind]||f.kind).join('、'));}
 
 const format=n=>(n/1024/1024).toFixed(1)+' MiB';
 function setStatus(s){$('status').textContent=s;}
@@ -65,7 +65,7 @@ async function loadBuffer(file,signal,gen){
 async function select(r,preferred=null){
   if(selected===r.id&&!preferred&&(viewer||abort))return;
   cancel();dispose();selected=r.id;activeRecord=r;renderList();setError('');$('title').textContent=r.name;facts(r);$('downloads').replaceChildren();
-  for(const f of r.files.filter(f=>f.kind!=='thumbnail')){const a=document.createElement('a');a.className='download';a.href=api+f.url+'?download=1';a.textContent=(kinds[f.kind]||f.kind)+' · '+format(f.size_bytes);$('downloads').append(a);}
+  for(const f of r.files.filter(f=>f.kind!=='thumbnail')){const a=document.createElement('a');a.className='download';a.href=api+f.url+'?download=1';a.textContent=(kinds[f.kind]||f.kind)+' · '+format(f.size_bytes);if(f.license)a.title=f.license;$('downloads').append(a);}
   const formats=['white_mesh','skeleton'].map(k=>r.files.find(f=>f.kind===k)).filter(Boolean);
   const file=formats.find(f=>f.kind===preferred)||formats[0];const selectBox=$('representation');selectBox.replaceChildren(...formats.map(f=>{const opt=document.createElement('option');opt.value=f.kind;opt.textContent=f.kind==='skeleton'?'骨骼（快速预览）':'人体白模';return opt;}));selectBox.disabled=formats.length<2;if(file)selectBox.value=file.kind;
   if(!file){loading(r,'此动作没有可播放的 GLB，仍可下载已授权文件。');progress('');return;}
