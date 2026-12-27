@@ -100,6 +100,11 @@ function paintMotion(canvas,motion,index){
  const ctx=canvas.getContext('2d'),{size,columns,atlas}=motion;ctx.drawImage(atlas,(index%columns)*size,Math.floor(index/columns)*size,size,size,0,0,220,220);
 }
 
+// rAF's shared frame timestamp can be earlier than performance.now() when a
+// thumbnail finishes decoding in the same frame. Never index a negative frame.
+export function thumbnailFrameIndex(now,started,span,count){
+ return Math.floor((Math.max(0,now-started)/1000%span)/span*count)%count;
+}
 export function createThumbnails(load){
  const cache=new Map(),entries=new Map(),queue=[];let busy=false,last=0,raf=0;
  const observer=new IntersectionObserver(changes=>{
@@ -110,7 +115,7 @@ export function createThumbnails(load){
  function schedule(){if(!raf&&[...entries.values()].some(x=>x.visible&&x.motion&&x.box.isConnected))raf=requestAnimationFrame(tick);}
  function tick(now){raf=0;if(now-last>=80){last=now;for(const item of entries.values()){
   if(!item.visible||!item.motion||!item.box.isConnected)continue;
-  const {frames,span}=item.motion,index=Math.floor(((now-item.started)/1000%span)/span*frames.length)%frames.length;
+  const {frames,span}=item.motion,index=thumbnailFrameIndex(now,item.started,span,frames.length);
   if(index!==item.index){paintMotion(item.canvas,item.motion,index);item.index=index;}
  }}schedule();}
  function show(item,motion){if(!item.box.isConnected||entries.get(item.box)!==item)return;item.motion=motion;item.started=performance.now();item.index=0;const canvas=document.createElement('canvas');canvas.width=canvas.height=220;canvas.setAttribute('role','img');canvas.setAttribute('aria-label',item.record.name+' 真实动作循环预览');item.canvas=canvas;paintMotion(canvas,motion,0);item.box.replaceChildren(canvas);item.box.dataset.preview='animated';schedule();}

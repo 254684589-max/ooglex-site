@@ -157,6 +157,11 @@ jobs:
         if: ${{ hashFiles('motion-studio/assets/100style/manifest.json') != '' }}
         run: node motion-studio/tools/smoke_100style.mjs .site
 
+      - name: Verify China Kung Fu motion library in actual Pages artifact
+        run: |
+          node --test cloudflare/motion-assets/test.mjs
+          node scripts/smoke_chinese_kung_fu.mjs .site
+
       - name: Verify Asset Compass four-page public build
         run: |
           node --check .site/macro/compass-pages.js
