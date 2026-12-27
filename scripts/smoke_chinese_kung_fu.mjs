@@ -56,12 +56,12 @@ malformed.writeFloatLE(.5,28+jsonLength+json.bufferViews[output.bufferView].byte
 assert.throws(()=>parseFusion(asArrayBuffer(malformed)),/普通动画权重/);
 console.log('China Kung Fu parser PASS: sparse/dense interpolation and malformed dense-weight rejection');
 if(process.argv.includes('--parser-only'))process.exit(0);
-let origin;
+let origin;const assetRequests=new Map();
 const server=http.createServer((req,res)=>{
   const p=new URL(req.url,'http://127.0.0.1').pathname;
   const send=(type,body)=>{res.writeHead(200,{'content-type':type,'cache-control':'no-store'});res.end(body);};
   if(p==='/v1/collections/chinese-kung-fu')return send('application/json',JSON.stringify({collection:{id:'chinese-kung-fu',name:'中国功夫'},total:fixtures.length,offset:0,limit:60,records:fixtures.map(f=>f.record)}));
-  const asset=fixtures.find(f=>p===f.record.files[0].url);if(asset)return send('model/gltf-binary',asset.glb);
+  const asset=fixtures.find(f=>p===f.record.files[0].url);if(asset){assetRequests.set(p,(assetRequests.get(p)||0)+1);return send('model/gltf-binary',asset.glb);}
   if(p==='/motion-studio/chinese-kung-fu.mjs')return send('text/javascript',client.replace("const api='https://motion-api.ooglex.com'","const api="+JSON.stringify(origin)));
   if(p==='/motion-studio/chinese-kung-fu.html')return send('text/html; charset=utf-8',html.replace('<head>', '<head><script>window.smokeErrors=[];window.addEventListener("error",e=>window.smokeErrors.push(String(e.message||e.error)));window.addEventListener("unhandledrejection",e=>window.smokeErrors.push(String(e.reason)));</script>'));
   const file=path.resolve(root,'.'+p);
@@ -107,6 +107,12 @@ try{
         assert.equal(await read("document.querySelector('#error').textContent"),'');
         assert.deepEqual(await read("window.smokeErrors"),[]);
       }
+      const before=assetRequests.get(fixtures[0].record.files[0].url);
+      await read("document.querySelectorAll('#cards button')[0].click()");
+      await until(()=>read("!!document.querySelector('#screen canvas') && !document.querySelector('#play').disabled"),'session cache preview');
+      assert.equal(assetRequests.get(fixtures[0].record.files[0].url),before,'verified GLB should not download twice in the same page');
+      assert.equal(await read("document.querySelectorAll('#facts dt').length>=8"),true,'structured metadata');
+      assert.equal(await read("document.querySelector('#resetview').disabled"),false,'reset view available');
       assert.equal(await read("document.documentElement.scrollWidth <= innerWidth + 1"),true,'horizontal overflow');
       console.log('China Kung Fu browser PASS',width,'7 tabs, dense + sparse morph, catalog, checksum, playback, seek, download link');
     }catch(e){let state;try{if(ws)state=await read("({status:document.querySelector('#status')?.textContent,progress:document.querySelector('#progress')?.textContent,error:document.querySelector('#error')?.textContent,errors:window.smokeErrors})");}catch{}throw Error(e.message+' page='+JSON.stringify(state)+' chrome='+stderr.slice(-600));}
