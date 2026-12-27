@@ -59,3 +59,47 @@ UPDATE motions SET status='published' WHERE id='实际动作ID' AND status='priv
 本期没有直接修改 Kaggle 程序。后续从单次采集任务调用 ingest.py 或新增经认证的上传接口；不需要再次运行 GPU 推理。
 
 本地测试：node --test test.mjs；Python SQLite 加载 migration；node --check worker.mjs；实际白模解析器可用上传文件测试。
+
+## 5. 追加 BVH / FBX 独立授权下载
+
+现有公开资产和私有 V2/V3 归档均不改动。新表由迁移
+`0002_authorized_exports.sql` 创建；在迁移之前部署新版 Worker 也不会中断旧格式。
+只有当动作处于公开状态、源骨骼 GLB 已公开且 SHA256 匹配、对应衍生文件独立授权时，
+API 才会列出并提供该 BVH 或 FBX。没有源骨骼的白模动作不自动推导骨骼格式。
+旧有已公开 BVH 保留其下载路径；若同时存在，不替换旧版。
+R2 桶保持私有，QA 报告、原视频、NPZ、私有清单和授权依据不通过新增接口公布。
+
+先完成真实导出逐帧验收，提供原始骨骼 GLB、验收 JSON 和对应文件（可仅提供一种）。
+此工具校验来源、SHA256、大小、骨骼/帧数、报告误差和 BVH 全帧有限值；
+它不是 FBX 回读工具，不会取代 Blender 逐帧验收，也不是商业授权证明。
+
+```sh
+python3 register_exports.py --motion-id 实际动作ID --source /path/character.glb \
+  --report /path/verified.json --bvh /path/motion.bvh --fbx /path/motion.fbx
+```
+
+默认离线，无云端写入。云端管理员核对现有 Wrangler 配置及账户、私有 R2 桶后，
+先应用新增迁移，再运行相同参数加 `--stage`。工具只追加默认私有的衍生登记，
+验证远端原始骨骼和导出对象的读回哈希，拒绝覆盖不同版本记录，不改变原公开许可。
+未执行的迁移或上传不应声称完成。未提交授权前，网站仍只显示之前已授权格式。
+QA 文件自身私下保管，D1 仅保存其 SHA256。
+
+发布不是部署代码的同义词。获得实际表演动作及模型输出的再分发授权后，
+管理员可按**每个格式**单独操作（下面占位符必须全部替换；禁止直接复制执行）：
+
+```sql
+UPDATE motion_authorized_exports_v1
+SET public_allowed=1, license='实际许可', publication_note='实际授权依据'
+WHERE motion_id='实际动作ID' AND kind='fbx' AND sha256='实际FBX SHA256'
+  AND source_skeleton_sha256='已验收源骨骼SHA256'
+  AND public_allowed=0;
+```
+
+BVH 同理，使用实际 BVH 哈希；撤销对应格式只需将该行 public_allowed 设为 0。
+主动撤销源骨骼公开资格或撤下动作也会使衍生链接失效；不撤回已被下载的副本。
+代码上线后还需以真实对象验证 HEAD、GET、Range、完整下载 SHA256、页面显示以及未授权对象 404。
+实际生产迁移、Worker 部署、新格式授权是三项独立操作。
+
+测试（Node.js 24，与现有 Pages CI 一致）：`node --test test.mjs`。
+其中 SQLite 测试使用实际 Worker 查询，覆盖迁移前兼容、迁移幂等、授权隔离、
+源哈希不一致、源撤销、私有动作、兼容旧 BVH、下载与 Range。
