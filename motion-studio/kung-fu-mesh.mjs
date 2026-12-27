@@ -1,4 +1,4 @@
-// Native CPU morph reconstruction for Ooglex Fusion's long sparse-weight GLB.
+// Native CPU morph reconstruction for Ooglex Fusion's dense and sparse one-hot GLB.
 export function parseFusion(buffer){
   const v=new DataView(buffer);
   if(buffer.byteLength<28||v.getUint32(0,true)!==0x46546c67||v.getUint32(4,true)!==2||v.getUint32(8,true)!==buffer.byteLength)throw Error('GLB头无效');
@@ -9,7 +9,7 @@ export function parseFusion(buffer){
   if(end>buffer.byteLength)throw Error('GLB二进制区块长度错误');
   const framing=doc.extras?.ooglexFusionPreview;
   const prim=doc.meshes?.[0]?.primitives?.[0], animation=doc.animations?.[0];
-  if(!prim?.targets?.length||!framing?.oneHotSparseWeights||animation?.channels?.length!==1||animation.channels[0].target.path!=='weights')throw Error('不是 Ooglex 原生稀疏白模动画');
+  if(!prim?.targets?.length||(!framing||typeof framing.oneHotSparseWeights!=='boolean')||animation?.channels?.length!==1||animation.channels[0].target.path!=='weights')throw Error('不是 Ooglex 原生白模动画');
   function view(i,Type,n,offset=0){
     const b=doc.bufferViews?.[i];
     if(!b||b.buffer!==0||b.byteStride)throw Error('不支持的网格布局');
@@ -25,9 +25,18 @@ export function parseFusion(buffer){
   const sampler=animation.samplers[animation.channels[0].sampler];
   const base=arr(prim.attributes.POSITION,Float32Array,3,'VEC3'),targets=prim.targets.map(x=>arr(x.POSITION,Float32Array,3,'VEC3')),times=arr(sampler.input,Float32Array,1,'SCALAR');
   const rank=targets.length,output=doc.accessors[sampler.output],sparse=output?.sparse;
-  if(!base.length||rank!==times.length-1||targets.some(x=>x.length!==base.length)||output.count!==times.length*rank||output.componentType!==5126||output.bufferView!==undefined||sparse?.count!==rank||sparse.indices.componentType!==5125)throw Error('稀疏动画维度错误');
-  const ids=view(sparse.indices.bufferView,Uint32Array,rank,sparse.indices.byteOffset||0),weights=view(sparse.values.bufferView,Float32Array,rank,sparse.values.byteOffset||0);
-  if(!times.every((t,i)=>Number.isFinite(t)&&(!i?t===0:t>times[i-1]))||!ids.every((n,i)=>n===(i+1)*rank+i)||!weights.every(w=>w===1))throw Error('动画权重或时间轴不符合原生约定');
+  if(!base.length||rank!==times.length-1||targets.some(x=>x.length!==base.length)||output?.count!==times.length*rank||output.componentType!==5126||output.type!=='SCALAR')throw Error('动画维度错误');
+  if(!times.every((t,i)=>Number.isFinite(t)&&(!i?t===0:t>times[i-1])))throw Error('动画时间轴不符合原生约定');
+  if(framing.oneHotSparseWeights){
+    if(output.bufferView!==undefined||sparse?.count!==rank||sparse.indices.componentType!==5125)throw Error('稀疏动画维度错误');
+    const ids=view(sparse.indices.bufferView,Uint32Array,rank,sparse.indices.byteOffset||0),weights=view(sparse.values.bufferView,Float32Array,rank,sparse.values.byteOffset||0);
+    if(!ids.every((n,i)=>n===(i+1)*rank+i)||!weights.every(w=>w===1))throw Error('稀疏动画权重不符合原生约定');
+  }else{
+    // Older/short Fusion exports store the same one-hot keys in a dense accessor.
+    // Validate every value before reusing the exact existing CPU interpolation.
+    const weights=arr(sampler.output,Float32Array,1,'SCALAR');
+    if(!weights.every((w,i)=>w===(Math.floor(i/rank)===i%rank+1?1:0)))throw Error('普通动画权重不符合原生约定');
+  }
   const indices=arr(prim.indices,doc.accessors[prim.indices].componentType===5123?Uint16Array:Uint32Array,1,'SCALAR');
   if(!indices.length||indices.length%3||indices.some(i=>i>=base.length/3))throw Error('三角面索引越界');
   const fps=Number(framing.fps),duration=Number(framing.frames)/fps;

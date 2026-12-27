@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import http from 'node:http';
+import {pathToFileURL} from 'node:url';
 import crypto from 'node:crypto';
 import {spawn,execFileSync} from 'node:child_process';
 const root=path.resolve(process.argv[2]||'.site');
@@ -15,16 +16,17 @@ const html=fs.readFileSync(path.join(root,'motion-studio/chinese-kung-fu.html'),
 const client=fs.readFileSync(path.join(root,'motion-studio/chinese-kung-fu.mjs'),'utf8');
 assert.match(client,/const api='https:\/\/motion-api\.ooglex\.com'/);
 for(const name of ['motion-studio/kung-fu-mesh.mjs','motion-studio/vendor/build/three.module.js','motion-studio/vendor/examples/jsm/controls/OrbitControls.js','motion-studio/vendor/examples/jsm/loaders/GLTFLoader.js'])assert.ok(fs.existsSync(path.join(root,name)),name);
-function fixture(){
+function fixture(dense=false){
   const parts=[],views=[];
   let offset=0;
   function add(typed){const b=Buffer.from(typed.buffer,typed.byteOffset,typed.byteLength);const id=views.length;views.push({buffer:0,byteOffset:offset,byteLength:b.length});parts.push(b);offset+=b.length;return id;}
   const base=add(new Float32Array([-0.5,0,0,0.5,0,0,0,1,0])),delta=add(new Float32Array([0,0,0,0,0,0,0.4,0.1,0])),time=add(new Float32Array([0,1])),ids=add(new Uint32Array([1])),values=add(new Float32Array([1])),indices=add(new Uint32Array([0,1,2]));
-  const doc={asset:{version:'2.0'},extras:{ooglexFusionPreview:{oneHotSparseWeights:true,fps:30,frames:60}},buffers:[{byteLength:offset}],bufferViews:views,accessors:[
+  const denseView=dense?add(new Float32Array([0,1])):undefined;
+  const doc={asset:{version:'2.0'},extras:{ooglexFusionPreview:{oneHotSparseWeights:!dense,fps:30,frames:60}},buffers:[{byteLength:offset}],bufferViews:views,accessors:[
     {bufferView:base,componentType:5126,count:3,type:'VEC3'},
     {bufferView:delta,componentType:5126,count:3,type:'VEC3'},
     {bufferView:time,componentType:5126,count:2,type:'SCALAR'},
-    {componentType:5126,count:2,type:'SCALAR',sparse:{count:1,indices:{bufferView:ids,componentType:5125},values:{bufferView:values}}},
+    dense?{bufferView:denseView,componentType:5126,count:2,type:'SCALAR'}:{componentType:5126,count:2,type:'SCALAR',sparse:{count:1,indices:{bufferView:ids,componentType:5125},values:{bufferView:values}}},
     {bufferView:indices,componentType:5125,count:3,type:'SCALAR'}
   ],meshes:[{primitives:[{attributes:{POSITION:0},targets:[{POSITION:1}],indices:4}]}],animations:[{channels:[{sampler:0,target:{node:0,path:'weights'}}],samplers:[{input:2,output:3}]}]};
   let json=Buffer.from(JSON.stringify(doc));json=Buffer.concat([json,Buffer.alloc((4-json.length%4)%4,32)]);
@@ -32,14 +34,34 @@ function fixture(){
   header.writeUInt32LE(0x46546c67);header.writeUInt32LE(2,4);header.writeUInt32LE(28+json.length+binary.length,8);jh.writeUInt32LE(json.length);jh.writeUInt32LE(0x4e4f534a,4);bh.writeUInt32LE(binary.length);bh.writeUInt32LE(0x004e4942,4);
   return Buffer.concat([header,jh,json,bh,binary]);
 }
-const glb=fixture(),sha256=crypto.createHash('sha256').update(glb).digest('hex');
-const sample={id:'test-motion',name:'验收动作',category:'测试',duration:2,fps:30,frames:60,observed_frames:2,license:'仅测试夹具',files:[{kind:'white_mesh',size_bytes:glb.length,sha256,url:'/v1/assets/test-motion/white_mesh'}]};
+const fixtures=[false,true].map(dense=>{
+  const id=dense?'dense-motion':'test-motion',glb=fixture(dense),sha256=crypto.createHash('sha256').update(glb).digest('hex');
+  return {glb,record:{id,name:dense?'普通权重验收动作':'稀疏权重验收动作',category:'测试',duration:2,fps:30,frames:60,observed_frames:2,license:'仅测试夹具',files:[{kind:'white_mesh',size_bytes:glb.length,sha256,url:'/v1/assets/'+id+'/white_mesh'}]}};
+});
+// Validate both representations numerically, even in CI without a browser.
+const {parseFusion,poseAt}=await import(pathToFileURL(path.join(root,'motion-studio/kung-fu-mesh.mjs')).href);
+const asArrayBuffer=b=>b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength);
+const sparseMesh=parseFusion(asArrayBuffer(fixtures[0].glb)),denseMesh=parseFusion(asArrayBuffer(fixtures[1].glb));
+const sparsePose=new Float32Array(sparseMesh.base.length),densePose=new Float32Array(denseMesh.base.length);
+for(const t of [0,.25,.5,.75,1,2]){
+  poseAt(sparseMesh,t,sparsePose);poseAt(denseMesh,t,densePose);
+  assert.deepEqual(densePose,sparsePose,'dense and sparse pose mismatch');
+  assert.ok(Math.abs(densePose[6]-.4*Math.min(t,1))<1e-6,'wrong animated position');
+}
+// A dense-weight file must not be silently interpreted as one-hot if its weights differ.
+const malformed=Buffer.from(fixtures[1].glb),jsonLength=malformed.readUInt32LE(12);
+const json=JSON.parse(malformed.subarray(20,20+jsonLength).toString());
+const output=json.accessors[json.animations[0].samplers[0].output];
+malformed.writeFloatLE(.5,28+jsonLength+json.bufferViews[output.bufferView].byteOffset+4);
+assert.throws(()=>parseFusion(asArrayBuffer(malformed)),/普通动画权重/);
+console.log('China Kung Fu parser PASS: sparse/dense interpolation and malformed dense-weight rejection');
+if(process.argv.includes('--parser-only'))process.exit(0);
 let origin;
 const server=http.createServer((req,res)=>{
   const p=new URL(req.url,'http://127.0.0.1').pathname;
   const send=(type,body)=>{res.writeHead(200,{'content-type':type,'cache-control':'no-store'});res.end(body);};
-  if(p==='/v1/collections/chinese-kung-fu')return send('application/json',JSON.stringify({collection:{id:'chinese-kung-fu',name:'中国功夫'},total:1,offset:0,limit:60,records:[sample]}));
-  if(p==='/v1/assets/test-motion/white_mesh')return send('model/gltf-binary',glb);
+  if(p==='/v1/collections/chinese-kung-fu')return send('application/json',JSON.stringify({collection:{id:'chinese-kung-fu',name:'中国功夫'},total:fixtures.length,offset:0,limit:60,records:fixtures.map(f=>f.record)}));
+  const asset=fixtures.find(f=>p===f.record.files[0].url);if(asset)return send('model/gltf-binary',asset.glb);
   if(p==='/motion-studio/chinese-kung-fu.mjs')return send('text/javascript',client.replace("const api='https://motion-api.ooglex.com'","const api="+JSON.stringify(origin)));
   if(p==='/motion-studio/chinese-kung-fu.html')return send('text/html; charset=utf-8',html.replace('<head>', '<head><script>window.smokeErrors=[];window.addEventListener("error",e=>window.smokeErrors.push(String(e.message||e.error)));window.addEventListener("unhandledrejection",e=>window.smokeErrors.push(String(e.reason)));</script>'));
   const file=path.resolve(root,'.'+p);
@@ -63,28 +85,30 @@ function cdp(url,expression){
 }
 async function until(fn,description,ms=45000){let last;const start=Date.now();while(Date.now()-start<ms){try{const value=await fn();if(value)return value;}catch(e){last=e;}await sleep(200);}throw Error(description+' timed out'+(last?': '+last.message:''));}
 try{
-  for(const width of [500,1280]){
+  for(const width of [500,768,1280]){
     const profile=fs.mkdtempSync(path.join(os.tmpdir(),'kung-fu-smoke-'));
     const child=spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--remote-debugging-port=0','--remote-allow-origins=*','--user-data-dir='+profile,'--window-size='+width+',900',origin+'/motion-studio/chinese-kung-fu.html'],{stdio:['ignore','ignore','pipe']});
     let stderr='';child.stderr.on('data',d=>stderr=(stderr+d).slice(-2000));let ws;
     const read=async expression=>cdp(ws,expression);
     try{
       ws=await until(async()=>{const port=fs.readFileSync(path.join(profile,'DevToolsActivePort'),'utf8').split('\n')[0];const list=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();return list.find(p=>p.type==='page'&&p.url.includes('/motion-studio/chinese-kung-fu.html'))?.webSocketDebuggerUrl;},'browser startup');
-      await until(()=>read("document.querySelector('#count')?.textContent==='1' && !!document.querySelector('#cards button')"),'catalog');
+      await until(()=>read("document.querySelector('#count')?.textContent==='2' && !!document.querySelector('#cards button')"),'catalog');
       assert.equal(await read("document.querySelectorAll('.librarynav a').length"),7);
-      await read("document.querySelector('#cards button').click()");
-      await until(()=>read("!!document.querySelector('#screen canvas') && !document.querySelector('#play').disabled"),'hashed GLB preview');
-      assert.match(await read("document.querySelector('#facts').textContent"),/网格形变.*60.*2/);
-      assert.match(await read("document.querySelector('#downloads a').href"),/\/v1\/assets\/test-motion\/white_mesh\?download=1$/);
-      await read("document.querySelector('#play').click()");
-      await until(()=>read("Number(document.querySelector('#timeline').value)>.1"),'playback progress',10000);
-      await read("document.querySelector('#play').click(); const t=document.querySelector('#timeline');t.value='1';t.dispatchEvent(new Event('input',{bubbles:true}));");
-      assert.equal(await read("Number(document.querySelector('#timeline').value)"),1);
-      assert.match(await read("document.querySelector('#time').textContent"),/1\.00 \/ 2\.00/);
-      assert.equal(await read("document.querySelector('#error').textContent"),'');
-      assert.deepEqual(await read("window.smokeErrors"),[]);
+      for(let i=0;i<fixtures.length;i++){
+        await read("document.querySelectorAll('#cards button')["+i+"].click()");
+        await until(()=>read("!!document.querySelector('#screen canvas') && !document.querySelector('#play').disabled"),'hashed GLB preview');
+        assert.match(await read("document.querySelector('#facts').textContent"),/网格形变.*60.*2/);
+        assert.ok((await read("document.querySelector('#downloads a').href")).endsWith(fixtures[i].record.files[0].url+'?download=1'));
+        await read("document.querySelector('#play').click()");
+        await until(()=>read("Number(document.querySelector('#timeline').value)>.1"),'playback progress',10000);
+        await read("(()=>{document.querySelector('#play').click(); const t=document.querySelector('#timeline');t.value='1';t.dispatchEvent(new Event('input',{bubbles:true}));})()");
+        assert.equal(await read("Number(document.querySelector('#timeline').value)"),1);
+        assert.match(await read("document.querySelector('#time').textContent"),/1\.00 \/ 2\.00/);
+        assert.equal(await read("document.querySelector('#error').textContent"),'');
+        assert.deepEqual(await read("window.smokeErrors"),[]);
+      }
       assert.equal(await read("document.documentElement.scrollWidth <= innerWidth + 1"),true,'horizontal overflow');
-      console.log('China Kung Fu browser PASS',width,'7 tabs, catalog, checksum, morph canvas, playback, seek, download link');
+      console.log('China Kung Fu browser PASS',width,'7 tabs, dense + sparse morph, catalog, checksum, playback, seek, download link');
     }catch(e){let state;try{if(ws)state=await read("({status:document.querySelector('#status')?.textContent,progress:document.querySelector('#progress')?.textContent,error:document.querySelector('#error')?.textContent,errors:window.smokeErrors})");}catch{}throw Error(e.message+' page='+JSON.stringify(state)+' chrome='+stderr.slice(-600));}
     finally{child.kill('SIGKILL');await sleep(250);fs.rmSync(profile,{recursive:true,force:true,maxRetries:3});}
   }
