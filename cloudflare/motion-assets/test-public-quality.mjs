@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {projectQuality, publicMetadata} from './public-quality.mjs';
+const sha='a'.repeat(64),id='b'.repeat(32);
+const input={schema:'ooglex.motion.public-quality.v1',source_sha256:sha,production_version:'V6.2.5.6 R2 · V4',technical:{frames:120,bone_count:55,animation_tracks:56,private_path:'private/raw.mp4'},quality:{continuity:'REVIEW',continuity_review_count:245,fbx_readback:'PASS',blender_version:'4.3.2',rating:'S',private_joint_details:['secret']},task_id:'secret'};
+const raw=JSON.stringify(input),summary=projectQuality(raw,sha);
+assert.equal(summary.quality.continuity_review_count,245);assert.equal(summary.quality.rating,'NOT_RATED');
+assert.equal(summary.quality.body_hand_sync,'NOT_TESTED');assert.equal(summary.technical.bone_count,55);
+assert.ok(!JSON.stringify(summary).includes('secret'));assert.ok(!JSON.stringify(summary).includes('private/'));
+assert.equal(projectQuality(raw,'f'.repeat(64)),null);
+assert.equal(projectQuality('{',sha),null);
+const db={prepare(sql){if(sql.includes('sqlite_master'))return {first:async()=>({name:'motion_public_quality_v1'})};assert.ok(sql.includes("m.status='published'")&&sql.includes("f.public_allowed=1")&&sql.includes("f.sha256=q.source_skeleton_sha256"));return {bind(...args){assert.deepEqual(args,[id]);return {all:async()=>({results:[{motion_id:id,source_skeleton_sha256:sha,summary_json:raw}]})}}}}};
+assert.equal((await publicMetadata({DB:db},[id])).get(id).technical.frames,120);
+assert.equal((await publicMetadata({DB:{prepare(){return {first:async()=>null}}}},[id])).size,0);
+assert.equal((await publicMetadata({DB:{prepare(){throw Error('missing DB')}}},[id])).size,0);
+console.log('PASS public metadata projection, unknown states, wrong hash, publication SQL guards, migration fallback');
