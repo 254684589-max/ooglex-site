@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T13:01:16Z",
+  "updatedAt": "2026-12-28T14:22:09Z",
   "asOf": "2026-Q4",
   "source": "OECD 分析性房价指数 · 各国官方统计（中国国家统计局 70 城 / 香港差饷署 等）· BIS（每周自动刷新）",
   "seed": false,
@@ -13554,7 +13554,7 @@
       "base": "2015=100",
       "index": 205.8,
       "yoyNominal": 2.5,
-      "yoyReal": -0.9,
+      "yoyReal": -1.0,
       "qoq": 0.7,
       "asOf": "2026-Q3",
       "trend": [
@@ -16236,7 +16236,7 @@
       "base": "2015=100",
       "index": 167.7,
       "yoyNominal": -0.8,
-      "yoyReal": -3.2,
+      "yoyReal": -3.1,
       "qoq": 0.3,
       "asOf": "2026-Q1",
       "trend": [
