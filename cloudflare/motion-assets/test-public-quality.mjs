@@ -13,3 +13,18 @@ assert.equal((await publicMetadata({DB:db},[id])).get(id).technical.frames,120);
 assert.equal((await publicMetadata({DB:{prepare(){return {first:async()=>null}}}},[id])).size,0);
 assert.equal((await publicMetadata({DB:{prepare(){throw Error('missing DB')}}},[id])).size,0);
 console.log('PASS public metadata projection, unknown states, wrong hash, publication SQL guards, migration fallback');
+
+
+const crop={...input,quality:{hand_crop:'REVIEW',hand_crop_coverage_percent:100,hand_crop_area_review_count:9,hand_crop_max_area_ratio:153.28,hand_crop_rotation_overlap_count:25,blender_version:'4.5.13 LTS',private_area_review_records:[{box:[0,1,2,3],file:'secret'}]}};
+const projected=projectQuality(JSON.stringify(crop),sha);
+assert.equal(projected.quality.hand_crop_area_review_count,9);
+assert.equal(projected.quality.blender_version,'4.5.13 LTS');
+assert.equal(projected.quality.hand_crop_coverage_percent,100);
+assert.equal(projected.quality.hand_crop_rotation_overlap_count,25);
+assert.equal(projected.quality.hand_crop_max_area_ratio,153.28);
+assert.ok(!JSON.stringify(projected).includes('secret'));
+assert.equal(summary.quality.hand_crop,'NOT_TESTED');
+assert.equal(summary.quality.hand_crop_area_review_count,null);
+crop.quality.hand_crop_coverage_percent=101;
+assert.equal(projectQuality(JSON.stringify(crop),sha).quality.hand_crop_coverage_percent,null);
+console.log('PASS crop summary allowlist, legacy missing states, percentage bounds, LTS label');
