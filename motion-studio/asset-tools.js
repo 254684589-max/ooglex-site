@@ -55,7 +55,7 @@ function analyse(gl,r,p) {
   add('时间采样统计',null,samples===null?'无法读取':samples+' 个独立时间点；'+(uniform===true?'近似均匀':uniform===false?'非均匀':'不足以推断频率'));
   add('蒙皮骨骼',p.bones>0,p.bones+' 根实际预览骨骼');
   add('足部滑动、接地、IK、武器轨迹、动作自然度',null,'尚未进行空间运动学或人工视觉质量认证');
-  return {schema:'ooglex.motion.asset.v1',asset_id:r.id,library:p.provider,source_file:p.file,source_animation:r.source,animation_index:r.index,name_zh:r.name,category:r.category,rig:r.rig||null,duration_seconds:rounded(duration),bone_count:p.bones,channel_count:channels.length,track_count:r.clip.tracks.length,sampler_count:samplers.length,keyframe_time_points:samples,sampling_uniform:uniform,inferred_keyframe_hz:hz,source_fps:null,source_frame_count:null,time_start:start===null?null:rounded(start),time_end:end===null?null:rounded(end),license:'CC0-1.0',license_url:'https://creativecommons.org/publicdomain/zero/1.0/',source_url:p.sourceURL,quality:{scope:'结构与数值基础检测，非生产级认证',checks}};
+  return {schema:'ooglex.motion.asset.v1',asset_id:r.id,library:p.provider,source_file:p.file,source_animation:r.source,animation_index:r.index,name_zh:r.name,category:r.category,rig:r.rig||null,duration_seconds:rounded(duration),bone_count:p.bones,channel_count:channels.length,track_count:r.clip.tracks.length,sampler_count:samplers.length,keyframe_time_points:samples,sampling_uniform:uniform,inferred_keyframe_hz:hz,source_fps:null,source_frame_count:null,time_start:start===null?null:rounded(start),time_end:end===null?null:rounded(end),license:'CC0-1.0',license_url:'https://creativecommons.org/publicdomain/zero/1.0/',source_url:p.sourceURL,technical:{fps:null,frames:null,duration_seconds:rounded(duration),bone_count:p.bones,animation_tracks:r.clip.tracks.length,keyframe_time_points:samples,coordinate_system:'GLB Y-up',animation_type:gl.doc.skins?.length?'skeletal':null},quality:{frame_integrity:'NOT_TESTED',body_hand_sync:'NOT_TESTED',hierarchy:'NOT_TESTED',fbx_readback:'NOT_TESTED',continuity:'NOT_TESTED',foot_ground:'NOT_TESTED',root_motion:'NOT_TESTED',video_accuracy:'NOT_TESTED',rating:'NOT_RATED',scope:'结构与数值基础检测，非生产级认证',checks}};
 }
 // Preserve the source mesh, skeleton, and binary chunks losslessly. Only the chosen animation remains in the GLB animation table.
 function singleGLB(gl,index) {
@@ -158,3 +158,4 @@ export function attachAssetTools({getSelection,getPack,loader,providerInfo}) {
   });
   return {refresh};
 }
+

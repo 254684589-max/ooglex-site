@@ -15,7 +15,19 @@ function coverURL(r){const thumb=r.files.find(f=>f.kind==='thumbnail');if(thumb)
 function loading(r,message){const screen=$('screen'),p=document.createElement('p');p.textContent=message;screen.replaceChildren();const src=r&&coverURL(r);if(src){const img=document.createElement('img');img.src=src;img.alt='';img.onerror=()=>img.remove();screen.append(img);}screen.append(p);}
 function progress(message,percent=null){$('progress').textContent=message;$('bar').style.width=percent==null?'0%':percent+'%';const p=$('screen').querySelector('p');if(p&&abort)p.textContent=message;}
 function fact(label,value){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value==null||value===''?'未提供':String(value);$('facts').append(dt,dd);}
-function facts(r){$('facts').replaceChildren();if(!r)return;fact('动作分类',r.category);fact('动画时长',Number(r.duration).toFixed(2)+' 秒');fact('采集帧率',r.fps?Number(r.fps)+' FPS':null);fact('输出帧数',r.frames);fact('实际关键帧',r.observed_frames);fact('授权',r.license);for(const f of r.files)if(f.license&&(f.kind==='bvh'||f.kind==='fbx'))fact(kinds[f.kind]+' 授权',f.license);fact('资源来源','Ooglex Motion Studio');fact('已公开格式',r.files.filter(f=>f.kind!=='thumbnail').map(f=>kinds[f.kind]||f.kind).join('、'));}
+function facts(r){
+  $('facts').replaceChildren();if(!r)return;
+  const t=r.metadata?.technical||{},q=r.metadata?.quality||{},m=r.metadata||{};
+  const state=x=>({PASS:'通过',FAIL:'未通过',REVIEW:'待复核',NOT_TESTED:'未检测',NOT_RATED:'未评级'})[x]||'未检测';
+  fact('资产编号',r.id);fact('目录登记时间',r.created_at);fact('动作分类',r.category);fact('动画时长',Number(r.duration).toFixed(2)+' 秒');fact('采集帧率',r.fps?Number(r.fps)+' FPS':null);fact('输出帧数',r.frames);fact('实际观测帧',r.observed_frames);fact('实际关键帧时间点',t.keyframe_time_points);
+  fact('骨骼数量',t.bone_count);fact('动画轨道',t.animation_tracks);fact('坐标系',t.coordinate_system);fact('动画类型',t.animation_type==='skeletal'?'骨骼动画':null);
+  fact('采集引擎',m.engine==='advanced'?'高精度 · GVHMR + RTMW-X + HaMeR':m.engine==='standard'?'标准 · GVHMR':null);fact('归档验收版本',m.production_version);
+  fact('Blender 实际版本',q.blender_version);fact('4.5.13 基准匹配',q.blender_target_matched===true?'是':q.blender_target_matched===false?'否（历史版本）':'未检测');fact('FBX 回读',state(q.fbx_readback));fact('回读关节帧',q.checked_joint_frames);fact('最大位置误差',q.max_joint_position_error_m==null?null:(q.max_joint_position_error_m*1000).toPrecision(4)+' mm');fact('最大旋转误差',q.max_rotation_error_deg==null?null:q.max_rotation_error_deg.toPrecision(4)+'°');
+  fact('输出帧完整性',state(q.frame_integrity));fact('骨骼层级',state(q.hierarchy));fact('身体与手部同步',state(q.body_hand_sync));fact('连续性',state(q.continuity));fact('相邻关节帧复核次数',q.continuity_review_count);fact('左/右手复核次数',q.left_hand_review_count==null?null:q.left_hand_review_count+' / '+q.right_hand_review_count);fact('手部裁剪框',state(q.hand_crop));fact('有效裁剪记录覆盖率',q.hand_crop_coverage_percent==null?null:q.hand_crop_coverage_percent.toFixed(2)+'%');fact('裁剪面积待复核记录',q.hand_crop_area_review_count);fact('最大复核面积相对中位数',q.hand_crop_max_area_ratio==null?null:q.hand_crop_max_area_ratio.toFixed(2)+' 倍');fact('同侧旋转复核与异常裁剪的时间重叠',q.hand_crop_rotation_overlap_count);fact('足部与穿地',state(q.foot_ground));fact('根节点',state(q.root_motion));fact('视频还原度',state(q.video_accuracy));fact('综合评级',state(q.rating));
+  if(q.continuity_review_count!=null){const e=document.createElement('p');e.className='summary';e.textContent='复核次数是旋转诊断标记，并不等于错误动作或损坏帧数。裁剪框覆盖率不代表手指姿态准确率，时间重叠不代表因果关系。';$('facts').append(e);}
+  fact('授权',r.license);for(const f of r.files)if(f.license&&(f.kind==='bvh'||f.kind==='fbx'))fact(kinds[f.kind]+' 授权',f.license);fact('资源来源','Ooglex Motion Studio');fact('已公开格式',r.files.filter(f=>f.kind!=='thumbnail').map(f=>kinds[f.kind]||f.kind).join('、'));
+  if(r.metadata){const a=document.createElement('a');a.className='summary';a.href=api+'/v1/assets/'+r.id+'/metadata';a.textContent='公开技术元数据 JSON';a.target='_blank';a.rel='noopener';$('facts').append(a);}
+}
 
 const format=n=>(n/1024/1024).toFixed(1)+' MiB';
 function setStatus(s){$('status').textContent=s;}
@@ -110,3 +122,5 @@ $('stop').onclick=()=>{cancel();loading(activeRecord,'已取消加载，点击�
 $('local').onchange=async()=>{const file=$('local').files[0];if(!file)return;cancel();dispose();selected=null;activeRecord=null;$('representation').disabled=true;renderList();setError('');$('downloads').replaceChildren();$('title').textContent=file.name;facts(null);fact('资源来源','本地预览 · 未上传');$('screen').textContent='正在读取本地文件…';const gen=++loadGeneration;try{const buffer=await file.arrayBuffer();if(gen!==loadGeneration)return;const dv=new DataView(buffer);if(buffer.byteLength<20||dv.getUint32(0,true)!==0x46546c67||dv.getUint32(12,true)>buffer.byteLength-20)throw Error('GLB 文件头无效');const doc=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,20,dv.getUint32(12,true))));const kind=doc.extras?.ooglexFusionPreview?'white_mesh':'skeleton';await startViewer(buffer,kind,gen);}catch(e){if(gen===loadGeneration){setError('本地预览失败：'+e.message);loading(null,'本地预览失败');progress('');}}};
 window.addEventListener('pagehide',()=>{cancel();dispose();clearCache();});
 list();
+
+
