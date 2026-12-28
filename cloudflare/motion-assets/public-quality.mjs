@@ -2,6 +2,7 @@
 // private file metadata, or detailed per-joint records.
 const status=new Set(['PASS','FAIL','REVIEW','NOT_TESTED']);
 const n=(v)=>typeof v==='number'&&Number.isFinite(v)&&v>=0?v:null;
+const pct=v=>n(v)!==null&&v<=100?v:null;
 const integer=v=>Number.isSafeInteger(v)&&v>=0?v:null;
 const choose=(v,values)=>values.includes(v)?v:null;
 const s=v=>status.has(v)?v:'NOT_TESTED';
@@ -11,7 +12,7 @@ export function projectQuality(raw, sha){
   const t=o.technical||{},q=o.quality||{};
   return {schema:o.schema,source_sha256:sha,production_version:choose(o.production_version,['V6.2.5.6 R2 · V4']),engine:choose(o.engine,['standard','advanced']),
     technical:{fps:n(t.fps),frames:integer(t.frames),duration_seconds:n(t.duration_seconds),bone_count:integer(t.bone_count),animation_tracks:integer(t.animation_tracks),keyframe_time_points:integer(t.keyframe_time_points),coordinate_system:choose(t.coordinate_system,['GLB Y-up']),animation_type:choose(t.animation_type,['skeletal'])},
-    quality:{frame_integrity:s(q.frame_integrity),body_hand_sync:s(q.body_hand_sync),hierarchy:s(q.hierarchy),fbx_readback:s(q.fbx_readback),blender_version:typeof q.blender_version==='string'&&/^\d+\.\d+\.\d+$/.test(q.blender_version)?q.blender_version:null,blender_target_matched:typeof q.blender_target_matched==='boolean'?q.blender_target_matched:null,checked_joint_frames:integer(q.checked_joint_frames),max_joint_position_error_m:n(q.max_joint_position_error_m),max_rotation_error_deg:n(q.max_rotation_error_deg),continuity:s(q.continuity),continuity_review_count:integer(q.continuity_review_count),continuity_threshold_deg:n(q.continuity_threshold_deg),left_hand_review_count:integer(q.left_hand_review_count),right_hand_review_count:integer(q.right_hand_review_count),foot_ground:s(q.foot_ground),root_motion:s(q.root_motion),video_accuracy:s(q.video_accuracy),rating:'NOT_RATED'}};
+    quality:{frame_integrity:s(q.frame_integrity),body_hand_sync:s(q.body_hand_sync),hierarchy:s(q.hierarchy),fbx_readback:s(q.fbx_readback),blender_version:typeof q.blender_version==='string'&&/^\d+\.\d+\.\d+(?: LTS)?$/.test(q.blender_version)?q.blender_version:null,blender_target_matched:typeof q.blender_target_matched==='boolean'?q.blender_target_matched:null,checked_joint_frames:integer(q.checked_joint_frames),max_joint_position_error_m:n(q.max_joint_position_error_m),max_rotation_error_deg:n(q.max_rotation_error_deg),continuity:s(q.continuity),continuity_review_count:integer(q.continuity_review_count),continuity_threshold_deg:n(q.continuity_threshold_deg),left_hand_review_count:integer(q.left_hand_review_count),right_hand_review_count:integer(q.right_hand_review_count),hand_crop:s(q.hand_crop),hand_crop_coverage_percent:pct(q.hand_crop_coverage_percent),hand_crop_area_review_count:integer(q.hand_crop_area_review_count),hand_crop_max_area_ratio:n(q.hand_crop_max_area_ratio),hand_crop_rotation_overlap_count:integer(q.hand_crop_rotation_overlap_count),foot_ground:s(q.foot_ground),root_motion:s(q.root_motion),video_accuracy:s(q.video_accuracy),rating:'NOT_RATED'}};
 }
 export async function publicMetadata(env,ids){
   if(!ids.length)return new Map();
@@ -22,3 +23,4 @@ export async function publicMetadata(env,ids){
     return new Map(results.map(r=>[r.motion_id,projectQuality(r.summary_json,r.source_skeleton_sha256)]).filter(([,q])=>q));
   }catch{return new Map();}
 }
+
