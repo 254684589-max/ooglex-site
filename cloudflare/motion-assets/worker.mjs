@@ -40,7 +40,7 @@ async function catalog(req,env,url){
   const offset=Math.min(1000000,Math.max(0,Number.parseInt(url.searchParams.get('offset')||'0',10)||0));
   const limit=60;
   const count=await env.DB.prepare("SELECT count(*) AS total FROM motions m WHERE m.collection_id=? AND m.status='published' AND EXISTS (SELECT 1 FROM motion_files f WHERE f.motion_id=m.id AND f.public_allowed=1)").bind(slug).first();
-  const {results}=await env.DB.prepare("SELECT m.id,m.name,m.category,m.duration,m.fps,m.frames,m.observed_frames,m.license FROM motions m WHERE m.collection_id=? AND m.status='published' AND EXISTS (SELECT 1 FROM motion_files f WHERE f.motion_id=m.id AND f.public_allowed=1) ORDER BY m.created_at DESC,m.id LIMIT ? OFFSET ?").bind(slug,limit,offset).all();
+  const {results}=await env.DB.prepare("SELECT m.id,m.name,m.category,m.duration,m.fps,m.frames,m.observed_frames,m.license,m.created_at FROM motions m WHERE m.collection_id=? AND m.status='published' AND EXISTS (SELECT 1 FROM motion_files f WHERE f.motion_id=m.id AND f.public_allowed=1) ORDER BY m.created_at DESC,m.id LIMIT ? OFFSET ?").bind(slug,limit,offset).all();
   const ids=results.map(x=>x.id);
   let files=[];
   if(ids.length) {
