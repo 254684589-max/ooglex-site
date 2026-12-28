@@ -19,9 +19,9 @@ function facts(r){
   $('facts').replaceChildren();if(!r)return;
   const t=r.metadata?.technical||{},q=r.metadata?.quality||{},m=r.metadata||{};
   const state=x=>({PASS:'通过',FAIL:'未通过',REVIEW:'待复核',NOT_TESTED:'未检测',NOT_RATED:'未评级'})[x]||'未检测';
-  fact('资产编号',r.id);fact('动作分类',r.category);fact('动画时长',Number(r.duration).toFixed(2)+' 秒');fact('采集帧率',r.fps?Number(r.fps)+' FPS':null);fact('输出帧数',r.frames);fact('实际观测帧',r.observed_frames);fact('实际关键帧时间点',t.keyframe_time_points);
+  fact('资产编号',r.id);fact('目录登记时间',r.created_at);fact('动作分类',r.category);fact('动画时长',Number(r.duration).toFixed(2)+' 秒');fact('采集帧率',r.fps?Number(r.fps)+' FPS':null);fact('输出帧数',r.frames);fact('实际观测帧',r.observed_frames);fact('实际关键帧时间点',t.keyframe_time_points);
   fact('骨骼数量',t.bone_count);fact('动画轨道',t.animation_tracks);fact('坐标系',t.coordinate_system);fact('动画类型',t.animation_type==='skeletal'?'骨骼动画':null);
-  fact('采集引擎',m.engine==='advanced'?'高精度 · GVHMR + RTMW-X + HaMeR':m.engine==='standard'?'标准 · GVHMR':null);fact('生产版本',m.production_version);
+  fact('采集引擎',m.engine==='advanced'?'高精度 · GVHMR + RTMW-X + HaMeR':m.engine==='standard'?'标准 · GVHMR':null);fact('归档验收版本',m.production_version);
   fact('Blender 实际版本',q.blender_version);fact('4.5.13 基准匹配',q.blender_target_matched===true?'是':q.blender_target_matched===false?'否（历史版本）':'未检测');fact('FBX 回读',state(q.fbx_readback));fact('回读关节帧',q.checked_joint_frames);fact('最大位置误差',q.max_joint_position_error_m==null?null:(q.max_joint_position_error_m*1000).toPrecision(4)+' mm');fact('最大旋转误差',q.max_rotation_error_deg==null?null:q.max_rotation_error_deg.toPrecision(4)+'°');
   fact('输出帧完整性',state(q.frame_integrity));fact('骨骼层级',state(q.hierarchy));fact('身体与手部同步',state(q.body_hand_sync));fact('连续性',state(q.continuity));fact('相邻关节帧复核次数',q.continuity_review_count);fact('左/右手复核次数',q.left_hand_review_count==null?null:q.left_hand_review_count+' / '+q.right_hand_review_count);fact('足部与穿地',state(q.foot_ground));fact('根节点',state(q.root_motion));fact('视频还原度',state(q.video_accuracy));fact('综合评级',state(q.rating));
   if(q.continuity_review_count!=null){const e=document.createElement('p');e.className='summary';e.textContent='复核次数是旋转诊断标记，并不等于错误动作或损坏帧数。';$('facts').append(e);}
