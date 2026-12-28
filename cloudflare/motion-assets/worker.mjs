@@ -1,3 +1,4 @@
+import {publicMetadata} from './public-quality.mjs';
 const allowedOrigins = new Set(['https://ooglex.com','https://www.ooglex.com']);
 const mime = {white_mesh:'model/gltf-binary',skeleton:'model/gltf-binary',bvh:'text/plain; charset=utf-8',fbx:'application/octet-stream',npz:'application/octet-stream',report:'application/json',thumbnail:'image/webp'};
 const filename = {white_mesh:'white_mesh.glb',skeleton:'character.glb',bvh:'motion.bvh',fbx:'motion.fbx',npz:'motion.npz',report:'motion_report.json',thumbnail:'thumbnail.webp'};
@@ -50,7 +51,8 @@ async function catalog(req,env,url){
       for(const e of exports)if(validExport(e)&&!files.some(f=>f.motion_id===e.motion_id&&f.kind===e.kind)) files.push(e);
     }
   }
-  return json(req,{collection:{id:slug,name:'中国功夫'},total:count.total,offset,limit,records:results.map(x=>({...x,files:files.filter(f=>f.motion_id===x.id).map(({kind,size_bytes,sha256,license})=>({kind,size_bytes,sha256,...(license?{license}:{}),url:'/v1/assets/'+x.id+'/'+kind}))}))});
+  const metadata=await publicMetadata(env,ids);
+  return json(req,{collection:{id:slug,name:'中国功夫'},total:count.total,offset,limit,records:results.map(x=>({...x,metadata:metadata.get(x.id)||null,files:files.filter(f=>f.motion_id===x.id).map(({kind,size_bytes,sha256,license})=>({kind,size_bytes,sha256,...(license?{license}:{}),url:'/v1/assets/'+x.id+'/'+kind}))}))});
 }
 async function asset(req,env,url,id,kind){
   let row=kind==='fbx'?null:await env.DB.prepare("SELECT f.object_key,f.size_bytes FROM motion_files f JOIN motions m ON m.id=f.motion_id WHERE m.id=? AND f.kind=? AND m.collection_id=? AND m.status='published' AND f.public_allowed=1").bind(id,kind,slug).first();
@@ -84,8 +86,11 @@ export default {async fetch(req,env){
       return json(req,{ok:true,service:'ooglex-motion-assets'});
     }
     if(url.pathname==='/v1/collections/chinese-kung-fu')return await catalog(req,env,url);
+    const q=/^\/v1\/assets\/([a-f0-9]{32})\/metadata$/.exec(url.pathname);
+    if(q){const data=(await publicMetadata(env,[q[1]])).get(q[1]);return data?json(req,data):json(req,{error:'not_found'},404);}
     const m=/^\/v1\/assets\/([a-f0-9]{32})\/(white_mesh|skeleton|bvh|fbx|npz|report|thumbnail)$/.exec(url.pathname);
     if(m)return await asset(req,env,url,m[1],m[2]);
     return json(req,{error:'not_found'},404);
   }catch{return json(req,{error:'service_unavailable'},503);}
 }};
+
