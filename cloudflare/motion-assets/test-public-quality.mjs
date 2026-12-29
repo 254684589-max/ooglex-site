@@ -85,3 +85,24 @@ sqlite.exec("UPDATE motions SET status='published'; UPDATE motion_files SET publ
 assert.equal((await fetchLocal('/v1/assets/'+id+'/metadata')).status,404);
 sqlite.close();
 console.log('PASS actual SQLite Worker catalog metadata, private object denied, private/revoked asset unavailable');
+
+// Run the actual detail renderer without loading Three.js or downloading assets.
+import vm from 'node:vm';
+const frontend=readFileSync(new URL('../../motion-studio/chinese-kung-fu.mjs',import.meta.url),'utf8');
+const labels=frontend.slice(frontend.indexOf('const kinds='),frontend.indexOf('let records='));
+const renderer=frontend.slice(frontend.indexOf('function fact('),frontend.indexOf('const format='));
+const makeElement=tag=>({tag,textContent:'',children:[],replaceChildren(...x){this.children=x},append(...x){this.children.push(...x)}});
+const factsNode=makeElement('dl');
+const renderContext={document:{createElement:makeElement},$:()=>factsNode,api:'https://test.invalid'};
+vm.runInNewContext(labels+renderer,renderContext);
+const record={id,name:'fixture',category:'test',duration:4,fps:30,frames:120,metadata:result,files:[{kind:'skeleton'}]};
+renderContext.facts(record);
+const rendered=factsNode.children.map(x=>x.textContent).join('|');
+assert.ok(rendered.includes('已核验归档文件|14 项（非格式数量）'));
+assert.ok(rendered.includes('融合动作 NPZ|已归档 · 未公开下载'));
+assert.ok(rendered.includes('骨骼 GLB|授权下载'));
+assert.ok(rendered.includes('技术得分|40 / 40（仅已定分项）'));
+assert.deepEqual(factsNode.children.filter(x=>x.tag==='a').map(x=>x.href),['https://test.invalid/v1/assets/'+id+'/metadata']);
+renderContext.facts({...record,metadata:summary});
+assert.ok(factsNode.children.map(x=>x.textContent).join('|').includes('完整归档清单|未提供公开核验摘要'));
+console.log('PASS actual detail renderer: known archive kinds, partial score, no private links, historical fallback');
