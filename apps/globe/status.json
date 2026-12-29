@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T14:35:45Z",
+  "updatedAt": "2026-12-29T13:47:06Z",
   "frequency": "daily",
   "status": "ok",
   "demo": false,
@@ -24,7 +24,7 @@
     },
     "celestrak/visual": {
       "ok": true,
-      "detail": "153 颗"
+      "detail": "154 颗"
     },
     "celestrak/gps-ops": {
       "ok": true,
@@ -32,7 +32,7 @@
     },
     "celestrak/glo-ops": {
       "ok": true,
-      "detail": "25 颗"
+      "detail": "27 颗"
     },
     "celestrak/galileo": {
       "ok": true,
@@ -44,7 +44,7 @@
     },
     "launches": {
       "ok": true,
-      "detail": "32 条发射记录"
+      "detail": "31 条发射记录"
     }
   }
 }
