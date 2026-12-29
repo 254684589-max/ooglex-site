@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-29T02:20:51Z",
-  "asOf": "2026-12-24",
+  "updatedAt": "2026-12-29T23:28:31Z",
+  "asOf": "2026-12-25",
   "source": "U.S. Office of Financial Research (OFR)",
   "fsi": {
-    "value": -2.32,
-    "change": -0.06,
-    "yearAgo": -2.75,
+    "value": -2.39,
+    "change": -0.07,
+    "yearAgo": -2.6,
     "regions": {
       "us": -1.13,
-      "oae": -0.75,
+      "oae": -0.82,
       "em": -0.44
     },
     "categories": [
@@ -30,11 +30,10 @@
       },
       {
         "name": "波动率",
-        "value": -0.71
+        "value": -0.78
       }
     ],
     "spark": [
-      -2.859,
       -2.706,
       -2.684,
       -2.707,
@@ -293,23 +292,24 @@
       -2.236,
       -2.145,
       -2.255,
-      -2.32
+      -2.32,
+      -2.39
     ],
-    "asOf": "2026-12-24",
+    "asOf": "2026-12-25",
     "url": "https://www.financialresearch.gov/financial-stress-index/"
   },
   "funding": {
-    "asOf": "2026-12-24",
+    "asOf": "2026-12-28",
     "url": "https://www.financialresearch.gov/short-term-funding-monitor/",
     "sofr": {
       "value": 4.22,
-      "change": 0.03
+      "change": 0.0
     },
     "effr": {
       "value": 4.14,
       "change": 0.0
     },
-    "sofrVol": 3.244
+    "sofrVol": 3.246
   },
   "mmf": {
     "total": 8.629,
