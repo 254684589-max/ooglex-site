@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
   "report_type": "asset_compass_v59_two_missing_asset_research_provenance",
-  "generated_at": "2026-12-29T00:13:58.118277+00:00",
+  "generated_at": "2026-12-29T21:51:42.383302+00:00",
   "parent_report": "data/asset-compass-model-gaps-v58.json",
-  "parent_report_sha256": "bebf0d2c029827d854dfff70190c7cfad2af821c7c839f441e582711d3a5b61b",
+  "parent_report_sha256": "4d0e4f336fad974de77236abfe50c0cec98b38f736b1f78804a79d03a2ece30d",
   "source_verification": {
     "us_equities": {
       "observed": true,
       "reason": null,
       "source_id": "fed_z1_corporate_equities_all_sectors",
-      "source_report_sha256": "86cf218d3ac51bf1f15501c90e38f89f8daf91af0bb8ef5b4f40f2d4ed723572"
+      "source_report_sha256": "09abc79c05f65dea74e13ac01c7d7a4ae2d3545a965bf22dcd9aed32a3b11a4b"
     },
     "bitcoin": {
       "observed": true,
       "reason": null,
       "source_id": "bitcoin_mainnet_block_subsidy",
-      "source_report_sha256": "f76398f16efee799a566caf6c69875d43c56f33956898fc58a989fe9b13167e6"
+      "source_report_sha256": "50e588b4ef0e7ab9c0f7b1dea78021d961b350c9fa9e1d27bc77129de9d4477f"
     }
   },
   "asset_specific_observed_assets": [
