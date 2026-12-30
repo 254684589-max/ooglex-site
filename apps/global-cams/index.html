@@ -116,6 +116,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .viewer.is-immersive .viewer-control.icon{width:30px;min-width:30px}
 .viewer.is-immersive .viewer-control.random{min-width:0;padding:0 8px;background:rgba(8,12,20,.46);color:#f4f7ff;border-color:rgba(255,255,255,.28);font-size:10px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.globe-placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:28px;text-align:center;color:var(--muted);font-size:13px;pointer-events:none}
+#reticle[hidden],.media-network[hidden]{display:none}
+.media-network{position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);width:min(290px,85%);padding:12px;border:1px solid var(--line);background:#101827e8;border-radius:10px;color:#eee;pointer-events:auto}
+.media-network p{margin:0 0 10px}.media-network button{padding:8px 14px;border:1px solid #6b8ec0;border-radius:6px;background:#213b60;color:white;cursor:pointer}
 </style>
 </head>
 <body>
@@ -170,9 +175,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
     <div class="legend">🔵 WINDOW = 精选许可沉浸视频 · 点蓝色点，或把它转进中央圆圈</div>
   </main>
 </div>
-<script src="../radio/vendor/globe.gl.min.js"></script>
+<script id="globe-library" src="../radio/vendor/globe.gl.min.js" async></script>
 <script src="./config.js"></script>
-<script src="./app.js?v=18"></script>
+<script src="./app.js?v=19"></script>
 <script>
 /* PWA：注册 Service Worker + 「安装 App」按钮。
    支持一键安装的浏览器（安卓 Chrome / Edge、电脑 Chrome）直接弹安装框；
@@ -185,7 +190,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
                    window.navigator.standalone === true;
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function(){
-      navigator.serviceWorker.register('sw.js?v=4', { scope: './', updateViaCache: 'none' }).catch(function(){});
+      navigator.serviceWorker.register('sw.js?v=5', { scope: './', updateViaCache: 'none' }).catch(function(){});
     });
   }
   var btn = document.getElementById('installApp');
