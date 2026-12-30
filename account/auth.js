@@ -124,6 +124,9 @@ function friendlyAuthError(state) {
 
 function friendlyError(error) {
   const text = error?.message || String(error || '');
+  if (/network_timeout|fetch failed|failed to fetch|networkerror|aborterror|timeout/i.test(text) || /AbortError|TimeoutError/.test(error?.name || '')) {
+    return tr('网络连接超时或失败，请稍后重试。', 'Network unavailable or timed out. Please try again.');
+  }
   if (/email rate limit exceeded/i.test(text)) {
     return tr('邮件发送过于频繁，请稍后再试。', 'Too many emails were requested. Please try again later.');
   }
@@ -158,18 +161,25 @@ applyRecoveryCopy();
 
 if (!cfg.enabled || !cfg.supabaseUrl || !cfg.supabasePublishableKey) {
   show($('setup-state'));
+  say('');
 } else {
+  say(tr('正在连接账户服务…', 'Connecting to the account service…'));
   boot();
 }
 
 async function boot() {
+  let active = true;
+  let subscription;
   try {
-    const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+    const resource = window.OoglexSupabaseResource;
+    if (!resource) throw new Error('sdk_unavailable');
+    const createClient = await resource.load();
     const urlState = readAuthUrlState();
     let authError = urlState.hasError ? urlState : null;
     let recoveryMode = urlState.recovery;
 
     const sb = createClient(cfg.supabaseUrl, cfg.supabasePublishableKey, {
+      global: { fetch: resource.timedFetch },
       auth: {
         persistSession: true,
         autoRefreshToken: true,
@@ -178,19 +188,21 @@ async function boot() {
     });
 
     async function render(user) {
+      if (!active) return;
       if (!user) {
         show($('guest-state'));
         return;
       }
       let profile = null;
       try {
-        const result = await sb
+        const result = await resource.withDeadline(sb
           .from('profiles')
           .select('display_name,plan,status,role')
           .eq('id', user.id)
-          .maybeSingle();
+          .maybeSingle());
         if (!result.error) profile = result.data;
       } catch (_) {}
+      if (!active) return;
 
       const emailEl = $('user-email');
       const nameEl = $('user-name');
@@ -200,8 +212,8 @@ async function boot() {
 
       emailEl.textContent = user.email || '—';
       nameEl.textContent = profile?.display_name || user.user_metadata?.display_name || tr('未设置', 'Not set');
-      planEl.textContent = displayMembership(profile?.plan, profile?.role);
-      statusEl.textContent = String(profile?.status || 'active').toUpperCase();
+      planEl.textContent = profile ? displayMembership(profile.plan, profile.role) : tr('暂无法确认', 'Unavailable');
+      statusEl.textContent = profile ? String(profile.status || 'active').toUpperCase() : tr('暂无法确认', 'Unavailable');
 
       const nameInput = $('name-input');
       if (nameInput) {
@@ -261,7 +273,8 @@ async function boot() {
 
     // Register the listener before reading the initial session so PASSWORD_RECOVERY
     // cannot be missed while Supabase processes the callback URL.
-    sb.auth.onAuthStateChange(async (event, session) => {
+    subscription = sb.auth.onAuthStateChange(async (event, session) => {
+      if (!active) return;
       if (event === 'PASSWORD_RECOVERY') {
         authError = null;
         recoveryMode = true;
@@ -275,10 +288,12 @@ async function boot() {
         return;
       }
       if (session?.user) await render(session.user);
-    });
+    }).data.subscription;
 
-    const initial = await sb.auth.getSession();
-    const initialUser = initial.data.session?.user || null;
+    const initial = await resource.withDeadline(sb.auth.getSession());
+    if (initial.error && !authError) throw initial.error;
+    const initialUser = initial.data?.session?.user || null;
+    say('');
 
     if (authError) {
       $('retry-recovery-email').value = initialUser?.email || '';
@@ -366,7 +381,9 @@ async function boot() {
       tab(true);
     };
   } catch (error) {
-    show($('setup-state'));
-    say(friendlyError(error), 'error');
+    active = false;
+    subscription?.unsubscribe();
+    show(null);
+    say(tr('账户服务暂时无法连接，请检查网络后刷新重试。', 'The account service is unavailable. Check your connection and reload to retry.'), 'error');
   }
 }
