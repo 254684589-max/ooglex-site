@@ -395,6 +395,13 @@ jobs:
       - name: Verify no PRO-only data leaked into artifact
         run: python scripts/validate_pro_public_cutover.py
 
+      - name: Build and verify lightweight public homepage snapshot
+        run: |
+          python -m unittest discover -s scripts -p test_home_snapshot.py
+          node --test scripts/test_home_snapshot.mjs
+          python scripts/build_home_snapshot.py
+          python scripts/build_home_snapshot.py --verify
+
       # 会员校验走跨域 Worker，大陆直连时该域名会「挂住」。这道闸门确保权限校验
       # 永远不会成为同源静态数据的前置条件，否则不开 VPN 的用户只能看到空壳页面。
       - name: Verify previews load without the entitlement worker
