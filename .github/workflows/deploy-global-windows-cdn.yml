@@ -7,6 +7,10 @@ on:
         description: "Target WINDOW clip count"
         required: false
         default: "150"
+      worker_only:
+        description: 'Deploy only Worker code; do not write or delete R2 assets'
+        type: boolean
+        default: false
   schedule:
     - cron: '25 19 * * *'
   push:
@@ -28,7 +32,78 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  worker-only:
+    if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[WINDOW-WORKER-ONLY]')) || (github.event_name == 'workflow_dispatch' && inputs.worker_only == true) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CDN_BASE: https://windows-cdn.ooglex.com
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Test Worker and snapshot existing catalog (read-only)
+        run: |
+          set -euo pipefail
+          node --test tests/global-cams-v3.test.mjs tests/media-weak-network.test.mjs
+          curl -fsS --connect-timeout 5 --max-time 30 "$CDN_BASE/manifest.json?before-worker=$GITHUB_SHA" -o /tmp/window-before.json
+          python - <<'PY'
+          import json
+          rows = json.load(open('/tmp/window-before.json'))
+          assert isinstance(rows, list) and 100 <= len(rows) <= 500
+          print('Current original catalog:', len(rows))
+          PY
+      - name: Deploy only WINDOW CDN Worker, no R2 sync or cleanup
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          wranglerVersion: "4"
+          workingDirectory: workers/global-windows-cdn
+          command: deploy
+      - name: Verify original bytes preserved, compact catalog identity and video byte-range
+        run: |
+          set -euo pipefail
+          ok=0
+          for i in $(seq 1 12); do
+            full="$(curl -sS --connect-timeout 5 --max-time 20 -H 'Cache-Control: no-cache' -o /tmp/window-after.json -w '%{http_code}' "$CDN_BASE/manifest.json?worker=$GITHUB_SHA-$i" || true)"
+            lite="$(curl -sS --connect-timeout 5 --max-time 20 -H 'Cache-Control: no-cache' -o /tmp/window-lite.json -w '%{http_code}' "$CDN_BASE/manifest-lite.json?worker=$GITHUB_SHA-$i" || true)"
+            if [ "$full" = 200 ] && [ "$lite" = 200 ] && python - <<'PY'
+          import json
+          from pathlib import Path
+          before = Path('/tmp/window-before.json').read_bytes()
+          after = Path('/tmp/window-after.json').read_bytes()
+          assert before == after, 'Original catalog bytes changed'
+          full = json.loads(after)
+          raw = Path('/tmp/window-lite.json').read_bytes()
+          lite = json.loads(raw)
+          assert isinstance(lite, list) and len(full) == len(lite)
+          identity = lambda rows: {(r['id'], r['r2_key'], r['bytes']) for r in rows}
+          assert identity(full) == identity(lite)
+          assert len(raw) < len(after), 'Compact catalog must be smaller'
+          print('Original unchanged:', len(after), 'B; lite:', len(raw), 'B;', len(lite), 'rows')
+          PY
+            then
+              ok=1
+              break
+            fi
+            echo "Await Worker propagation ($i/12); HTTP full=$full lite=$lite"
+            sleep 5
+          done
+          test "$ok" = 1
+          key="$(python -c 'import json; print(json.load(open("/tmp/window-after.json"))[0]["r2_key"])')"
+          [[ "$key" =~ ^media/[A-Za-z0-9][A-Za-z0-9._-]{2,160}$ ]]
+          code="$(curl -fsS --connect-timeout 5 --max-time 20 --max-filesize 1024 -H 'Range: bytes=0-1023' -o /tmp/window-range.bin -w '%{http_code}' "$CDN_BASE/$key")"
+          test "$code" = 206
+          test "$(wc -c </tmp/window-range.bin)" = 1024
+          echo 'Original video range verified; no R2 writes made.'
+
+
   sync-and-deploy:
+    if: ${{ !((github.event_name == 'push' && contains(github.event.head_commit.message, '[WINDOW-WORKER-ONLY]')) || (github.event_name == 'workflow_dispatch' && inputs.worker_only == true)) }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     env:
