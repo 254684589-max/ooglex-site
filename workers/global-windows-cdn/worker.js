@@ -1,4 +1,54 @@
 const MANIFEST_KEY = "manifest/windows.json";
+const VARIANTS_KEY = "manifest/variants-v1.json";
+const LITE_FIELDS = ["id","kind","name","name_zh","original_title","country","country_zh","city","city_zh",
+  "lat","lng","category","quality_score","duration_seconds","width","height","source","author","license",
+  "license_url","source_url","r2_key","bytes","catalog_added_at","source_updated_at","source_published_at"];
+const MEDIA_KEY_RE = /^media\/[a-z0-9][a-z0-9._-]{2,160}$/i;
+const SHA_RE = /^[a-f0-9]{64}$/;
+const MAX_VARIANT_RECORDS = 200;
+const MAX_VARIANT_SIDECAR_BYTES = 512 * 1024;
+function variantIdentity(id,key,bytes) { return JSON.stringify([id,key,bytes]); }
+export function buildLiteCatalog(rows, sidecar) {
+  if (!Array.isArray(rows) || !rows.length || rows.length > 500) throw Error("Invalid WINDOW manifest");
+  const entries = new Map();
+  if (sidecar?.schemaVersion === 1 && Array.isArray(sidecar.items) && sidecar.items.length <= MAX_VARIANT_RECORDS) {
+    for (const entry of sidecar.items) {
+      if (!entry || !MEDIA_KEY_RE.test(entry.base_key || "") || !SHA_RE.test(entry.source_sha256 || "") || !Number.isSafeInteger(entry.base_bytes) || entry.base_bytes <= 0) continue;
+      const key = variantIdentity(entry.id,entry.base_key,entry.base_bytes);
+      // Duplicate exact identities are ambiguous: refuse only that record, never the original.
+      entries.set(key,entries.has(key)?null:entry);
+    }
+  }
+  return rows.map(row => {
+    if (!row || !MEDIA_KEY_RE.test(row.r2_key || "")) throw Error("Invalid WINDOW media key");
+    const result = Object.fromEntries(LITE_FIELDS.filter(k => k in row).map(k=>[k,row[k]]));
+    // Sidecar is optional; a rotated/replaced original cannot receive old variants.
+    const entry = entries.get(variantIdentity(row.id,row.r2_key,row.bytes));
+    if (!entry) return result;
+    const prefix = "media/v3-" + entry.source_sha256.slice(0,24);
+    const variants = (Array.isArray(entry.variants)?entry.variants:[]).filter(v =>
+      v && [360,480].includes(v.height) && v.height < row.height && SHA_RE.test(v.sha256 || "") && v.r2_key === prefix + "-" + v.sha256.slice(0,16) + "-" + v.height + "p.mp4" &&
+      v.mime === "video/mp4" && Number.isInteger(v.width) && v.width > v.height &&
+      Number.isInteger(v.bytes) && v.bytes > 0 && v.bytes < row.bytes && SHA_RE.test(v.sha256 || ""));
+    if (variants.length === 2 && new Set(variants.map(v=>v.height)).size===2) result.variants = variants;
+    const p = entry.poster;
+    if (result.variants && p && SHA_RE.test(p.sha256 || "") && p.r2_key === prefix + "-" + p.sha256.slice(0,16) + "-poster.jpg" && Number.isInteger(p.bytes) && p.bytes > 0 && p.bytes <= 100000 && SHA_RE.test(p.sha256 || "")) result.poster = p;
+    return result;
+  });
+}
+async function serveLite(request,env,cors) {
+  try {
+    const original = await env.WINDOW_MEDIA.get(MANIFEST_KEY);
+    if (!original) return json({error:"manifest_unavailable"},503,cors);
+    // An optional pilot failure never blocks the existing full-resolution catalog.
+    let sidecar = null;
+    try { const obj = await env.WINDOW_MEDIA.get(VARIANTS_KEY); if (obj && obj.size <= MAX_VARIANT_SIDECAR_BYTES) sidecar = await obj.json(); } catch {}
+    const rows = buildLiteCatalog(await original.json(),sidecar);
+    return json(rows,200,{...cors,"Cache-Control":"public, max-age=60, s-maxage=60"},request.method==="HEAD");
+  } catch {
+    return json({error:"lite_catalog_unavailable"},503,cors,request.method==="HEAD");
+  }
+}
 const STATS_NAME = "global-v1";
 const MAX_STATS_ITEMS = 500;
 const STATS_RETENTION_DAYS = 30;
@@ -68,6 +118,8 @@ export default {
       });
     }
 
+    if (url.pathname === "/manifest-lite.json") return serveLite(request,env,cors);
+
     if (url.pathname === "/manifest.json") {
       return serveObject(request, env, ctx, MANIFEST_KEY, cors, false, true);
     }
@@ -83,7 +135,7 @@ export default {
     return json({
       ok: true,
       service: "Ooglex WINDOW CDN",
-      endpoints: ["/health", "/manifest.json", "/media/:key", "/stats/play", "/stats/popular", "/stats/health"]
+      endpoints: ["/health", "/manifest.json", "/manifest-lite.json", "/media/:key", "/stats/play", "/stats/popular", "/stats/health"]
     }, 200, cors);
   }
 };
@@ -237,7 +289,7 @@ async function serveObject(request, env, ctx, key, cors, cacheable, manifest = f
   if (manifest) headers.set("Cache-Control", "no-cache, max-age=0, must-revalidate");
 
   let status = 200;
-  if (!isHead && object.range) {
+  if (!isHead && hasRange && object.range) {
     const offset = Number(object.range.offset || 0);
     const length = Number(object.range.length || 0);
     if (length > 0) {

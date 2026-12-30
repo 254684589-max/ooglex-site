@@ -1,0 +1,62 @@
+name: V2–V4 release baseline comparison
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-mainland-release.yml'
+      - '.github/workflows/deploy-global-windows-cdn.yml'
+      - 'scripts/build_home_snapshot.py'
+      - 'workers/global-windows-cdn/**'
+
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: baseline
+      - uses: actions/checkout@v6
+        with:
+          path: candidate
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install cryptography==46.0.4
+      - name: Compare unchanged financial test failures on actual base and merge result
+        shell: bash
+        run: |
+          set -euo pipefail
+          for dir in baseline candidate; do
+            (
+              cd "$dir"
+              set +e
+              python -m unittest discover -s tests -p 'test_macro_*.py' -v > "$RUNNER_TEMP/$dir-macro.log" 2>&1
+              m=$?
+              python -m unittest discover -s tests -p 'test_asset_compass_*_v*.py' -v > "$RUNNER_TEMP/$dir-research.log" 2>&1
+              r=$?
+              set -e
+              test "$m" -le 1 && test "$r" -le 1
+              for suite in macro research; do
+                log="$RUNNER_TEMP/$dir-$suite.log"
+                grep -E '^Ran [0-9]+ tests' "$log"
+                grep -E '^FAIL: |^ERROR: ' "$log" | sort -u > "$RUNNER_TEMP/$dir-$suite.failures" || true
+                echo "$dir $suite existing failed tests:"
+                cat "$RUNNER_TEMP/$dir-$suite.failures"
+              done
+            )
+          done
+          for suite in macro research; do
+            echo "New failures ($suite):"
+            comm -13 "$RUNNER_TEMP/baseline-$suite.failures" "$RUNNER_TEMP/candidate-$suite.failures" | tee "$RUNNER_TEMP/new-$suite.failures"
+            test ! -s "$RUNNER_TEMP/new-$suite.failures"
+          done
+      - name: Validate release gate workflow configuration
+        run: |
+          cd candidate
+          python -m py_compile scripts/build_home_snapshot.py scripts/global-cams/build_weak_video_pilot.py scripts/global-cams/build_weak_video_batch.py
+          python -m unittest discover -s scripts -p test_home_snapshot.py
+          python -m unittest discover -s scripts/global-cams -p test_weak_video_batch.py

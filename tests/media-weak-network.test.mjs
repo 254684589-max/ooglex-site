@@ -72,7 +72,7 @@ async function catalog(scenarios){
     render(){}, loadPopularity(){throw Error('popularity must not preload');},
     safeMessage:e=>String(e),setStatus:(msg,kind)=>{if(kind==='error')errors.push(msg);},
     fetch:(url,{signal})=>new Promise((resolve,reject)=>{
-      const kind=url.endsWith('/manifest.json')?'cdn':'fallback';calls.push(kind);
+      const kind=url.includes('/manifest')?'cdn':'fallback';calls.push(kind);
       const entry=scenarios[kind];
       const timer=setTimeout(()=>{
         if(entry.error)reject(Error(entry.error));

@@ -141,7 +141,7 @@ async function fetchJSONWithin(url, {timeout = 8000, cache = 'no-cache'} = {}) {
 }
 async function readCatalog(candidate, timeout) {
   const data = await fetchJSONWithin(candidate.url, {
-    timeout, cache: candidate.source === 'cdn' ? 'no-cache' : 'default'
+    timeout, cache: candidate.lite ? 'default' : candidate.source === 'cdn' ? 'no-cache' : 'default'
   });
   const rows = (Array.isArray(data) ? data : [])
     .map(d => ({
@@ -164,10 +164,11 @@ function publishCatalog(rows, source) {
 async function loadWindows() {
   const fallback = { url: './windows.json', source: 'fallback' };
   const preferred = WINDOW_CDN_BASE ? {url:WINDOW_CDN_BASE + '/manifest.json',source:'cdn'} : null;
+  const lite = WINDOW_CDN_BASE ? {url:WINDOW_CDN_BASE + '/manifest-lite.json',source:'cdn',lite:true} : null;
   let preferredReady = false, lastError = null;
   // Start the official catalog immediately. Hedge after 1.5 s with the existing
   // same-origin fallback instead of waiting for the cross-border request to fail.
-  const primary = preferred ? readCatalog(preferred,10000).then(rows => {
+  const primary = preferred ? readCatalog(lite,5000).catch(() => readCatalog(preferred,5000)).then(rows => {
     preferredReady = true;
     publishCatalog(rows,'cdn');
     return true;
@@ -316,6 +317,40 @@ function render() {
   playlist.appendChild(frag);
 }
 
+// Only metadata from actual published R2 derivatives can create quality choices.
+function mediaVariants(d) {
+  const original = { id:'original', url:d.video_url, height:Number(d.height)||0, bytes:Number(d.bytes)||0, label:'原画' };
+  const seen = new Set();
+  const derived = (Array.isArray(d.variants) ? d.variants : []).filter(v =>
+    WINDOW_CDN_BASE && v && [360,480].includes(v.height) && v.height<original.height &&
+    /^media\/v3-[a-f0-9]{24}-[a-f0-9]{16}-(360|480)p\.mp4$/.test(v.r2_key||'') &&
+    v.r2_key.endsWith('-'+v.height+'p.mp4') && v.mime==='video/mp4' &&
+    Number.isInteger(v.bytes) && v.bytes>0 && v.bytes<original.bytes &&
+    !seen.has(v.height) && seen.add(v.height)
+  ).map(v=>({id:String(v.height),url:WINDOW_CDN_BASE+'/'+v.r2_key,height:v.height,bytes:v.bytes,label:v.height+'P'}));
+  return [...derived,original].sort((a,b)=>a.height-b.height);
+}
+function initialVariant(variants, connection) {
+  if (variants.length === 1) return variants[0];
+  const type = connection?.effectiveType;
+  const down = Number(connection?.downlink);
+  if (connection?.saveData || ['slow-2g','2g','3g'].includes(type) || (down>0&&down<1.5)) return variants[0];
+  if (type==='4g' && down>=5) return variants.find(v=>v.id==='original');
+  return variants.find(v=>v.id==='480') || variants[0];
+}
+function lowerVariant(variants,current,tried) {
+  return variants.filter(v=>v.height<current.height&&!tried.has(v.id)).at(-1) || null;
+}
+function prepareQualitySelect(variants) {
+  const select = $('#mediaQuality');
+  select.replaceChildren();
+  select.hidden = variants.length<2;
+  for (const choice of [{id:'auto',label:'自动清晰度'},...variants]) {
+    const opt = document.createElement('option'); opt.value=choice.id; opt.textContent=choice.label; select.append(opt);
+  }
+  select.value='auto';
+  return select;
+}
 function showWindow(d, options = {}) {
   if (!d) return;
   selectedId = itemKey(d);
@@ -356,17 +391,25 @@ function showWindow(d, options = {}) {
   try { video.disablePictureInPicture = true; } catch {}
   try { video.disableRemotePlayback = true; } catch {}
   video.preload = 'metadata';
-  video.src = d.video_url;
+  const variants = mediaVariants(d);
+  const initial = initialVariant(variants, navigator.connection || navigator.mozConnection || navigator.webkitConnection);
+  const select = prepareQualitySelect(variants);
+  video.src = initial.url;
   lockNativeVideoOverlay(video);
-  video.addEventListener('error', () => {
-    if (currentVideo() !== video) return;
-    setStatus('该 WINDOW 暂时无法播放，可查看原始素材来源。', 'warn');
-  });
   armPlayReport(video, d);
   video.addEventListener('play', updatePlayPauseButton);
   video.addEventListener('pause', updatePlayPauseButton);
   viewer.appendChild(video);
-  stopMediaWatch = watchVideo(video);
+  let poster = null;
+  if (WINDOW_CDN_BASE && d.poster && /^media\/v3-[a-f0-9]{24}-[a-f0-9]{16}-poster\.jpg$/.test(d.poster.r2_key||'') && Number(d.poster.bytes)>0 && Number(d.poster.bytes)<=100000) {
+    poster = document.createElement('img');
+    poster.className='media-poster'; poster.alt=''; poster.decoding='async';
+    poster.src=WINDOW_CDN_BASE+'/'+d.poster.r2_key;
+    poster.addEventListener('error',()=>poster.remove(),{once:true});
+    video.addEventListener('loadeddata',()=>poster.remove(),{once:true});
+    viewer.append(poster);
+  }
+  stopMediaWatch = watchVideo(video, variants, initial, select, badge);
   const shield = document.createElement('div');
   shield.className = 'viewer-shield';
   shield.setAttribute('aria-hidden', 'true');
@@ -397,7 +440,8 @@ function showWindow(d, options = {}) {
   const bits = [];
   if (d.author) bits.push('作者：' + stripHtml(d.author));
   if (d.license) bits.push('许可：' + d.license);
-  bits.push(catalogSource === 'cdn' ? '播放：Ooglex R2/CDN' : '播放：备用源');
+  bits.push(/^media\//.test(d.r2_key||'') ? '播放：Ooglex R2/CDN' : '播放：备用源');
+  if (variants.length>1) bits.push('轻量档：由原素材转码，作者及许可不变');
   attribution.textContent = bits.join(' · ');
 
   if (options.focus) focusWindow(d);
@@ -484,43 +528,68 @@ function releasePreviousVideo() {
   old.removeAttribute('src');
   old.load(); // cancel downloads on rapid switching instead of competing with the next video
 }
-function watchVideo(video) {
+function watchVideo(video, variants, initial, select, badge) {
   const panel = document.createElement('div');
-  panel.className = 'media-network';
-  panel.hidden = true;
-  const message = document.createElement('p');
-  message.setAttribute('role','status');
-  const retry = document.createElement('button');
-  retry.type = 'button';
-  retry.textContent = '重试播放';
-  panel.append(message,retry);
-  viewer.append(panel);
-  let timer = null;
-  const clear = () => { clearTimeout(timer); timer = null; panel.hidden = true; };
+  panel.className = 'media-network'; panel.hidden = true;
+  const message = document.createElement('p'); message.setAttribute('role','status');
+  const retry = document.createElement('button'); retry.type='button'; retry.textContent='重试播放';
+  panel.append(message,retry); viewer.append(panel);
+  let timer=null, restore=null, current=initial, automatic=true, disposed=false;
+  const tried = new Set([initial.id]);
+  const clear = () => { clearTimeout(timer); timer=null; panel.hidden=true; };
   const show = text => {
-    if (currentVideo() !== video) return;
-    message.textContent = text;
-    panel.hidden = false;
+    if (disposed || currentVideo()!==video) return;
+    message.textContent=text; panel.hidden=false;
+  };
+  const paint = () => { badge.textContent=variants.length>1?'WINDOW · '+(current.id==='original'?'原画':current.label)+(automatic?' · 自动':''):'WINDOW'; };
+  const switchTo = (next, resume=true) => {
+    if (disposed || currentVideo()!==video || next.id===current.id) return;
+    const at=Number(video.currentTime)||0;
+    clear();
+    if(restore) video.removeEventListener('loadedmetadata',restore);
+    current=next; tried.add(next.id); paint();
+    video.pause();
+    restore=()=>{if(at>0&&Number.isFinite(video.duration)) {try{video.currentTime=Math.min(at,Math.max(0,video.duration-.2));}catch{}} restore=null;};
+    video.addEventListener('loadedmetadata',restore,{once:true});
+    video.src=next.url;
+    video.load();
+    if(resume) {startWindowPlayback(video); arm();}
   };
   const arm = () => {
-    if (timer !== null || !panel.hidden) return;
-    timer = setTimeout(() => { timer = null; show('网络较慢，视频仍在缓冲。可重试或切换窗口。'); },12000);
+    if (disposed || timer!==null || !panel.hidden) return;
+    timer=setTimeout(()=>{
+      timer=null;
+      const lower=automatic?lowerVariant(variants,current,tried):null;
+      if(lower) switchTo(lower);
+      else show('网络较慢，视频仍在缓冲。可重试或切换窗口。');
+    },12000);
   };
-  const error = () => { clearTimeout(timer); timer = null; show('视频连接失败，可重试或切换窗口。'); };
-  retry.addEventListener('click', event => {
-    event.stopPropagation();
+  const error = () => {
+    if(disposed)return;
     clear();
-    video.load();
-    startWindowPlayback(video);
-    arm();
+    const lower=automatic?lowerVariant(variants,current,tried):null;
+    const original=automatic?variants.find(v=>v.id==='original'&&!tried.has(v.id)):null;
+    if(lower||original) switchTo(lower||original);
+    else show('视频连接失败，可重试或切换窗口。');
+  };
+  const change = () => {
+    automatic=select.value==='auto';
+    tried.clear(); tried.add(current.id);
+    const next=automatic ? initialVariant(variants,navigator.connection||navigator.mozConnection||navigator.webkitConnection) : variants.find(v=>v.id===select.value);
+    if(next) switchTo(next,!video.paused);
+    paint();
+  };
+  select.addEventListener('change',change);
+  retry.addEventListener('click',event=>{
+    event.stopPropagation(); clear(); video.load(); startWindowPlayback(video); arm();
   });
   video.addEventListener('playing',clear);
   video.addEventListener('waiting',arm);
   video.addEventListener('stalled',arm);
   video.addEventListener('error',error);
   video.addEventListener('pause',()=>{if(video.currentTime>0)clear();});
-  arm();
-  return clear;
+  paint(); arm();
+  return ()=>{disposed=true;clear();select.removeEventListener('change',change);if(restore)video.removeEventListener('loadedmetadata',restore);};
 }
 
 

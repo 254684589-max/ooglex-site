@@ -5,14 +5,14 @@
      · 地球纹理与 globe.gl（与环球电波共用 /apps/radio/vendor/）首次用到时再缓存；
      · 备用清单 windows.json 限时网络优先：超时或离线回退缓存；
      · 跨域请求（WINDOW 视频库、R2/CDN 视频、Wikimedia 素材）一律直连、绝不拦截/缓存。 */
-const VERSION = 'gc-v6';
+const VERSION = 'gc-v7';
 const SHELL_CACHE = 'gc-shell-' + VERSION;
 const RUNTIME_CACHE = 'gc-runtime-' + VERSION;
 
 const SHELL = [
   './',
   './index.html',
-  './app.js?v=19',
+  './app.js?v=20',
   './config.js',
   './windows.json',
   './manifest.webmanifest',

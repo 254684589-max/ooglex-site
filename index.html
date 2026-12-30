@@ -327,13 +327,13 @@ html[data-theme="ft"] .idx, html[data-theme="paper"] .idx { border-top: 1px soli
 html[data-theme="ft"] .row:hover, html[data-theme="paper"] .row:hover { background: var(--tint-1); }
 /* ==== 浅色主题兜底 结束 ==== */
 </style>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9541418754131934" crossorigin="anonymous"></script>
+  <script async fetchpriority="low" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9541418754131934" crossorigin="anonymous"></script>
 </head>
 <body>
 
   <!-- 实时行情带（JS 注入真数据；加载前显示静态占位） -->
   <div class="tape" id="tape">
-    <span class="live"><i></i>LIVE</span>
+    <span class="live"><i></i><span data-i18n="tape.daily">日更</span></span>
     <div class="tape-vp"><div class="tape-track" id="tape-track">
       <span class="it" id="tape-fallback"><b>OOGLEX</b><span data-i18n="tape.fallback">全球金融数据 · 每日 06:20 自动更新</span></span>
     </div></div>
@@ -369,7 +369,7 @@ html[data-theme="ft"] .row:hover, html[data-theme="paper"] .row:hover { backgrou
         <div class="trust">
           <span data-i18n-html="hero.trustApps"><b>17+</b> 数据应用与工具</span>
           <span data-i18n-html="hero.trustHistory"><b>2006→今</b> 危机回放</span>
-          <span data-i18n-html="hero.trustSpeed"><b>&lt;1s</b> 纯静态打开</span>
+          <span data-i18n-html="hero.trustSpeed"><b>轻量</b> 纯静态访问</span>
         </div>
       </div>
 
@@ -412,8 +412,8 @@ html[data-theme="ft"] .row:hover, html[data-theme="paper"] .row:hover { backgrou
             <span class="n" id="bil-count" data-i18n="bil.loading">加载中</span>
           </a>
           <div class="bil-mv">
-            <div class="mv up"><span class="t" data-i18n="bil.gainer">今日领涨</span><span class="who" id="bil-up">—</span><span class="d" id="bil-upv">—</span></div>
-            <div class="mv dn"><span class="t" data-i18n="bil.loser">今日领跌</span><span class="who" id="bil-dn">—</span><span class="d" id="bil-dnv">—</span></div>
+            <div class="mv up"><span class="t" data-i18n="bil.gainer">前10位领涨</span><span class="who" id="bil-up">—</span><span class="d" id="bil-upv">—</span></div>
+            <div class="mv dn"><span class="t" data-i18n="bil.loser">前10位领跌</span><span class="who" id="bil-dn">—</span><span class="d" id="bil-dnv">—</span></div>
           </div>
           <p class="bil-src" id="bil-src"></p>
         </div>
@@ -578,6 +578,7 @@ html[data-theme="ft"] .row:hover, html[data-theme="paper"] .row:hover { backgrou
     var STORAGE_KEY = "ooglex.language";
     var EN = {
       "tape.fallback": "Global financial data · Updated daily at 06:20",
+      "tape.daily": "DAILY",
       "nav.billionaires": "Billionaires",
       "nav.apps": "Apps", "nav.terminal": "Finance Terminal", "nav.tools": "Tools", "nav.appZone": "App", "nav.games": "Games", "nav.contact": "Contact",
       "hero.over": "MARKET INTELLIGENCE — UPDATED DAILY AT 06:20",
@@ -587,7 +588,7 @@ html[data-theme="ft"] .row:hover, html[data-theme="paper"] .row:hover { backgrou
       "hero.primaryCta": "Open Macro Risk Monitor →", "hero.secondaryCta": "Browse All Apps",
       "hero.trustApps": "<b>17+</b> data apps & tools",
       "hero.trustHistory": "<b>2006→present</b> crisis replay",
-      "hero.trustSpeed": "<b>&lt;1s</b> static page load",
+      "hero.trustSpeed": "<b>Lightweight</b> static access",
       "radar.title": "MACRO RISK MONITOR", "radar.loading": "Loading",
       "radar.history": "Regime Time Machine · Replay every crisis since 2006", "radar.open": "Open →",
       "section.data": "Data", "section.tools": "Tools & Games", "section.contact": "Contact",
@@ -662,7 +663,7 @@ html[data-theme="ft"] .row:hover, html[data-theme="paper"] .row:hover { backgrou
       "section.billionaires": "Forbes Real-Time Billionaires",
       "bil.totalLabel": "Total net worth on the list",
       "bil.loading": "Loading",
-      "bil.gainer": "Top gain today", "bil.loser": "Top drop today",
+      "bil.gainer": "Top 10 · biggest gain", "bil.loser": "Top 10 · biggest drop",
       "bil.more": "See the full ranking →",
       "footer.privacy": "Privacy Policy", "footer.github": "Source on GitHub",
       "footer.disclaimer": "For research only. Not investment advice."
@@ -743,8 +744,10 @@ html[data-theme="ft"] .row:hover, html[data-theme="paper"] .row:hover { backgrou
   })();
   </script>
 
+  <!-- 由受保护的 Pages 构建嵌入公开预览字段；原始模板为空，避免提交过期行情。 -->
+  <script id="home-snapshot" type="application/json">null</script>
   <script>
-  /* 实时行情带 + 宏观风险监测预览卡：吃站内各应用每日构建的 data.json，全静态无后端。 */
+  /* 行情带、宏观预览和富豪榜：优先使用同一份内嵌公开快照。 */
   (function () {
     function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -770,13 +773,66 @@ html[data-theme="ft"] .row:hover, html[data-theme="paper"] .row:hover { backgrou
       return { zh: "宽松 · 支持", en: "EASY · SUPPORT", col: "#3fae7d" };
     }
     function sigCol(s) { return !isNum(s) ? "#8a97a6" : (s < 40 ? "#e0554f" : (s <= 60 ? "#e0a750" : "#3fae7d")); }
-    function getJSON(url) {
-      return fetch(url).then(function (r) { if (!r.ok) throw new Error(url); return r.json(); });
+    /* Only the raw template or invalid embedded data needs this bounded fallback.
+       Keep existing public URLs; never fetch private entitlement bundles. */
+    async function getJSON(url, maxBytes) {
+      var controller = new AbortController();
+      var timer = setTimeout(function () { controller.abort(); }, 8000);
+      var reader;
+      try {
+        var r = await fetch(url, { signal: controller.signal, cache: "default" });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        var advertised = Number(r.headers.get("content-length") || 0);
+        if (advertised > maxBytes) throw new Error("Response exceeds homepage fallback limit");
+        var total = 0, text = "";
+        if (r.body && r.body.getReader) {
+          reader = r.body.getReader();
+          var decoder = new TextDecoder();
+          while (true) {
+            var chunk = await reader.read();
+            if (chunk.done) break;
+            total += chunk.value.byteLength;
+            if (total > maxBytes) throw new Error("Response exceeds homepage fallback limit");
+            text += decoder.decode(chunk.value, { stream: true });
+          }
+          text += decoder.decode();
+        } else {
+          if (!advertised) throw new Error("Cannot bound fallback response");
+          var raw = await r.arrayBuffer();
+          if (raw.byteLength > maxBytes) throw new Error("Response exceeds homepage fallback limit");
+          text = new TextDecoder().decode(raw);
+        }
+        var data = JSON.parse(text);
+        if (!data || typeof data !== "object" || Array.isArray(data) || data.demo === true) throw new Error("Invalid public snapshot");
+        return data;
+      } catch (err) {
+        controller.abort();
+        if (reader) reader.cancel().catch(function () {});
+        throw err;
+      } finally {
+        clearTimeout(timer);
+        if (reader) reader.releaseLock();
+      }
+    }
+    function preview(data) { return data && data.ooglexAccess && data.ooglexAccess.mode === "preview"; }
+    function validMacro(d) { return preview(d) && d.ooglexAccess.ratio <= 0.1 && Array.isArray(d.signals) && d.signals.length <= 8; }
+    function validHistory(d) { return preview(d) && d.ooglexAccess.ratio <= 0.1 && Array.isArray(d.regime) && d.regime.length <= d.ooglexAccess.visiblePoints && d.ooglexAccess.visiblePoints <= Math.ceil(d.ooglexAccess.fullPoints * 0.1); }
+    function validBillionaires(d) { return preview(d) && d.ooglexAccess.topN === 10 && Array.isArray(d.people) && d.people.length <= 10 && d.people.length === d.ooglexAccess.visiblePeople; }
+    function readHomeSnapshot() {
+      try {
+        var s = JSON.parse(document.getElementById("home-snapshot").textContent);
+        if (!s || s.schemaVersion !== 1 || !s.assetData || !Array.isArray(s.assetData.assets) || !s.fearData || !validMacro(s.macroData) || !validHistory(s.history) || !validBillionaires(s.billionaires)) return null;
+        return s;
+      } catch (err) { return null; }
+    }
+    function sourceMeta(d) {
+      if (!d) return "";
+      return [d.source, d.asOf, d.updatedAt, d.frequency || d.freq, d.status, d.mode].filter(Boolean).join(" · ");
     }
 
     var track = document.getElementById("tape-track");
     var tail = document.getElementById("tape-tail");
-    var assetData = null, fearData = null, macroData = null, macroFailed = false;
+    var assetData = null, fearData = null, macroData = null, macroFailed = false, tapeFailed = false, bilFailed = false;
     var ASSET_ORDER = { "标普500": 1, "日经225": 2, "恒生指数": 3, "沪深300": 4, "德国DAX": 5,
                         "COMEX黄金": 6, "NYMEX WTI原油": 7, "ICE布油": 8, "美元指数": 9 };
     var ASSET_ZH = { "NYMEX WTI原油": "WTI原油", "COMEX黄金": "黄金", "ICE布油": "布伦特" };
@@ -789,7 +845,7 @@ html[data-theme="ft"] .row:hover, html[data-theme="paper"] .row:hover { backgrou
     function renderTape(items) {
       if (!items.length) return;
       items.sort(function (a, b) { return a.order - b.order; });
-      var seq = items.map(function (it) { return "<span class='it'>" + it.html + "</span>"; }).join("");
+      var seq = items.map(function (it) { return "<span class='it' title='" + esc(it.meta || "").replace(/'/g,"&#39;") + "'>" + it.html + "</span>"; }).join("");
       track.innerHTML = seq + seq;   // 复制一份，实现无缝循环滚动
       // 慢速：按内容宽度算动画时长（约 26px/s，从左往右缓缓流动）
       requestAnimationFrame(function () {
@@ -804,7 +860,8 @@ html[data-theme="ft"] .row:hover, html[data-theme="paper"] .row:hover { backgrou
       document.getElementById("rc-score").style.color = b.col;
       var lb = document.getElementById("rc-label");
       lb.textContent = choose((d.regime || {}).labelZh || b.zh, (d.regime || {}).labelEn || b.en); lb.style.color = b.col;
-      document.getElementById("rc-date").textContent = d.asOf || "";
+      var date = document.getElementById("rc-date");
+      date.textContent = d.asOf || ""; date.title = sourceMeta(d);
       var sigs = document.getElementById("rc-sigs");
       sigs.innerHTML = "";
       (d.signals || []).slice(0, 8).forEach(function (s) {
@@ -822,27 +879,29 @@ html[data-theme="ft"] .row:hover, html[data-theme="paper"] .row:hover { backgrou
           var order = ASSET_ORDER[a.name];
           if (!order || !isNum(a.price)) return;
           var name = isEnglish() ? (ASSET_EN[a.name] || a.name) : (ASSET_ZH[a.name] || a.name);
-          items.push({ order: order, html: "<b>" + esc(name) + "</b><span class='num'>" + fmtPx(a.price) + "</span>" + pctSpan((a.returns || {}).d1) });
+          items.push({ order: order, meta: [a.symbol, sourceMeta(a.dataMeta || assetData)].filter(Boolean).join(" · "), html: "<b>" + esc(name) + "</b><span class='num'>" + fmtPx(a.price) + "</span>" + pctSpan((a.returns || {}).d1) + (a.stale ? "<span>" + choose("过期", "Stale") + "</span>" : "") });
         });
         if (assetData.bdi && isNum(assetData.bdi.price)) {
-          items.push({ order: 10, html: "<b>BDI</b><span class='num'>" + fmtPx(assetData.bdi.price) + "</span>" + pctSpan(assetData.bdi.changePct) });
+          items.push({ order: 10, meta: sourceMeta(assetData.bdi), html: "<b>BDI</b><span class='num'>" + fmtPx(assetData.bdi.price) + "</span>" + pctSpan(assetData.bdi.changePct) });
         }
         if (assetData.asOf && tail) tail.textContent = "UPDATED " + assetData.asOf;
       }
       if (fearData && isNum(fearData.score)) {
         var fearCol = fearData.score < 45 ? "#e0554f" : (fearData.score <= 55 ? "#e0a750" : "#3fae7d");
         var ratingEn = FEAR_EN[String(fearData.rating || "").toLowerCase()] || fearData.rating || "";
-        items.push({ order: 11, html: "<b>" + choose("恐慌贪婪", "Fear & Greed") + "</b><span class='num' style='color:" + fearCol + "'>" + fearData.score + "</span><span style='color:" + fearCol + "'>" + esc(choose(fearData.ratingZh || "", ratingEn)) + "</span>" });
+        items.push({ order: 11, meta: sourceMeta(fearData), html: "<b>" + choose("恐慌贪婪", "Fear & Greed") + "</b><span class='num' style='color:" + fearCol + "'>" + fearData.score + "</span><span style='color:" + fearCol + "'>" + esc(choose(fearData.ratingZh || "", ratingEn)) + "</span>" });
       }
       if (macroData) {
         var score = (macroData.regime || {}).score, regime = bucket(score);
         var regimeLabel = choose((macroData.regime || {}).labelZh || regime.zh, (macroData.regime || {}).labelEn || regime.en);
-        items.push({ order: 12, html: "<b>" + choose("宏观机制", "Macro Regime") + "</b><span class='num' style='color:" + regime.col + "'>" + (isNum(score) ? score : "—") + "</span><span style='color:" + regime.col + "'>" + esc(regimeLabel) + "</span>" });
+        items.push({ order: 12, meta: sourceMeta(macroData), html: "<b>" + choose("宏观机制", "Macro Regime") + "</b><span class='num' style='color:" + regime.col + "'>" + (isNum(score) ? score : "—") + "</span><span style='color:" + regime.col + "'>" + esc(regimeLabel) + "</span>" });
         renderRadar(macroData);
       } else if (macroFailed) {
         document.getElementById("rc-label").textContent = window.OoglexI18n ? window.OoglexI18n.t("radar.openDetails") : "打开查看";
       }
-      renderTape(items);
+      if (!items.length && tapeFailed) {
+        track.textContent = choose("行情快照暂不可用，请打开对应应用查看", "Snapshot unavailable · Open the linked apps");
+      } else renderTape(items);
     }
 
     /* ── 福布斯亿万富翁实时排行榜模块 ── */
@@ -864,7 +923,13 @@ html[data-theme="ft"] .row:hover, html[data-theme="paper"] .row:hover { backgrou
     function bilName(p) { return isEnglish() ? (p.nameEn || p.name || "") : (p.name || p.nameEn || ""); }
 
     function renderBillionaires() {
-      if (!bilData) return;
+      if (!bilData) {
+        if (bilFailed) {
+          document.getElementById("bil-count").textContent = choose("榜单数据读取失败", "Ranking data unavailable");
+          document.getElementById("bil-src").textContent = choose("富豪榜快照暂时无法读取，请前往应用页查看。", "Could not load the public snapshot; open the app page instead.");
+        }
+        return;
+      }
       var d = bilData, people = d.people || [];
       var stamp = document.getElementById("bil-stamp");
       if (stamp) stamp.textContent = (isEnglish() ? "AS OF " : "数据日期 ") + (d.asOf || "—");
@@ -875,7 +940,7 @@ html[data-theme="ft"] .row:hover, html[data-theme="paper"] .row:hover { backgrou
         ? n.toLocaleString("en-US") + " billionaires · updated daily"
         : n.toLocaleString("en-US") + " 位亿万富豪 · 每日更新";
 
-      /* 今日领涨/领跌：按当日身价变动（十亿美元）取极值 */
+      /* 仅在原有 Top 10 公开预览内取当日变动极值，不读取完整排名 */
       var moved = people.filter(function (p) { return isNum(p.change); });
       var up = null, dn = null;
       moved.forEach(function (p) {
@@ -910,38 +975,16 @@ html[data-theme="ft"] .row:hover, html[data-theme="paper"] .row:hover { backgrou
                  stale: isEnglish() ? "Stale" : "数据过期", error: isEnglish() ? "Error" : "读取失败" };
       document.getElementById("bil-src").textContent = isEnglish()
         ? "Source " + (d.source || "—") + " · as of " + (d.asOf || "—") + " · daily · status " + (st[d.status] || d.status || "—") +
-          ". Net worth in USD billions; daily change is an estimate against the previous reference point. Not investment advice."
+          ". Movers are limited to the public Top 10. Net worth in USD billions; daily change is an estimate against the previous reference point. Not investment advice."
         : "来源 " + (d.source || "—") + " · 数据日期 " + (d.asOf || "—") + " · 每日更新 · 状态 " + (st[d.status] || d.status || "—") +
-          "。身价单位为十亿美元（B），当日变动为较上一参考时点的估算；非实时行情，不构成投资建议。";
+          "。领涨领跌仅为前10位公开预览范围。身价单位为十亿美元（B），当日变动为较上一参考时点的估算；非实时行情，不构成投资建议。";
     }
-
-    getJSON("apps/billionaires/data.json").then(function (d) {
-      bilData = d;
-      renderBillionaires();
-    }).catch(function () {
-      var c = document.getElementById("bil-count");
-      if (c) c.textContent = window.OoglexI18n && window.OoglexI18n.getLanguage() === "en"
-        ? "Ranking data unavailable" : "榜单数据读取失败";
-      var src = document.getElementById("bil-src");
-      if (src) src.textContent = window.OoglexI18n && window.OoglexI18n.getLanguage() === "en"
-        ? "Could not load the billionaires snapshot; open the app page instead."
-        : "富豪榜快照暂时无法读取，请前往应用页查看。";
-    });
-
-    /* 行情：大类资产 */
-    getJSON("apps/asset-tracker/data.json").then(function (d) { assetData = d; renderLocalizedData(); }).catch(function () {});
-
-    /* 恐慌贪婪 */
-    getJSON("apps/fear-greed/data.json").then(function (d) { fearData = d; renderLocalizedData(); }).catch(function () {});
-
-    /* 宏观风险监测：行情带一格 + 预览卡 */
-    getJSON("apps/macro-radar/data.json").then(function (d) { macroData = d; renderLocalizedData(); }).catch(function () { macroFailed = true; renderLocalizedData(); });
 
     document.addEventListener("ooglex:languagechange", renderLocalizedData);
     document.addEventListener("ooglex:languagechange", renderBillionaires);
 
-    /* 雷达卡迷你走势：history.json 最近 3 年 */
-    getJSON("apps/macro-radar/history.json").then(function (h) {
+    /* 雷达卡只使用既有公开历史预览，不读取完整历史。 */
+    function renderHistory(h) {
       var R = (h.regime || []).slice(-156);
       if (R.length < 20) return;
       var svg = document.getElementById("rc-spark");
@@ -966,13 +1009,31 @@ html[data-theme="ft"] .row:hover, html[data-theme="paper"] .row:hover { backgrou
       dot.setAttribute("cx", last[0]); dot.setAttribute("cy", last[1]); dot.setAttribute("r", "3.6");
       dot.setAttribute("fill", "#eef2f7"); dot.setAttribute("stroke", "#0b0e13"); dot.setAttribute("stroke-width", "1.4");
       svg.appendChild(dot);
-    }).catch(function () {});
-
-    /* 目录时间戳 */
-    getJSON("apps/macro-radar/data.json").then(function (d) {
-      var s = document.getElementById("idx-stamp");
-      if (s && d.asOf) s.textContent = "AS OF " + d.asOf;
-    }).catch(function () {});
+    }
+    function setMacro(d) {
+      if (!validMacro(d)) throw new Error("Macro is not a public preview");
+      macroData = d;
+      var stamp = document.getElementById("idx-stamp");
+      if (stamp && d.asOf) stamp.textContent = "AS OF " + d.asOf;
+    }
+    var embedded = readHomeSnapshot();
+    if (embedded) {
+      // Normal protected Pages path: 0 asynchronous financial data requests.
+      assetData = embedded.assetData; fearData = embedded.fearData;
+      setMacro(embedded.macroData); bilData = embedded.billionaires;
+      renderLocalizedData(); renderBillionaires(); renderHistory(embedded.history);
+    } else {
+      // Raw template, cached old build, or corrupt snapshot: independently bounded same-origin fallback.
+      // The homepage never consumes an unmarked or excessive protected payload.
+      var jobs = [
+        getJSON("apps/asset-tracker/data.json", 131072).then(function (d) { assetData = d; renderLocalizedData(); }),
+        getJSON("apps/fear-greed/data.json", 32768).then(function (d) { fearData = d; renderLocalizedData(); }),
+        getJSON("apps/macro-radar/data.json", 32768).then(function (d) { setMacro(d); renderLocalizedData(); }).catch(function () { macroFailed = true; renderLocalizedData(); }),
+        getJSON("apps/macro-radar/history.json", 49152).then(function (h) { if (validHistory(h)) renderHistory(h); }),
+        getJSON("apps/billionaires/data.json", 32768).then(function (d) { if (!validBillionaires(d)) throw new Error("Not a Top 10 preview"); bilData = d; renderBillionaires(); }).catch(function () { bilFailed = true; renderBillionaires(); })
+      ];
+      Promise.allSettled(jobs).then(function () { tapeFailed = true; renderLocalizedData(); });
+    }
   })();
   </script>
 <script src="apps/app-zone/registry.js?v=20261030b" defer></script>
