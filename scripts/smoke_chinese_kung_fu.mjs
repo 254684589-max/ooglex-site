@@ -109,11 +109,11 @@ let chrome;
 for(const name of ['/opt/google/chrome/chrome','google-chrome','chromium','chromium-browser'])try{chrome=name.startsWith('/')?(fs.existsSync(name)?name:undefined):execFileSync('which',[name],{encoding:'utf8'}).trim();if(chrome)break;}catch{}
 assert.ok(chrome,'Chrome required for Kung Fu acceptance');
 await new Promise(r=>server.listen(0,'127.0.0.1',r));origin='http://127.0.0.1:'+server.address().port;
-function cdp(url,expression){
+function cdp(url,expression,userGesture=false){
   return new Promise((resolve,reject)=>{
     const ws=new WebSocket(url),timer=setTimeout(()=>{ws.close();reject(Error('CDP timeout'));},5000);
     const finish=(err,v)=>{clearTimeout(timer);ws.close();err?reject(err):resolve(v);};
-    ws.addEventListener('open',()=>ws.send(JSON.stringify({id:1,method:'Runtime.evaluate',params:{expression,returnByValue:true}})));
+    ws.addEventListener('open',()=>ws.send(JSON.stringify({id:1,method:'Runtime.evaluate',params:{expression,returnByValue:true,userGesture}})));
     ws.addEventListener('message',e=>{let m;try{m=JSON.parse(String(e.data));}catch{return;}if(m.id!==1)return;finish(m.error||m.result?.exceptionDetails?Error(JSON.stringify(m.error||m.result.exceptionDetails)):null,m.result?.result?.value);});
     ws.addEventListener('error',()=>finish(Error('CDP connection failed')));
   });
@@ -124,7 +124,7 @@ try{
     const profile=fs.mkdtempSync(path.join(os.tmpdir(),'kung-fu-smoke-'));
     const child=spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--remote-debugging-port=0','--remote-allow-origins=*','--user-data-dir='+profile,'--window-size='+width+',900',origin+'/motion-studio/chinese-kung-fu.html'],{stdio:['ignore','ignore','pipe']});
     let stderr='';child.stderr.on('data',d=>stderr=(stderr+d).slice(-2000));let ws;
-    const read=async expression=>cdp(ws,expression);
+    const read=async (expression,userGesture=false)=>cdp(ws,expression,userGesture);
     try{
       ws=await until(async()=>{const port=fs.readFileSync(path.join(profile,'DevToolsActivePort'),'utf8').split('\n')[0];const list=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();return list.find(p=>p.type==='page'&&p.url.includes('/motion-studio/chinese-kung-fu.html'))?.webSocketDebuggerUrl;},'browser startup');
       await until(()=>read("document.querySelector('#count')?.textContent==='4' && !!document.querySelector('#cards button')"),'catalog');
@@ -172,11 +172,19 @@ try{
         await read("document.getElementById("+JSON.stringify(id)+").click()");
       }
       assert.equal(await read("document.querySelector('#viewhint').hidden"),false);
-      await read("document.querySelector('#expand-view').click()");
-      await until(()=>read("document.querySelector('#expand-view').getAttribute('aria-pressed')==='true' && document.querySelector('#preview-panel').getBoundingClientRect().width>=innerWidth-2"),'fullscreen or full-window overlay');
+      const viewportFilled="(()=>{const p=document.querySelector('#preview-panel'),r=p.getBoundingClientRect(),v=document.documentElement;return document.querySelector('#expand-view').getAttribute('aria-pressed')==='true'&&Math.abs(r.left)<=2&&Math.abs(r.top)<=2&&r.width>=v.clientWidth-2&&r.height>=v.clientHeight-2;})()";
+      // Exercise a genuine user-activated native fullscreen request (or platform fallback).
+      await read("document.querySelector('#expand-view').click()",true);
+      await until(()=>read(viewportFilled),'fullscreen or full-window overlay');
       await sleep(300);
-      await read("document.querySelector('#expand-view').click()");
+      await read("document.querySelector('#expand-view').click()",true);
       await until(()=>read("document.querySelector('#expand-view').getAttribute('aria-pressed')==='false'"),'exit fullscreen');
+      // Explicitly exercise the denied Fullscreen API path, including mobile scrollbar width.
+      await read("(()=>{const p=document.querySelector('#preview-panel');p.requestFullscreen=()=>Promise.reject(new Error('mock denial'));document.querySelector('#expand-view').click();})()");
+      await until(()=>read(viewportFilled),'full-window fallback on denied fullscreen');
+      await read("document.querySelector('#expand-view').click()");
+      await until(()=>read("document.querySelector('#expand-view').getAttribute('aria-pressed')==='false'"),'exit full-window fallback');
+      await read("delete document.querySelector('#preview-panel').requestFullscreen");
       // Cached previews may not bypass a subsequent public endpoint revocation.
       const priorSkGets=assetRequests.get(skPath),priorSkHeads=headRequests.get(skPath)||0;
       revokedPath=skPath;
@@ -192,7 +200,7 @@ try{
       assert.equal(await read("document.querySelector('#resetview').disabled"),false,'reset view available');
       assert.equal(await read("document.documentElement.scrollWidth <= innerWidth + 1"),true,'horizontal overflow');
       console.log('China Kung Fu browser PASS',width,'7 tabs, dense + sparse morph, skeletal fast preview, autoplay, pause/resume, zoom, fullscreen, HEAD cache/revocation, unchanged downloads');
-    }catch(e){let state;try{if(ws)state=await read("({status:document.querySelector('#status')?.textContent,progress:document.querySelector('#progress')?.textContent,error:document.querySelector('#error')?.textContent,errors:window.smokeErrors})");}catch{}throw Error(e.message+' page='+JSON.stringify(state)+' chrome='+stderr.slice(-600));}
+    }catch(e){let state;try{if(ws)state=await read("({status:document.querySelector('#status')?.textContent,progress:document.querySelector('#progress')?.textContent,error:document.querySelector('#error')?.textContent,errors:window.smokeErrors,expanded:document.querySelector('#preview-panel')?.className,pressed:document.querySelector('#expand-view')?.getAttribute('aria-pressed'),rect:document.querySelector('#preview-panel')?.getBoundingClientRect().toJSON(),viewport:[innerWidth,innerHeight,document.documentElement.clientWidth,document.documentElement.clientHeight],native:document.fullscreenElement?.id})");}catch{}throw Error(e.message+' page='+JSON.stringify(state)+' chrome='+stderr.slice(-600));}
     finally{child.kill('SIGKILL');await sleep(250);fs.rmSync(profile,{recursive:true,force:true,maxRetries:3});}
   }
 }finally{server.close();}
