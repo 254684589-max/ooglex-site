@@ -1,4 +1,43 @@
 const MANIFEST_KEY = "manifest/windows.json";
+const VARIANTS_KEY = "manifest/variants-v1.json";
+const LITE_FIELDS = ["id","kind","name","name_zh","original_title","country","country_zh","city","city_zh",
+  "lat","lng","category","quality_score","duration_seconds","width","height","source","author","license",
+  "license_url","source_url","r2_key","bytes","catalog_added_at","source_updated_at","source_published_at"];
+const MEDIA_KEY_RE = /^media\/[a-z0-9][a-z0-9._-]{2,160}$/i;
+const SHA_RE = /^[a-f0-9]{64}$/;
+export function buildLiteCatalog(rows, sidecar) {
+  if (!Array.isArray(rows) || !rows.length || rows.length > 500) throw Error("Invalid WINDOW manifest");
+  const entries = sidecar?.schemaVersion === 1 && Array.isArray(sidecar.items) ? sidecar.items.slice(0,1) : [];
+  return rows.map(row => {
+    if (!row || !MEDIA_KEY_RE.test(row.r2_key || "")) throw Error("Invalid WINDOW media key");
+    const result = Object.fromEntries(LITE_FIELDS.filter(k => k in row).map(k=>[k,row[k]]));
+    // Sidecar is optional; a rotated/replaced original cannot receive old variants.
+    const entry = entries.find(e=>e?.id===row.id && e.base_key===row.r2_key && e.base_bytes===row.bytes && SHA_RE.test(e.source_sha256 || ""));
+    if (!entry) return result;
+    const prefix = "media/v3-" + entry.source_sha256.slice(0,24);
+    const variants = (Array.isArray(entry.variants)?entry.variants:[]).filter(v =>
+      v && [360,480].includes(v.height) && v.height < row.height && SHA_RE.test(v.sha256 || "") && v.r2_key === prefix + "-" + v.sha256.slice(0,16) + "-" + v.height + "p.mp4" &&
+      v.mime === "video/mp4" && Number.isInteger(v.width) && v.width > v.height &&
+      Number.isInteger(v.bytes) && v.bytes > 0 && v.bytes < row.bytes && SHA_RE.test(v.sha256 || ""));
+    if (variants.length) result.variants = variants;
+    const p = entry.poster;
+    if (p && SHA_RE.test(p.sha256 || "") && p.r2_key === prefix + "-" + p.sha256.slice(0,16) + "-poster.jpg" && Number.isInteger(p.bytes) && p.bytes > 0 && p.bytes <= 100000 && SHA_RE.test(p.sha256 || "")) result.poster = p;
+    return result;
+  });
+}
+async function serveLite(request,env,cors) {
+  try {
+    const original = await env.WINDOW_MEDIA.get(MANIFEST_KEY);
+    if (!original) return json({error:"manifest_unavailable"},503,cors);
+    // An optional pilot failure never blocks the existing full-resolution catalog.
+    let sidecar = null;
+    try { const obj = await env.WINDOW_MEDIA.get(VARIANTS_KEY); if (obj && obj.size <= 16384) sidecar = await obj.json(); } catch {}
+    const rows = buildLiteCatalog(await original.json(),sidecar);
+    return json(rows,200,{...cors,"Cache-Control":"public, max-age=60, s-maxage=60"},request.method==="HEAD");
+  } catch {
+    return json({error:"lite_catalog_unavailable"},503,cors,request.method==="HEAD");
+  }
+}
 const STATS_NAME = "global-v1";
 const MAX_STATS_ITEMS = 500;
 const STATS_RETENTION_DAYS = 30;
@@ -68,6 +107,8 @@ export default {
       });
     }
 
+    if (url.pathname === "/manifest-lite.json") return serveLite(request,env,cors);
+
     if (url.pathname === "/manifest.json") {
       return serveObject(request, env, ctx, MANIFEST_KEY, cors, false, true);
     }
@@ -83,7 +124,7 @@ export default {
     return json({
       ok: true,
       service: "Ooglex WINDOW CDN",
-      endpoints: ["/health", "/manifest.json", "/media/:key", "/stats/play", "/stats/popular", "/stats/health"]
+      endpoints: ["/health", "/manifest.json", "/manifest-lite.json", "/media/:key", "/stats/play", "/stats/popular", "/stats/health"]
     }, 200, cors);
   }
 };
