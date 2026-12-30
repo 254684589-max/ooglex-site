@@ -26,13 +26,33 @@ def video_stream(data):
     return next(s for s in data["streams"] if s["codec_type"] == "video")
 
 def run(*args):
-    subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-nostdin","-y",*map(str,args)],check=True,timeout=180)
+    subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-nostdin","-y",*map(str,args)],check=True,timeout=600)
 
-def build(manifest, source, out):
-    rows = json.loads(manifest.read_text(encoding="utf-8"))
-    row = next((r for r in rows if r.get("id") == PILOT_ID and r.get("r2_key") == PILOT_KEY), None)
-    if not row or row.get("license") != "Public domain":
-        raise ValueError("Approved public-domain pilot is no longer in the current catalog")
+def faststart(path):
+    """Find the real top-level boxes, rather than searching payload strings."""
+    length = path.stat().st_size
+    with path.open("rb") as f:
+        while f.tell() + 8 <= length:
+            pos = f.tell()
+            size = int.from_bytes(f.read(4),"big")
+            kind = f.read(4)
+            header = 8
+            if size == 1:
+                size = int.from_bytes(f.read(8),"big")
+                header = 16
+            elif size == 0:
+                size = length-pos
+            if size < header or pos + size > length:
+                return False
+            if kind == b"moov":
+                return True
+            if kind == b"mdat":
+                return False
+            f.seek(pos+size)
+    return False
+
+def encode_clip(row, source, out, max_output_bytes, full_decode=False):
+    """Re-use the same codec, source matching, attribution identity and SHA checks."""
     if source.stat().st_size != row["bytes"]:
         raise ValueError("original byte count mismatch")
     original = probe(source)
@@ -44,7 +64,10 @@ def build(manifest, source, out):
     prefix = "v3-" + fingerprint[:24]
     out.mkdir(parents=True, exist_ok=True)
     plan, variants = [], []
-    has_audio = any(s["codec_type"] == "audio" for s in original["streams"])
+    audio_count = sum(s["codec_type"] == "audio" for s in original["streams"])
+    if audio_count > 1:
+        raise ValueError("multiple audio tracks require explicit review")
+    has_audio = bool(audio_count)
     for height, kbps, peak in TIERS:
         dest = out / f"{prefix}-{height}p.mp4"
         run("-i",source,"-map","0:v:0","-map","0:a:0?","-vf",f"scale=-2:{height},fps=24",
@@ -60,9 +83,10 @@ def build(manifest, source, out):
         if has_audio and not any(s["codec_type"]=="audio" for s in result["streams"]):
             raise ValueError("audio was lost")
         # The moov atom must precede mdat for progressive playback.
-        raw = dest.read_bytes()
-        if raw.find(b"moov") < 0 or raw.find(b"mdat") < 0 or raw.find(b"moov") > raw.find(b"mdat"):
+        if not faststart(dest):
             raise ValueError("MP4 is not fast-start")
+        if full_decode:
+            run("-xerror","-i",dest,"-f","null","-")
         digest = sha(dest)
         hashed = out / f"{prefix}-{digest[:16]}-{height}p.mp4"
         dest.rename(hashed)
@@ -81,10 +105,19 @@ def build(manifest, source, out):
     poster = hashed
     poster_meta = {"r2_key":"media/"+poster.name,"bytes":poster.stat().st_size,"sha256":digest}
     plan.append({"local":str(poster),"key":poster_meta["r2_key"],"mime":"image/jpeg","bytes":poster_meta["bytes"],"sha256":poster_meta["sha256"]})
-    if sum(x["bytes"] for x in plan) > MAX_OUTPUT_BYTES:
-        raise ValueError("pilot storage exceeds 8 MiB cap")
-    sidecar = {"schemaVersion":1,"items":[{"id":PILOT_ID,"base_key":PILOT_KEY,"base_bytes":row["bytes"],
-        "source_sha256":fingerprint,"variants":variants,"poster":poster_meta}]}
+    if sum(x["bytes"] for x in plan) > max_output_bytes:
+        raise ValueError("derivative storage exceeds per-clip cap")
+    entry = {"id":row["id"],"base_key":row["r2_key"],"base_bytes":row["bytes"],
+             "source_sha256":fingerprint,"variants":variants,"poster":poster_meta}
+    return entry, plan
+
+def build(manifest, source, out):
+    rows = json.loads(manifest.read_text(encoding="utf-8"))
+    row = next((r for r in rows if r.get("id") == PILOT_ID and r.get("r2_key") == PILOT_KEY), None)
+    if not row or row.get("license") != "Public domain":
+        raise ValueError("Approved public-domain pilot is no longer in the current catalog")
+    entry, plan = encode_clip(row, source, out, MAX_OUTPUT_BYTES)
+    sidecar = {"schemaVersion":1,"items":[entry]}
     (out/"variants-v1.json").write_text(json.dumps(sidecar,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     (out/"upload-plan.json").write_text(json.dumps(plan,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(sidecar,ensure_ascii=False,indent=2))
