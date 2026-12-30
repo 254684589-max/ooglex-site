@@ -1,0 +1,65 @@
+name: Verify Ooglex delivery (read-only)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/performance/measure_delivery.py'
+      - 'tests/test_ooglex_delivery_probe.py'
+      - '.github/workflows/verify-ooglex-delivery.yml'
+  workflow_dispatch:
+    inputs:
+      stage:
+        type: choice
+        options: [baseline, post]
+        default: baseline
+        description: 'Before or after authorized V2–V4 deployment'
+      require_pilot:
+        type: boolean
+        default: false
+        description: 'Require pilot metadata only after authorized R2 release'
+
+permissions:
+  contents: read
+concurrency:
+  group: ooglex-delivery-verify
+  cancel-in-progress: false
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m py_compile scripts/performance/measure_delivery.py tests/test_ooglex_delivery_probe.py
+          python -m unittest discover -s tests -p 'test_ooglex_delivery_probe.py' -v
+  live-read-only:
+    if: github.event_name == 'workflow_dispatch'
+    needs: regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Probe fixed public endpoints
+        env:
+          STAGE: ${{ inputs.stage }}
+          PILOT: ${{ inputs.require_pilot }}
+        run: |
+          flag=()
+          if [ "$PILOT" = "true" ]; then flag+=(--require-pilot); fi
+          python scripts/performance/measure_delivery.py --stage "$STAGE" \
+            --network-label 'GitHub-hosted runner（非大陆实测）' \
+            --samples 3 --output delivery-report.json --strict "${flag[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ooglex-delivery-report
+          path: delivery-report.json
+          if-no-files-found: warn
+          retention-days: 7
