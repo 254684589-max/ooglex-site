@@ -98,7 +98,7 @@
       return t("你已经举报过这一条了。", "You have already reported this one.");
     }
     if (/停用|未找到账户资料|请先登录/.test(msg)) return msg;
-    if (/Failed to fetch|NetworkError|network/i.test(msg)) {
+    if (/Failed to fetch|NetworkError|network|timeout|aborted/i.test(msg) || /AbortError|TimeoutError/.test(error && error.name || "")) {
       return t("网络连不上，稍后再试。", "Network unavailable, please try again later.");
     }
     return msg || t("操作失败。", "The operation failed.");
@@ -249,17 +249,23 @@
     show(el.feedState, true);
     show(el.loadMore, false);
 
-    var res = await sb
-      .from("thoughts")
-      .select(columns())
-      .order("created_at", { ascending: false })
-      .range(offset, offset + PAGE_SIZE - 1);
-
-    busy = false;
+    var res;
+    try {
+      res = await window.OoglexSupabaseResource.withDeadline(sb
+        .from("thoughts")
+        .select(columns())
+        .order("created_at", { ascending: false })
+        .range(offset, offset + PAGE_SIZE - 1));
+    } catch (e) {
+      res = { error: e };
+    } finally {
+      busy = false;
+    }
 
     if (res.error) {
       el.feedState.textContent = explain(res.error);
       el.feedState.className = "state";
+      show(el.loadMore, append);
       return;
     }
 
@@ -378,9 +384,22 @@
     }
 
     show(el.authAnon, false);
+    show(el.form, false);
 
-    var res = await sb.from("profiles").select("display_name, status, role").eq("id", me.id).maybeSingle();
+    var id = me.id;
+    var res;
+    try {
+      res = await window.OoglexSupabaseResource.withDeadline(sb.from("profiles").select("display_name, status, role").eq("id", id).maybeSingle());
+    } catch (e) { res = { error: e }; }
+    if (!me || me.id !== id) return;
     profile = res.error ? null : (res.data || null);
+    if (!profile) {
+      say(el.authLoading, t("暂时无法确认账户资料，请刷新重试。", "Unable to confirm account details. Reload to retry."), "warn");
+      show(el.authLoading, true);
+      show(el.authSuspended, false);
+      show(el.form, false);
+      return;
+    }
 
     if (profile && profile.status !== "active") {
       show(el.authSuspended, true);
@@ -416,7 +435,8 @@
 
     var createClient;
     try {
-      createClient = (await import("https://esm.sh/@supabase/supabase-js@2")).createClient;
+      if (!window.OoglexSupabaseResource) throw new Error("sdk_unavailable");
+      createClient = await window.OoglexSupabaseResource.load();
     } catch (e) {
       show(el.authLoading, false);
       el.feedState.textContent = t("账户组件加载失败，请检查网络后刷新。",
@@ -425,11 +445,24 @@
     }
 
     sb = createClient(CFG.supabaseUrl, CFG.supabasePublishableKey, {
+      global: { fetch: window.OoglexSupabaseResource.timedFetch },
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
     });
 
-    var userRes = await sb.auth.getUser();
-    await applyAuth(userRes && userRes.data ? userRes.data.user : null);
+    var userRes;
+    try {
+      userRes = await window.OoglexSupabaseResource.withDeadline(sb.auth.getUser());
+    } catch (e) { userRes = { error: e }; }
+    if (userRes.error && userRes.error.name !== "AuthSessionMissingError") {
+      // Session unknown is not a verified guest, nor permission to post.
+      // Keep the public feed usable where the database remains reachable.
+      me = null;
+      profile = null;
+      say(el.authLoading, t("暂时无法确认登录状态，仍可尝试浏览公开想法。", "Sign-in status unavailable; public thoughts may still be browsed."), "warn");
+      show(el.form, false);
+    } else {
+      await applyAuth(userRes.data ? userRes.data.user : null);
+    }
     await loadFeed(false);
 
     // 在别的标签页登录或退出后，这一页跟着变，列清单也要跟着换（anon 读不到 author_id）

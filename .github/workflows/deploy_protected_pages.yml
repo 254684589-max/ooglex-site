@@ -38,6 +38,9 @@ jobs:
         with:
           node-version: '24'
 
+      - name: Validate same-origin account resource loading and bounded API requests
+        run: node --test tests/supabase-resource.test.mjs
+
       - name: Validate WINDOW curator Python
         run: |
           python -m py_compile scripts/global-cams/sync_windows_to_r2.py
@@ -146,6 +149,14 @@ jobs:
 
       - name: Build protected public site
         run: python scripts/build_public_site.py --pro-cutover
+
+      - name: Verify local Supabase SDK in actual Pages artifact
+        run: |
+          cmp assets/vendor/supabase-2.121.0/supabase.js .site/assets/vendor/supabase-2.121.0/supabase.js
+          cmp assets/vendor/supabase-2.121.0/LICENSE .site/assets/vendor/supabase-2.121.0/LICENSE
+          cmp assets/supabase-resource.js .site/assets/supabase-resource.js
+          grep -Fq "/assets/supabase-resource.js?v=20261231" .site/account/index.html
+          grep -Fq "/assets/supabase-resource.js?v=20261231" .site/apps/ideas/index.html
 
       - name: Verify ACCAD animation library in actual Pages artifact
         if: ${{ hashFiles('motion-studio/assets/accad/manifest.json') != '' }}

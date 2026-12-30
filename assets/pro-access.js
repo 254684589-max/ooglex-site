@@ -38,40 +38,69 @@
     return token ? { Authorization: "Bearer " + token } : {};
   }
 
+  function networkError(code, cause) {
+    var error = new Error(code);
+    error.status = 0;
+    if (cause) error.cause = cause;
+    return error;
+  }
+
   function abortGuard(ms) {
-    if (typeof AbortController !== "function") return null;
-    var ctrl = new AbortController();
-    var timer = setTimeout(function () { try { ctrl.abort(); } catch (_) {} }, ms);
-    return { signal: ctrl.signal, clear: function () { clearTimeout(timer); } };
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    var expired = false;
+    var timer;
+    var timeout = new Promise(function (_, reject) {
+      timer = setTimeout(function () {
+        expired = true;
+        if (ctrl) { try { ctrl.abort(); } catch (_) {} }
+        reject(networkError("network_timeout"));
+      }, ms);
+    });
+    return {
+      signal: ctrl ? ctrl.signal : undefined, timeout: timeout,
+      expired: function () { return expired; },
+      clear: function () { clearTimeout(timer); }
+    };
   }
 
   async function request(path, options) {
     var opts = Object.assign({ method: "GET", cache: "no-store" }, options || {});
     var guard = opts.signal ? null : abortGuard(REQUEST_TIMEOUT_MS);
-    opts.headers = Object.assign({ Accept: "application/json" }, await authHeaders(), opts.headers || {});
-    if (guard) opts.signal = guard.signal;
 
-    var res;
+    // The deadline covers token lookup/refresh, response headers AND JSON body.
+    // If a refresh finishes after the deadline, never dispatch the late request.
+    async function perform() {
+      opts.headers = Object.assign({ Accept: "application/json" }, await authHeaders(), opts.headers || {});
+      if (guard && guard.expired()) throw networkError("network_timeout");
+      if (guard && guard.signal) opts.signal = guard.signal;
+
+      var res;
+      try {
+        res = await fetch(apiBase() + path, opts);
+      } catch (e) {
+        throw networkError((guard && guard.expired()) || (e && e.name === "AbortError") ? "network_timeout" : "network_error", e);
+      }
+
+      var body = null;
+      try {
+        body = await res.json();
+      } catch (e) {
+        if ((guard && guard.expired()) || (opts.signal && opts.signal.aborted)) throw networkError("network_timeout", e);
+      }
+      if (!res.ok) {
+        var err = new Error(body && body.error ? body.error : ("HTTP " + res.status));
+        err.status = res.status;
+        err.body = body;
+        throw err;
+      }
+      return body;
+    }
+
     try {
-      res = await fetch(apiBase() + path, opts);
-    } catch (e) {
-      var offline = new Error(e && e.name === "AbortError" ? "network_timeout" : "network_error");
-      offline.status = 0;
-      offline.cause = e;
-      throw offline;
+      return await (guard ? Promise.race([perform(), guard.timeout]) : perform());
     } finally {
       if (guard) guard.clear();
     }
-
-    var body = null;
-    try { body = await res.json(); } catch (_) { body = null; }
-    if (!res.ok) {
-      var err = new Error(body && body.error ? body.error : ("HTTP " + res.status));
-      err.status = res.status;
-      err.body = body;
-      throw err;
-    }
-    return body;
   }
 
   async function getAccess(product) {
