@@ -66,6 +66,9 @@ jobs:
       - name: Validate Global Cams V0.7
         run: node scripts/validate_global_cams.mjs
 
+      - name: Validate WINDOW weak-network playback and compact catalog
+        run: node --test tests/global-cams-v3.test.mjs tests/media-weak-network.test.mjs
+
       - name: Smoke Global Cams responsive layout
         run: |
           set +e
