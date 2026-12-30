@@ -81,3 +81,22 @@ test('stalled automatic playback downgrades one file at a time and cleanup cance
  stop();assert.equal(timers.size,0);
  video.dispatchEvent(new Event('waiting'));assert.equal(timers.size,0);
 });
+
+test('V4 sidecar exposes each matching record, rejects duplicate identities and leaves stale originals untouched',()=>{
+ const second={...base,id:'r2-second',r2_key:'media/source2.webm'};
+ const secondEntry={...sidecar.items[0],id:second.id,base_key:second.r2_key};
+ const entries=[sidecar.items[0],secondEntry];
+ let rows=buildLiteCatalog([base,second],{schemaVersion:1,items:entries});
+ assert.equal(rows.filter(r=>r.variants).length,2);
+ rows=buildLiteCatalog([base,{...second,r2_key:'media/rotated.webm'}],{schemaVersion:1,items:entries});
+ assert.equal(rows.filter(r=>r.variants).length,1);
+ rows=buildLiteCatalog([base,second],{schemaVersion:1,items:[...entries,entries[0]]});
+ assert.equal(rows[0].variants,undefined);assert.equal(rows[1].variants.length,2);
+});
+test('V4 full original response returns 200; byte range still returns 206',async()=>{
+ const env={WINDOW_MEDIA:{get:async (_key,opts)=>({size:1024,body:new Uint8Array(opts.range?10:1024),range:{offset:0,length:opts.range?10:1024},writeHttpMetadata(h){h.set('Content-Type','video/webm');}})}};
+ const res=await worker.fetch(new Request('https://windows-cdn.ooglex.com/media/source.webm'),env,{});
+ assert.equal(res.status,200);assert.equal(res.headers.get('content-range'),null);assert.equal((await res.arrayBuffer()).byteLength,1024);
+ const range=await worker.fetch(new Request('https://windows-cdn.ooglex.com/media/source.webm',{headers:{Range:'bytes=0-9'}}),env,{});
+ assert.equal(range.status,206);assert.equal(range.headers.get('content-range'),'bytes 0-9/1024');assert.equal((await range.arrayBuffer()).byteLength,10);
+});

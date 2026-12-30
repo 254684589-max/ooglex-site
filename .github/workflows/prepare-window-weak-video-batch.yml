@@ -1,0 +1,133 @@
+name: Prepare WINDOW V4 batch (read-only)
+
+on:
+  pull_request:
+    branches: [main, agent/mainland-performance-v3-windows-20261230]
+    paths:
+      - 'scripts/global-cams/**'
+      - 'workers/global-windows-cdn/**'
+      - 'tests/global-cams-v3.test.mjs'
+      - '.github/workflows/prepare-window-weak-video-batch.yml'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Plan only or prepare a verified batch after V3 pilot publication"
+        type: choice
+        options: [plan, prepare]
+        default: plan
+      limit:
+        description: "Number of clips, maximum 15"
+        type: number
+        default: 15
+      confirmation:
+        description: "For actual encoding, type PREPARE_WINDOW_BATCH (no R2 writes)"
+        type: string
+        default: ""
+      cache_sources:
+        description: "Include original source cache in short-lived artifact (larger artifact)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# A prepare run must not race another prepare; it never publishes or deletes R2 objects.
+concurrency:
+  group: window-v4-prepare
+  cancel-in-progress: false
+
+jobs:
+  regression:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Unit tests, no network media downloads or production writes
+        run: |
+          python -m unittest discover -s scripts/global-cams -p test_weak_video_batch.py
+          node --test tests/global-cams-v3.test.mjs tests/media-weak-network.test.mjs
+          node scripts/validate_global_cams.mjs
+
+  prepare:
+    if: github.event_name == 'workflow_dispatch' && (inputs.mode == 'plan' || (inputs.mode == 'prepare' && inputs.confirmation == 'PREPARE_WINDOW_BATCH'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      CDN: https://windows-cdn.ooglex.com
+      BUCKET: ooglex-global-windows
+      BATCH_LIMIT: ${{ inputs.limit }}
+      MODE: ${{ inputs.mode }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        if: inputs.mode == 'prepare'
+        with:
+          node-version: '24'
+      - name: Validate batch constraints and read current public manifest
+        run: |
+          set -euo pipefail
+          [[ "$BATCH_LIMIT" =~ ^([1-9]|1[0-5])$ ]]
+          python -m unittest discover -s scripts/global-cams -p test_weak_video_batch.py
+          mkdir -p .window-v4
+          curl -fsS --connect-timeout 5 --max-time 30 "$CDN/manifest.json" -o .window-v4/manifest.json
+      - name: Read canonical sidecar after approved V3 pilot (no R2 writes)
+        if: inputs.mode == 'prepare'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          # Require existing published sidecar. A missing/error response must not reset the library.
+          npx --yes wrangler@4 r2 object get "$BUCKET/manifest/variants-v1.json" --file .window-v4/published.json --remote
+          python - <<'PY'
+          import json
+          x=json.load(open(".window-v4/published.json"))
+          assert x["schemaVersion"]==1 and len(x["items"])>=1, "publish V3 pilot first"
+          PY
+      - name: Plan-only estimate or prepare validated local objects
+        run: |
+          set -euo pipefail
+          args=(--manifest .window-v4/manifest.json --cache .window-v4/cache --source-dir .window-v4/source --out .window-v4/result --limit "$BATCH_LIMIT")
+          if [[ "$MODE" == plan ]]; then
+            echo "Initial public-domain/CC0 estimate; published records not read in plan-only mode."
+            python scripts/global-cams/build_weak_video_batch.py "${args[@]}" --dry-run
+          else
+            command -v ffmpeg
+            command -v ffprobe
+            python scripts/global-cams/build_weak_video_batch.py "${args[@]}" --published .window-v4/published.json
+            # Detect a catalog rotation before handing off the staging artifact.
+            curl -fsS --connect-timeout 5 --max-time 30 "$CDN/manifest.json?window_batch=$GITHUB_RUN_ID" -o .window-v4/current.json
+            python scripts/global-cams/build_weak_video_batch.py --manifest .window-v4/current.json --published .window-v4/published.json --cache .window-v4/cache --source-dir .window-v4/source --out .window-v4/result --verify-only
+          fi
+      - name: Upload local staging report and derivative cache (not production)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: window-v4-staging-${{ github.run_id }}
+          include-hidden-files: true
+          retention-days: 3
+          if-no-files-found: ignore
+          path: |
+            .window-v4/manifest.json
+            .window-v4/current.json
+            .window-v4/published.json
+            .window-v4/cache
+            .window-v4/result
+      - name: Optionally preserve original source cache for resuming
+        if: always() && inputs.mode == 'prepare' && inputs.cache_sources
+        uses: actions/upload-artifact@v4
+        with:
+          name: window-v4-original-cache-${{ github.run_id }}
+          include-hidden-files: true
+          retention-days: 3
+          if-no-files-found: ignore
+          path: .window-v4/source

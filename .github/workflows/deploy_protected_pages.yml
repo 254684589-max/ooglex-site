@@ -69,6 +69,9 @@ jobs:
       - name: Validate WINDOW weak-network playback and compact catalog
         run: node --test tests/global-cams-v3.test.mjs tests/media-weak-network.test.mjs
 
+      - name: Validate WINDOW V4 batch preparation and release preflight
+        run: python -m unittest discover -s scripts/global-cams -p test_weak_video_batch.py
+
       - name: Smoke Global Cams responsive layout
         run: |
           set +e
