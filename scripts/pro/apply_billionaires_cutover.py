@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import shutil
+
+from billionaires_public_seo import generate
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -44,8 +46,11 @@ def main() -> None:
     if len(people) > 10 or access.get("mode") != "preview":
         raise SystemExit("Billionaires public artifact is not a Top 10 preview")
 
+    generate(SITE)
+
     print(f"Billionaires cutover ready: {len(people)} public rows; full dataset excluded from Pages artifact")
 
 
 if __name__ == "__main__":
     main()
+
