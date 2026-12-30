@@ -18,7 +18,8 @@ const ok = (cond, msg) => { if (!cond) failures.push(msg); };
 try { new Function(app); } catch (e) { failures.push('app.js syntax: ' + e.message); }
 const windowWorkerForParse = windowWorker
   .replace('export default', 'const __windowWorker =')
-  .replace('export class WindowStats', 'class WindowStats');
+  .replace('export class WindowStats', 'class WindowStats')
+  .replace('export function buildLiteCatalog', 'function buildLiteCatalog');
 try { new Function(windowWorkerForParse); } catch (e) { failures.push('global-windows worker syntax: ' + e.message); }
 
 for (const id of [
@@ -41,10 +42,10 @@ ok(html.includes('@media(max-width:820px)'), '820px responsive rule missing');
 ok(html.includes('.viewer-controls{position:absolute') && html.includes('display:flex;align-items:center;justify-content:center;gap:6px'), 'compact viewer controls must be visible');
 ok(html.includes('left:50%;right:auto;transform:translateX(-50%);display:flex'), 'mobile floating viewer controls missing');
 ok(html.includes('touch-action:pan-x'), 'mobile vertical swipe touch-action guard missing');
-ok(html.includes('app.js?v=19'), 'Global Cams app cache-bust version missing');
-ok(sw.includes("const VERSION = 'gc-v6'"), 'service worker shell version must match the player');
-ok(sw.includes('./app.js?v=19'), 'service worker must precache the current app.js');
-ok(html.includes('sw.js?v=5'), 'service worker registration cache-bust missing');
+ok(html.includes('app.js?v=20'), 'Global Cams app cache-bust version missing');
+ok(sw.includes("const VERSION = 'gc-v7'"), 'service worker shell version must match the player');
+ok(sw.includes('./app.js?v=20'), 'service worker must precache the current app.js');
+ok(html.includes('sw.js?v=6'), 'service worker registration cache-bust missing');
 ok(html.includes('::-webkit-media-controls-overlay-play-button'), 'native overlay play button hide rule missing');
 ok(html.includes('::-webkit-media-controls-overlay-enclosure'), 'native overlay enclosure hide rule missing');
 ok(/\.viewer video\{[^}]*pointer-events:none/.test(html), 'video must ignore hits so WebView cannot open a native play overlay');
