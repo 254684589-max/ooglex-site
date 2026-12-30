@@ -1,6 +1,13 @@
 name: Prepare WINDOW V4 batch (read-only)
 
 on:
+  pull_request:
+    branches: [main, agent/mainland-performance-v3-windows-20261230]
+    paths:
+      - 'scripts/global-cams/**'
+      - 'workers/global-windows-cdn/**'
+      - 'tests/global-cams-v3.test.mjs'
+      - '.github/workflows/prepare-window-weak-video-batch.yml'
   workflow_dispatch:
     inputs:
       mode:
@@ -30,8 +37,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  regression:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Unit tests, no network media downloads or production writes
+        run: |
+          python -m unittest discover -s scripts/global-cams -p test_weak_video_batch.py
+          node --test tests/global-cams-v3.test.mjs tests/media-weak-network.test.mjs
+          node scripts/validate_global_cams.mjs
+
   prepare:
-    if: inputs.mode == 'plan' || (inputs.mode == 'prepare' && inputs.confirmation == 'PREPARE_WINDOW_BATCH')
+    if: github.event_name == 'workflow_dispatch' && (inputs.mode == 'plan' || (inputs.mode == 'prepare' && inputs.confirmation == 'PREPARE_WINDOW_BATCH'))
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
