@@ -102,7 +102,7 @@ test('V4 full original response returns 200; byte range still returns 206',async
 });
 
 // A deterministic Cache API/R2 fixture. This tests our edge contract, not real colo latency.
-function cacheFixture() {
+function cacheFixture({rewriteLiteBrowserTTL=false}={}) {
  const objects=new Map(),puts=[],pending=[];
  let now=0, broken=false;
  const cache={
@@ -111,6 +111,8 @@ function cacheFixture() {
    const entry=objects.get(key.url);
    if(!entry || entry.until<=now)return undefined;
    const headers=new Headers(entry.headers);
+   if(rewriteLiteBrowserTTL && new URL(key.url).pathname==='/manifest-lite.json')
+    headers.set('Cache-Control','public, max-age=14400, s-maxage=60');
    const range=key.headers.get('Range');
    if(!range)return new Response(entry.body.slice(),{headers});
    const m=/^bytes=(\d+)-(\d*)$/.exec(range);
@@ -306,4 +308,25 @@ test('stage2 rechecks actual R2 object if it changes after conditional HEAD',asy
  assert.equal(r.status,200);assert.equal(r.headers.get('ETag'),'"new-revision"');assert.equal(r.headers.get('Content-Range'),null);
  assert.deepEqual(new Uint8Array(await r.arrayBuffer()),s.bytes);
  assert.deepEqual(s.counts(),{reads:2,heads:1});
+});
+
+test('stage2 live TTL regression: a zone-rewritten cache hit must preserve the 60s browser freshness contract',async()=>{
+ const c=cacheFixture({rewriteLiteBrowserTTL:true}),s=storageFixture({lite:true});
+ try{
+  const first=await worker.fetch(request(litePath),s.env,c.ctx);
+  const etag=first.headers.get('ETag');
+  assert.equal(first.headers.get('Cache-Control'),'public, max-age=60, s-maxage=60');
+  await first.text();await c.flush();
+  for(const [headers,method,status,control] of [
+   [{},'GET',200,'public, max-age=60, s-maxage=60'],
+   [{},'HEAD',200,'public, max-age=60, s-maxage=60'],
+   [{'If-None-Match':etag},'GET',304,'public, max-age=60, s-maxage=60'],
+   [{'If-Match':'"wrong"'},'GET',412,'no-store']
+  ]){
+   const r=await worker.fetch(request(litePath,headers,method),s.env,c.ctx);
+   assert.equal(r.status,status);assert.equal(r.headers.get('X-Ooglex-Cache'),'HIT');
+   assert.equal(r.headers.get('Cache-Control'),control);await r.text();
+  }
+  assert.deepEqual(s.counts(),{reads:2,heads:0});
+ }finally{c.close();}
 });

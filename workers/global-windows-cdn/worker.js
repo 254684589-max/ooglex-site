@@ -11,6 +11,7 @@ const MAX_VARIANT_SIDECAR_BYTES = 512 * 1024;
 const DERIVATIVE_KEY_RE = /^media\/v3-[a-f0-9]{24}-[a-f0-9]{16}-(?:360p\.mp4|480p\.mp4|poster\.jpg)$/;
 const MAX_EDGE_MEDIA_BYTES = 4 * 1024 * 1024;
 const MAX_EDGE_LITE_BYTES = 1024 * 1024;
+const LITE_CACHE_CONTROL = "public, max-age=60, s-maxage=60";
 const CONDITIONAL_HEADERS = ["If-Match", "If-Unmodified-Since", "If-None-Match", "If-Modified-Since", "If-Range"];
 
 function hasConditions(request) {
@@ -137,12 +138,16 @@ async function serveLite(request,env,ctx,cors) {
   const edge = edgeContext(request,ctx);
   const cached = await edgeMatch(edge);
   if (cached) {
-    const status = conditionStatus(request,cached.headers);
+    // The Cache API may return the zone's browser TTL (observed max-age=14400).
+    // Restore the directory's short freshness contract before returning 200/304.
+    const headers = new Headers(cached.headers);
+    headers.set("Cache-Control",LITE_CACHE_CONTROL);
+    const status = conditionStatus(request,headers);
     if (status !== 200) {
       discard(cached);
-      return cacheStatus(conditionalResponse(cached.headers,status),cors,"HIT");
+      return cacheStatus(conditionalResponse(headers,status),cors,"HIT");
     }
-    return cacheStatus(cached,cors,"HIT",isHead);
+    return cacheStatus(new Response(cached.body,{status:200,headers}),cors,"HIT",isHead);
   }
   try {
     const original = await env.WINDOW_MEDIA.get(MANIFEST_KEY);
@@ -154,7 +159,7 @@ async function serveLite(request,env,ctx,cors) {
     const body = new TextEncoder().encode(JSON.stringify(rows));
     const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",body)),b=>b.toString(16).padStart(2,"0")).join("");
     const headers = new Headers({...cors,"Content-Type":"application/json; charset=utf-8",
-      "Cache-Control":"public, max-age=60, s-maxage=60","Content-Length":String(body.byteLength),
+      "Cache-Control":LITE_CACHE_CONTROL,"Content-Length":String(body.byteLength),
       "ETag":'W/"lite-'+hash+'"'});
     const status = conditionStatus(request,headers);
     const marker = edge ? "MISS" : "BYPASS";
