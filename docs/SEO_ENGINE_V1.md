@@ -24,8 +24,11 @@
 ## 验证与发布
 - `python -m unittest discover -s tests -p 'test_billionaires_public_seo.py' -v`
 - `python -m py_compile scripts/pro/billionaires_public_seo.py scripts/pro/apply_billionaires_cutover.py`
-- 现有发布流程运行测试、免费切分与公开构建检查。实际浏览器三档（360/768/1280）
-  与线上抓取/访问权限回归必须在正式发布前补验；当前本地 Chromium 缺少执行文件。
+- 现有发布流程运行测试、免费切分与公开构建检查。发布流水线新增严格的真实 Chrome 三档验收：
+  `node scripts/smoke_billionaires_seo.mjs .site`，逐个检查生成页面（全部语言、360/768/1280）、
+  实际视口/横向溢出、键盘语言切换、canonical/hreflang/JSON-LD、Sitemap 和公开身份集合。
+  本地 Chromium 缺少执行文件，须以远端 CI 的真实浏览器结果为准；不得跳过即视为通过。
+  上线后再核对公开抓取和访问权限。
 - 本试点沿用已有公开 Forbes 快照，并未新增数据授权；在扩大分发或商业使用范围前
   应核实原数据源授权。未新增图片、文章、数据抓取或第三方追踪。
 - 未部署。回退：撤销本功能提交并重新走原发布流程；不能直接放开完整数据。

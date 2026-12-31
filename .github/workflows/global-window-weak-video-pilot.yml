@@ -1,0 +1,101 @@
+name: Publish one WINDOW V3 weak-network video pilot
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Explicit authorization: type PUBLISH_ONE_WINDOW_PILOT'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: global-windows-cdn
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && inputs.confirmation == 'PUBLISH_ONE_WINDOW_PILOT'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BUCKET: ooglex-global-windows
+      CDN: https://windows-cdn.ooglex.com
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Ensure FFmpeg and FFprobe on hosted runner
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version
+          ffprobe -version
+      - name: Check current catalog and one-time pilot guard
+        run: |
+          set -euo pipefail
+          command -v ffmpeg
+          command -v ffprobe
+          mkdir -p .window-pilot
+          curl -fsS --connect-timeout 5 --max-time 30 "$CDN/manifest.json" -o .window-pilot/manifest.json
+          curl -fsS --connect-timeout 5 --max-time 30 "$CDN/manifest-lite.json?pilot=$GITHUB_RUN_ID" -o .window-pilot/lite.json
+          python - <<'PY'
+          import json
+          rows=json.load(open('.window-pilot/manifest.json'))
+          row=next((r for r in rows if r['id']=='r2-fb467efbc244e050'),None)
+          assert row and row['r2_key']=='media/cd5da138c300a9dfd17c8474.webm' and row['license']=='Public domain'
+          lite=json.load(open('.window-pilot/lite.json'))
+          assert any(r['id']==row['id'] for r in lite), 'deploy lite endpoint first'
+          assert not any(r.get('variants') or r.get('poster') for r in lite), 'pilot already published; no further uploads'
+          PY
+          curl -fsS --connect-timeout 5 --max-time 90 "$CDN/media/cd5da138c300a9dfd17c8474.webm" -o .window-pilot/source.webm
+          python scripts/global-cams/build_weak_video_pilot.py --manifest .window-pilot/manifest.json --source .window-pilot/source.webm --out .window-pilot/out
+      - name: Upload and verify three bounded derivative objects before publishing sidecar
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          python - <<'PY' > /tmp/window-pilot.tsv
+          import json,re
+          plan=json.load(open('.window-pilot/out/upload-plan.json'))
+          assert len(plan)==3 and sum(r['bytes'] for r in plan)<=8*1024*1024
+          for r in plan:
+              assert re.fullmatch(r'media/v3-[a-f0-9]{24}-[a-f0-9]{16}-(?:360p\.mp4|480p\.mp4|poster\.jpg)',r['key'])
+              print('\t'.join([r['local'],r['key'],r['mime'],r['sha256']]))
+          PY
+          while IFS=$'\t' read -r file key mime sha; do
+            test -f "$file"
+            npx --yes wrangler@4 r2 object put "$BUCKET/$key" --file "$file" --remote --content-type "$mime" --cache-control "public, max-age=31536000, immutable"
+            curl -fsS --connect-timeout 5 --max-time 60 "$CDN/$key" -o /tmp/window-pilot-download
+            printf '%s  %s\n' "$sha" /tmp/window-pilot-download | sha256sum -c -
+            if [[ "$mime" == video/* ]]; then
+              code="$(curl -fsS --connect-timeout 5 --max-time 30 -H 'Range: bytes=0-1023' "$CDN/$key" -o /tmp/window-pilot-range -w '%{http_code}')"
+              test "$code" = 206
+              test "$(wc -c </tmp/window-pilot-range)" -eq 1024
+            fi
+          done < /tmp/window-pilot.tsv
+          # Do not delete or replace any original or the current full catalog.
+          npx --yes wrangler@4 r2 object put "$BUCKET/manifest/variants-v1.json" --file .window-pilot/out/variants-v1.json --remote --content-type "application/json; charset=utf-8" --cache-control "no-store"
+      - name: Verify pilot appears only on its matching original
+        run: |
+          set -euo pipefail
+          curl -fsS --connect-timeout 5 --max-time 30 "$CDN/manifest-lite.json?verified=$GITHUB_RUN_ID" -o .window-pilot/verified.json
+          python - <<'PY'
+          import json
+          rows=json.load(open('.window-pilot/verified.json'))
+          verified=[r for r in rows if r.get('variants')]
+          assert len(verified)==1 and verified[0]['id']=='r2-fb467efbc244e050'
+          assert [v['height'] for v in verified[0]['variants']]==[360,480]
+          assert verified[0].get('poster')
+          print("One published pilot; original catalog and all original videos retained")
+          PY

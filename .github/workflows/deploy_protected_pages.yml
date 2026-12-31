@@ -38,6 +38,9 @@ jobs:
         with:
           node-version: '24'
 
+      - name: Validate same-origin account resource loading and bounded API requests
+        run: node --test tests/supabase-resource.test.mjs
+
       - name: Validate WINDOW curator Python
         run: |
           python -m py_compile scripts/global-cams/sync_windows_to_r2.py
@@ -65,6 +68,12 @@ jobs:
 
       - name: Validate Global Cams V0.7
         run: node scripts/validate_global_cams.mjs
+
+      - name: Validate WINDOW weak-network playback and compact catalog
+        run: node --test tests/global-cams-v3.test.mjs tests/media-weak-network.test.mjs
+
+      - name: Validate WINDOW V4 batch preparation and release preflight
+        run: python -m unittest discover -s scripts/global-cams -p test_weak_video_batch.py
 
       - name: Smoke Global Cams responsive layout
         run: |
@@ -140,6 +149,14 @@ jobs:
 
       - name: Build protected public site
         run: python scripts/build_public_site.py --pro-cutover
+
+      - name: Verify local Supabase SDK in actual Pages artifact
+        run: |
+          cmp assets/vendor/supabase-2.121.0/supabase.js .site/assets/vendor/supabase-2.121.0/supabase.js
+          cmp assets/vendor/supabase-2.121.0/LICENSE .site/assets/vendor/supabase-2.121.0/LICENSE
+          cmp assets/supabase-resource.js .site/assets/supabase-resource.js
+          grep -Fq "/assets/supabase-resource.js?v=20261231" .site/account/index.html
+          grep -Fq "/assets/supabase-resource.js?v=20261231" .site/apps/ideas/index.html
 
       - name: Verify ACCAD animation library in actual Pages artifact
         if: ${{ hashFiles('motion-studio/assets/accad/manifest.json') != '' }}
@@ -389,8 +406,18 @@ jobs:
       - name: Apply Billionaires PRO cutover
         run: python scripts/pro/apply_billionaires_cutover.py
 
+      - name: Verify Billionaires SEO pages in real Chrome at 360/768/1280
+        run: node scripts/smoke_billionaires_seo.mjs .site
+
       - name: Verify no PRO-only data leaked into artifact
         run: python scripts/validate_pro_public_cutover.py
+
+      - name: Build and verify lightweight public homepage snapshot
+        run: |
+          python -m unittest discover -s scripts -p test_home_snapshot.py
+          node --test scripts/test_home_snapshot.mjs
+          python scripts/build_home_snapshot.py
+          python scripts/build_home_snapshot.py --verify
 
       # 会员校验走跨域 Worker，大陆直连时该域名会「挂住」。这道闸门确保权限校验
       # 永远不会成为同源静态数据的前置条件，否则不开 VPN 的用户只能看到空壳页面。

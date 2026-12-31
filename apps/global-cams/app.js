@@ -37,98 +37,154 @@ let popularityPromise = null;
 let audioUnlocked = false;
 let chromeTimer = 0;
 let ignoreClickUntil = 0;
+let globe = null;
+let stopMediaWatch = null;
 const reportedWindowPlays = new Set();
 
-const globe = Globe()(globeEl)
-  .width(stage.clientWidth)
-  .height(stage.clientHeight)
-  .globeImageUrl('../radio/vendor/earth-blue-marble.jpg')
-  .backgroundColor('#05070f')
-  .pointAltitude(d => itemKey(d) === selectedId ? 0.025 : 0.015)
-  .pointResolution(6)
-  .pointRadius(d => itemKey(d) === selectedId ? 0.45 : 0.26)
-  .pointColor(d => itemKey(d) === selectedId ? '#ffd36b' : '#68a8ff')
-  .pointLabel(d => '<b>' + escapeHtml(d.name || '沉浸窗口') + '</b><br>' + escapeHtml(itemSubLabel(d)))
-  .onPointHover(d => { globeEl.style.cursor = d ? 'pointer' : 'grab'; })
-  .onPointClick(d => {
-    activateAudio();
-    showWindow(d, { focus: true, reveal: true });
-  });
+function startGlobe() {
+  if (globe || typeof window.Globe !== 'function') return;
+  try {
+    globeEl.replaceChildren();
+    globe = Globe()(globeEl)
+      .width(stage.clientWidth)
+      .height(stage.clientHeight)
+      .globeImageUrl('../radio/vendor/earth-blue-marble.jpg')
+      .backgroundColor('#05070f')
+      .pointAltitude(d => itemKey(d) === selectedId ? 0.025 : 0.015)
+      .pointResolution(6)
+      .pointRadius(d => itemKey(d) === selectedId ? 0.45 : 0.26)
+      .pointColor(d => itemKey(d) === selectedId ? '#ffd36b' : '#68a8ff')
+      .pointLabel(d => '<b>' + escapeHtml(d.name || '沉浸窗口') + '</b><br>' + escapeHtml(itemSubLabel(d)))
+      .onPointHover(d => { globeEl.style.cursor = d ? 'pointer' : 'grab'; })
+      .onPointClick(d => {
+        activateAudio();
+        showWindow(d, { focus: true, reveal: true });
+      });
 
-const controls = globe.controls();
-controls.autoRotate = false;
-// 与环球TV一致：关掉松手后的惯性滑行，拖到哪停到哪。
-controls.enableDamping = false;
-// 拖动中：每帧最多刷新一次中心坐标，并实时提示圈内是否已有窗口（只提示，不播放）。
-let readoutQueued = false;
-controls.addEventListener('change', () => {
-  if (readoutQueued) return;
-  readoutQueued = true;
-  requestAnimationFrame(() => {
-    readoutQueued = false;
-    updateCenterReadout();
-    updateReticle();
-  });
-});
-// 松手：圈内有窗口就吸附到圈中心并播放。只看经纬度是否真的转动过，
-// 单击点位或滚轮缩放不会触发吸附。
-let dragStart = null;
-controls.addEventListener('start', () => {
-  const pov = globe.pointOfView();
-  dragStart = { lat: Number(pov.lat) || 0, lng: Number(pov.lng) || 0 };
-});
-controls.addEventListener('end', () => {
-  const pov = globe.pointOfView();
-  const moved = dragStart && distanceKm(dragStart.lat, dragStart.lng, Number(pov.lat) || 0, Number(pov.lng) || 0) > 25;
-  dragStart = null;
-  if (moved) tuneCenter();
-});
-globe.pointOfView(TOKYO, 0);
-updateCenterReadout();
+    const controls = globe.controls();
+    controls.autoRotate = false;
+    // 与环球TV一致：关掉松手后的惯性滑行，拖到哪停到哪。
+    controls.enableDamping = false;
+    // 拖动中：每帧最多刷新一次中心坐标，并实时提示圈内是否已有窗口（只提示，不播放）。
+    let readoutQueued = false;
+    controls.addEventListener('change', () => {
+      if (readoutQueued) return;
+      readoutQueued = true;
+      requestAnimationFrame(() => {
+        readoutQueued = false;
+        updateCenterReadout();
+        updateReticle();
+      });
+    });
+    // 松手：圈内有窗口就吸附到圈中心并播放。只看经纬度是否真的转动过，
+    // 单击点位或滚轮缩放不会触发吸附。
+    let dragStart = null;
+    controls.addEventListener('start', () => {
+      const pov = globe.pointOfView();
+      dragStart = { lat: Number(pov.lat) || 0, lng: Number(pov.lng) || 0 };
+    });
+    controls.addEventListener('end', () => {
+      const pov = globe.pointOfView();
+      const moved = dragStart && distanceKm(dragStart.lat, dragStart.lng, Number(pov.lat) || 0, Number(pov.lng) || 0) > 25;
+      dragStart = null;
+      if (moved) tuneCenter();
+    });
+    globe.pointOfView(TOKYO, 0);
+    sizeGlobe();
+    render();
+    if (selectedWindow) focusWindow(selectedWindow);
+    for (const id of ['resetGlobe','zoomIn','zoomOut']) $('#'+id).disabled = false;
+    reticle.hidden = false;
+    globeEl.removeAttribute('aria-busy');
+  } catch (error) {
+    globe = null;
+    globeUnavailable('3D 地球暂不可用，可继续从播放列表观看。');
+  }
+}
+function globeUnavailable(message) {
+  if (globe) return;
+  const p = document.createElement('p');
+  p.className = 'globe-placeholder';
+  p.setAttribute('role','status');
+  p.textContent = message;
+  globeEl.replaceChildren(p);
+  globeEl.removeAttribute('aria-busy');
+}
+function initGlobe() {
+  reticle.hidden = true;
+  for (const id of ['resetGlobe','zoomIn','zoomOut']) $('#'+id).disabled = true;
+  globeUnavailable('正在加载 3D 地球，可先浏览视频列表…');
+  globeEl.setAttribute('aria-busy','true');
+  if (typeof window.Globe === 'function') { startGlobe(); return; }
+  const script = $('#globe-library');
+  const timer = setTimeout(() => globeUnavailable('3D 地球加载较慢，可继续从播放列表观看。'), 8000);
+  script?.addEventListener('load', () => { clearTimeout(timer); startGlobe(); }, {once:true});
+  script?.addEventListener('error', () => {
+    clearTimeout(timer);
+    globeUnavailable('3D 地球未能加载，可继续从播放列表观看。');
+  }, {once:true});
+}
+initGlobe();
 void loadWindows();
 
-async function loadWindows() {
-  const candidates = [
-    WINDOW_CDN_BASE ? { url: WINDOW_CDN_BASE + '/manifest.json', source: 'cdn' } : null,
-    { url: './windows.json', source: 'fallback' }
-  ].filter(Boolean);
-
-  let lastError = null;
-  for (const candidate of candidates) {
-    try {
-      const r = await fetch(candidate.url, { cache: 'no-store', headers: { Accept: 'application/json' } });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const data = await r.json();
-      const normalized = (Array.isArray(data) ? data : [])
-        .map(d => ({
-          ...d,
-          kind: 'window',
-          lat: Number(d.lat),
-          lng: Number(d.lng),
-          video_url: resolveWindowVideoUrl(d)
-        }))
-        .filter(d => safeHttpUrl(d.video_url) && Number.isFinite(d.lat) && Number.isFinite(d.lng));
-
-      if (!normalized.length) throw new Error('WINDOW 清单为空');
-      windows = normalized;
-      catalogSource = candidate.source;
-      applySearch();
-      void loadPopularity();
-      setStatus(
-        'WINDOW 窗口库已加载 · ' + windows.length + ' 个窗口' +
-        (candidate.source === 'cdn' ? ' · Ooglex R2/CDN' : ' · 本地备用清单'),
-        candidate.source === 'cdn' ? 'window' : 'warn'
-      );
-      return;
-    } catch (err) {
-      lastError = err;
-    }
+// Bound every catalog/metadata request so a weak route cannot hold the list forever.
+async function fetchJSONWithin(url, {timeout = 8000, cache = 'no-cache'} = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeout);
+  try {
+    const r = await fetch(url, {cache, signal: controller.signal, headers: {Accept:'application/json'}});
+    if (!r.ok) throw new Error('HTTP '+r.status);
+    return await r.json();
+  } finally {
+    clearTimeout(timer);
   }
-
-  windows = [];
+}
+async function readCatalog(candidate, timeout) {
+  const data = await fetchJSONWithin(candidate.url, {
+    timeout, cache: candidate.lite ? 'default' : candidate.source === 'cdn' ? 'no-cache' : 'default'
+  });
+  const rows = (Array.isArray(data) ? data : [])
+    .map(d => ({
+      ...d, kind:'window', lat:Number(d.lat), lng:Number(d.lng),
+      video_url:resolveWindowVideoUrl(d)
+    }))
+    .filter(d => safeHttpUrl(d.video_url) && Number.isFinite(d.lat) && Number.isFinite(d.lng));
+  if (!rows.length) throw new Error('WINDOW 清单为空');
+  return rows;
+}
+function publishCatalog(rows, source) {
+  windows = rows;
+  catalogSource = source;
+  applySearch();
+  if (activeSort === 'popular') void loadPopularity();
+  setStatus('WINDOW 窗口库已加载 · '+windows.length+' 个窗口'+
+    (source === 'cdn' ? ' · Ooglex R2/CDN' : ' · 本地备用清单'),
+    source === 'cdn' ? 'window' : 'warn');
+}
+async function loadWindows() {
+  const fallback = { url: './windows.json', source: 'fallback' };
+  const preferred = WINDOW_CDN_BASE ? {url:WINDOW_CDN_BASE + '/manifest.json',source:'cdn'} : null;
+  const lite = WINDOW_CDN_BASE ? {url:WINDOW_CDN_BASE + '/manifest-lite.json',source:'cdn',lite:true} : null;
+  let preferredReady = false, lastError = null;
+  // Start the official catalog immediately. Hedge after 1.5 s with the existing
+  // same-origin fallback instead of waiting for the cross-border request to fail.
+  const primary = preferred ? readCatalog(lite,5000).catch(() => readCatalog(preferred,5000)).then(rows => {
+    preferredReady = true;
+    publishCatalog(rows,'cdn');
+    return true;
+  }).catch(error => { lastError = error; return false; }) : Promise.resolve(false);
+  let timer;
+  const first = await Promise.race([primary,new Promise(resolve => {timer=setTimeout(()=>resolve(false),1500);})]);
+  clearTimeout(timer);
+  if (first) return;
+  const seed = readCatalog(fallback,5000).then(rows => {
+    if (!preferredReady) publishCatalog(rows,'fallback');
+  }).catch(error => { lastError = error; });
+  await Promise.all([primary,seed]);
+  if (windows.length) return;
   filtered = [];
   render();
-  setStatus('WINDOW 视频库加载失败：' + safeMessage(lastError), 'error');
+  setStatus('WINDOW 视频库加载失败：'+safeMessage(lastError)+'。请稍后刷新重试。','error');
 }
 
 function applySearch() {
@@ -168,12 +224,7 @@ async function loadPopularity() {
   if (popularityLoaded || popularityPromise || !WINDOW_CDN_BASE) return popularityPromise;
   popularityPromise = (async () => {
     try {
-      const r = await fetch(WINDOW_CDN_BASE + '/stats/popular?days=7&limit=500', {
-        cache: 'no-store',
-        headers: { Accept: 'application/json' }
-      });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const data = await r.json();
+      const data = await fetchJSONWithin(WINDOW_CDN_BASE + '/stats/popular?days=7&limit=500', {timeout:5000,cache:'no-store'});
       const rows = Array.isArray(data && data.items) ? data.items : [];
       popularity = new Map(rows.map(x => [String(x.id || ''), {
         plays: Number(x.plays || 0),
@@ -221,7 +272,7 @@ function listSubLabel(d) {
 }
 
 function render() {
-  globe.pointsData(filtered);
+  if (globe) globe.pointsData(filtered);
   updateReticle();
   count.textContent = filtered.length + ' 个 WINDOW';
   listCount.textContent = filtered.length + ' 个窗口';
@@ -266,6 +317,40 @@ function render() {
   playlist.appendChild(frag);
 }
 
+// Only metadata from actual published R2 derivatives can create quality choices.
+function mediaVariants(d) {
+  const original = { id:'original', url:d.video_url, height:Number(d.height)||0, bytes:Number(d.bytes)||0, label:'原画' };
+  const seen = new Set();
+  const derived = (Array.isArray(d.variants) ? d.variants : []).filter(v =>
+    WINDOW_CDN_BASE && v && [360,480].includes(v.height) && v.height<original.height &&
+    /^media\/v3-[a-f0-9]{24}-[a-f0-9]{16}-(360|480)p\.mp4$/.test(v.r2_key||'') &&
+    v.r2_key.endsWith('-'+v.height+'p.mp4') && v.mime==='video/mp4' &&
+    Number.isInteger(v.bytes) && v.bytes>0 && v.bytes<original.bytes &&
+    !seen.has(v.height) && seen.add(v.height)
+  ).map(v=>({id:String(v.height),url:WINDOW_CDN_BASE+'/'+v.r2_key,height:v.height,bytes:v.bytes,label:v.height+'P'}));
+  return [...derived,original].sort((a,b)=>a.height-b.height);
+}
+function initialVariant(variants, connection) {
+  if (variants.length === 1) return variants[0];
+  const type = connection?.effectiveType;
+  const down = Number(connection?.downlink);
+  if (connection?.saveData || ['slow-2g','2g','3g'].includes(type) || (down>0&&down<1.5)) return variants[0];
+  if (type==='4g' && down>=5) return variants.find(v=>v.id==='original');
+  return variants.find(v=>v.id==='480') || variants[0];
+}
+function lowerVariant(variants,current,tried) {
+  return variants.filter(v=>v.height<current.height&&!tried.has(v.id)).at(-1) || null;
+}
+function prepareQualitySelect(variants) {
+  const select = $('#mediaQuality');
+  select.replaceChildren();
+  select.hidden = variants.length<2;
+  for (const choice of [{id:'auto',label:'自动清晰度'},...variants]) {
+    const opt = document.createElement('option'); opt.value=choice.id; opt.textContent=choice.label; select.append(opt);
+  }
+  select.value='auto';
+  return select;
+}
 function showWindow(d, options = {}) {
   if (!d) return;
   selectedId = itemKey(d);
@@ -274,6 +359,7 @@ function showWindow(d, options = {}) {
   $('#windowName').textContent = d.name || '沉浸窗口';
   $('#windowMeta').textContent = itemSubLabel(d);
 
+  releasePreviousVideo();
   viewer.replaceChildren();
   const badge = document.createElement('div');
   badge.className = 'media-badge';
@@ -304,16 +390,26 @@ function showWindow(d, options = {}) {
   video.setAttribute('disableremoteplayback', '');
   try { video.disablePictureInPicture = true; } catch {}
   try { video.disableRemotePlayback = true; } catch {}
-  video.preload = 'auto';
-  video.src = d.video_url;
+  video.preload = 'metadata';
+  const variants = mediaVariants(d);
+  const initial = initialVariant(variants, navigator.connection || navigator.mozConnection || navigator.webkitConnection);
+  const select = prepareQualitySelect(variants);
+  video.src = initial.url;
   lockNativeVideoOverlay(video);
-  video.addEventListener('error', () => {
-    setStatus('该 WINDOW 暂时无法播放，可查看原始素材来源。', 'warn');
-  });
   armPlayReport(video, d);
   video.addEventListener('play', updatePlayPauseButton);
   video.addEventListener('pause', updatePlayPauseButton);
   viewer.appendChild(video);
+  let poster = null;
+  if (WINDOW_CDN_BASE && d.poster && /^media\/v3-[a-f0-9]{24}-[a-f0-9]{16}-poster\.jpg$/.test(d.poster.r2_key||'') && Number(d.poster.bytes)>0 && Number(d.poster.bytes)<=100000) {
+    poster = document.createElement('img');
+    poster.className='media-poster'; poster.alt=''; poster.decoding='async';
+    poster.src=WINDOW_CDN_BASE+'/'+d.poster.r2_key;
+    poster.addEventListener('error',()=>poster.remove(),{once:true});
+    video.addEventListener('loadeddata',()=>poster.remove(),{once:true});
+    viewer.append(poster);
+  }
+  stopMediaWatch = watchVideo(video, variants, initial, select, badge);
   const shield = document.createElement('div');
   shield.className = 'viewer-shield';
   shield.setAttribute('aria-hidden', 'true');
@@ -344,7 +440,8 @@ function showWindow(d, options = {}) {
   const bits = [];
   if (d.author) bits.push('作者：' + stripHtml(d.author));
   if (d.license) bits.push('许可：' + d.license);
-  bits.push(catalogSource === 'cdn' ? '播放：Ooglex R2/CDN' : '播放：备用源');
+  bits.push(/^media\//.test(d.r2_key||'') ? '播放：Ooglex R2/CDN' : '播放：备用源');
+  if (variants.length>1) bits.push('轻量档：由原素材转码，作者及许可不变');
   attribution.textContent = bits.join(' · ');
 
   if (options.focus) focusWindow(d);
@@ -394,7 +491,7 @@ async function reportPlay(d) {
     });
     if (r.ok) {
       popularityLoaded = false;
-      void loadPopularity();
+      if (activeSort === 'popular') void loadPopularity();
     }
   } catch {}
 }
@@ -422,6 +519,79 @@ function stepWindow(delta) {
 function currentVideo() {
   return viewer.querySelector('video');
 }
+function releasePreviousVideo() {
+  if (stopMediaWatch) { stopMediaWatch(); stopMediaWatch = null; }
+  const old = currentVideo();
+  if (!old) return;
+  old._nativeOverlayLock?.disconnect();
+  old.pause();
+  old.removeAttribute('src');
+  old.load(); // cancel downloads on rapid switching instead of competing with the next video
+}
+function watchVideo(video, variants, initial, select, badge) {
+  const panel = document.createElement('div');
+  panel.className = 'media-network'; panel.hidden = true;
+  const message = document.createElement('p'); message.setAttribute('role','status');
+  const retry = document.createElement('button'); retry.type='button'; retry.textContent='重试播放';
+  panel.append(message,retry); viewer.append(panel);
+  let timer=null, restore=null, current=initial, automatic=true, disposed=false;
+  const tried = new Set([initial.id]);
+  const clear = () => { clearTimeout(timer); timer=null; panel.hidden=true; };
+  const show = text => {
+    if (disposed || currentVideo()!==video) return;
+    message.textContent=text; panel.hidden=false;
+  };
+  const paint = () => { badge.textContent=variants.length>1?'WINDOW · '+(current.id==='original'?'原画':current.label)+(automatic?' · 自动':''):'WINDOW'; };
+  const switchTo = (next, resume=true) => {
+    if (disposed || currentVideo()!==video || next.id===current.id) return;
+    const at=Number(video.currentTime)||0;
+    clear();
+    if(restore) video.removeEventListener('loadedmetadata',restore);
+    current=next; tried.add(next.id); paint();
+    video.pause();
+    restore=()=>{if(at>0&&Number.isFinite(video.duration)) {try{video.currentTime=Math.min(at,Math.max(0,video.duration-.2));}catch{}} restore=null;};
+    video.addEventListener('loadedmetadata',restore,{once:true});
+    video.src=next.url;
+    video.load();
+    if(resume) {startWindowPlayback(video); arm();}
+  };
+  const arm = () => {
+    if (disposed || timer!==null || !panel.hidden) return;
+    timer=setTimeout(()=>{
+      timer=null;
+      const lower=automatic?lowerVariant(variants,current,tried):null;
+      if(lower) switchTo(lower);
+      else show('网络较慢，视频仍在缓冲。可重试或切换窗口。');
+    },12000);
+  };
+  const error = () => {
+    if(disposed)return;
+    clear();
+    const lower=automatic?lowerVariant(variants,current,tried):null;
+    const original=automatic?variants.find(v=>v.id==='original'&&!tried.has(v.id)):null;
+    if(lower||original) switchTo(lower||original);
+    else show('视频连接失败，可重试或切换窗口。');
+  };
+  const change = () => {
+    automatic=select.value==='auto';
+    tried.clear(); tried.add(current.id);
+    const next=automatic ? initialVariant(variants,navigator.connection||navigator.mozConnection||navigator.webkitConnection) : variants.find(v=>v.id===select.value);
+    if(next) switchTo(next,!video.paused);
+    paint();
+  };
+  select.addEventListener('change',change);
+  retry.addEventListener('click',event=>{
+    event.stopPropagation(); clear(); video.load(); startWindowPlayback(video); arm();
+  });
+  video.addEventListener('playing',clear);
+  video.addEventListener('waiting',arm);
+  video.addEventListener('stalled',arm);
+  video.addEventListener('error',error);
+  video.addEventListener('pause',()=>{if(video.currentTime>0)clear();});
+  paint(); arm();
+  return ()=>{disposed=true;clear();select.removeEventListener('change',change);if(restore)video.removeEventListener('loadedmetadata',restore);};
+}
+
 
 function activateAudio() {
   audioUnlocked = true;
@@ -629,6 +799,7 @@ function nearestWindow(lat, lng) {
 }
 
 function updateReticle() {
+  if (!globe) return;
   const pov = globe.pointOfView();
   const { d, km } = nearestWindow(Number(pov.lat) || 0, Number(pov.lng) || 0);
   const live = !!d && km <= SNAP_KM;
@@ -640,6 +811,7 @@ function updateReticle() {
 
 // 把圈中心最近的窗口吸附到正中并播放（拖动松手是用户手势，可以带声音播放）。
 function tuneCenter() {
+  if (!globe) return;
   const pov = globe.pointOfView();
   const { d, km } = nearestWindow(Number(pov.lat) || 0, Number(pov.lng) || 0);
   if (!d || km > SNAP_KM) {
@@ -652,6 +824,7 @@ function tuneCenter() {
 }
 
 function focusWindow(d) {
+  if (!globe) return;
   globe.pointOfView({
     lat: Number(d.lat),
     lng: Number(d.lng),
@@ -712,15 +885,18 @@ function cleanPlace(value) {
 }
 
 function updateCenterReadout() {
+  if (!globe) return;
   const pov = globe.pointOfView();
   centerCoords.textContent = '视图中心 · ' + formatCoord(Number(pov.lat) || 0, Number(pov.lng) || 0);
 }
 
 function focusTokyo() {
+  if (!globe) return;
   globe.pointOfView(TOKYO, prefersReducedMotion() ? 0 : 650);
 }
 
 function zoomBy(factor) {
+  if (!globe) return;
   const pov = globe.pointOfView();
   globe.pointOfView({
     lat: Number(pov.lat) || 0,
@@ -756,6 +932,7 @@ async function toggleFullscreen(target) {
 }
 
 function sizeGlobe() {
+  if (!globe) return;
   globe.width(stage.clientWidth).height(stage.clientHeight);
   updateCenterReadout();
 }

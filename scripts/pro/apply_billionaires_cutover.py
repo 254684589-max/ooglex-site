@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import json
 import shutil
+from pathlib import Path
 
 from billionaires_public_seo import generate
-from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / ".site"
@@ -53,4 +53,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

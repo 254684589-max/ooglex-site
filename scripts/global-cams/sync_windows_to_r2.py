@@ -1297,7 +1297,7 @@ def ingest_existing(
             "quality_score": total_score,
             "semantic_score": semantic_score,
             "quality_breakdown": breakdown,
-            "quality_reasons": list(row.get("quality_reasons") or []) + gate_reasons + technical_reasons + ["existing-r2"],
+            "quality_reasons": list(dict.fromkeys(list(row.get("quality_reasons") or []) + gate_reasons + technical_reasons + ["existing-r2"])),
             "duration_seconds": round(float(profile.get("duration_seconds") or 0), 2),
             "width": int(profile.get("width") or 0),
             "height": int(profile.get("height") or 0),
