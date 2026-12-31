@@ -49,11 +49,11 @@ try {
     await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width===360});
     await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await call('Page.navigate',{url:origin+'/motion-capture/'});
-    await until(()=>evaluate("document.readyState==='complete' && !!document.querySelector('#showcase') && document.documentElement.clientWidth==="+width),'page load and viewport');
+    await until(()=>evaluate("document.readyState==='complete' && !!document.querySelector('#showcase') && innerWidth==="+width),'page load and viewport');
     await evaluate("document.querySelector('#showcase').scrollIntoView()");
     await until(()=>evaluate("[...document.images].every(i=>i.complete&&i.naturalWidth>0)"),'real case images');
-    const report=await evaluate("({width:innerWidth,scroll:document.documentElement.scrollWidth,head:!!document.querySelector('h1'),nav:[...document.querySelectorAll('nav a')].every(a=>a.getBoundingClientRect().height>=35),external:performance.getEntriesByType('resource').filter(r=>!r.name.startsWith(location.origin)).length})");
-    assert.equal(report.width,width);assert.ok(report.scroll<=width+1,JSON.stringify(report));assert.ok(report.head&&report.nav);assert.equal(report.external,0,'no external dependency on product page');
+    const report=await evaluate("({width:innerWidth,client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,head:!!document.querySelector('h1'),nav:[...document.querySelectorAll('nav a')].every(a=>a.getBoundingClientRect().height>=35),external:performance.getEntriesByType('resource').filter(r=>!r.name.startsWith(location.origin)).length})");
+    assert.equal(report.width,width);assert.ok(report.scroll<=report.client+1,JSON.stringify(report));assert.ok(report.head&&report.nav);assert.equal(report.external,0,'no external dependency on product page');
     await evaluate("document.querySelector('nav a[href=\"#plans\"]').click()");
     await until(()=>evaluate("location.hash==='#plans'"),'plans anchor');
     await evaluate("(()=>{const d=document.querySelector('details');d.open=false;d.querySelector('summary').click()})()");
