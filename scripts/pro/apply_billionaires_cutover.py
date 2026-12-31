@@ -6,6 +6,8 @@ import json
 import shutil
 from pathlib import Path
 
+from billionaires_public_seo import generate
+
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / ".site"
 PREVIEW = ROOT / ".pro-build" / "rich-preview" / "billionaires" / "data.json"
@@ -43,6 +45,8 @@ def main() -> None:
     access = preview.get("ooglexAccess") or {}
     if len(people) > 10 or access.get("mode") != "preview":
         raise SystemExit("Billionaires public artifact is not a Top 10 preview")
+
+    generate(SITE)
 
     print(f"Billionaires cutover ready: {len(people)} public rows; full dataset excluded from Pages artifact")
 

@@ -400,8 +400,14 @@ jobs:
       - name: Verify fundamentals are included in the public artifact
         run: cmp apps/companies/fundamentals.json .site/apps/companies/fundamentals.json
 
+      - name: Test Billionaires public SEO access boundary
+        run: python -m unittest discover -s tests -p 'test_billionaires_public_seo.py' -v
+
       - name: Apply Billionaires PRO cutover
         run: python scripts/pro/apply_billionaires_cutover.py
+
+      - name: Verify Billionaires SEO pages in real Chrome at 360/768/1280
+        run: node scripts/smoke_billionaires_seo.mjs .site
 
       - name: Verify no PRO-only data leaked into artifact
         run: python scripts/validate_pro_public_cutover.py
