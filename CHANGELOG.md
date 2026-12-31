@@ -9,6 +9,13 @@
 - 只记录已经完成的工作，不把路线图计划写成完成项。
 - 每个开发任务注明是否已经部署；默认不得部署。
 
+## 2026-12-31 · 修复：中国大陆弱网阶段二 · WINDOW 边缘缓存（未部署）
+
+- 环球实景轻量目录新增 60 秒 Worker 边缘缓存与按实际 JSON 字节计算的 ETag；显式刷新、查询参数、Cookie、Authorization 直接绕过共享缓存。CORS 逐请求重新应用，缓存故障直接回 R2；可选 sidecar 读取失败不写缓存。
+- 仅对已存在的公开哈希命名、小于等于 4 MiB 且 MIME 匹配的 360p/480p MP4/JPG 衍生文件建立一小时边缘缓存；完整 GET 或覆盖整个对象的 206 才可存为完整 200，短分段冷请求不增加回源读取。原始视频、完整目录、统计和会员接口不增加缓存；未修改任何资产或路由。
+- 修复此前 ETag 相符却返回 412 的问题：GET/HEAD 按 HTTP 条件请求返回 304、正确 412 或正常 200/206，If-Range 失配返回完整文件。X-Ooglex-Cache 为 Worker 级 HIT/MISS/BYPASS 诊断。主域名当前仍直连 GitHub Pages；DNS 与大陆多运营商跨境路径的独立对照试验及上线验收见 `docs/MAINLAND_PERFORMANCE_STAGE2.md`。
+- 验证：Node 语法、`node --test tests/global-cams-v3.test.mjs tests/media-weak-network.test.mjs` 28/28 通过（模拟 R2/Cache API），`git diff --check` 通过。 首轮 CI 的旧版静态守卫要求显式 `caches.default`；改用等价存在性检测、保留原守卫，`node scripts/validate_global_cams.mjs` 通过。真实 Cloudflare 节点/大陆无 VPN 访问效果待批准发布后验证。未部署；后续只允许带 `[WINDOW-WORKER-ONLY]` 的合并触发 Worker-only 发布，回退到原 Worker 版本，禁止 R2 同步/清理或生产 DNS 变更；不涉及金融、会员和 3D 资产。
+
 ## 2026-12-31 · 修复：中国大陆资源加载阶段一（未部署）
 
 - 账户页和想法流现有 Supabase JS SDK 由 esm.sh 的浮动 @2 远程模块链改为官方同版本 2.121.0 的单一同源 UMD 文件（223,499 B）；核验 npm tarball SHA-512、固定 SDK SHA-256/SRI 并保留 MIT 许可。仅两个页面加载，首页及环球实景、3D 栏目不追加依赖。不修改 Supabase 域名、密钥、登录协议、RLS 或会员授权；无第三方 CDN 回退。

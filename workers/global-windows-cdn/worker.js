@@ -7,6 +7,102 @@ const MEDIA_KEY_RE = /^media\/[a-z0-9][a-z0-9._-]{2,160}$/i;
 const SHA_RE = /^[a-f0-9]{64}$/;
 const MAX_VARIANT_RECORDS = 200;
 const MAX_VARIANT_SIDECAR_BYTES = 512 * 1024;
+// Cache only the public compact catalog and small, content-addressed derivatives.
+const DERIVATIVE_KEY_RE = /^media\/v3-[a-f0-9]{24}-[a-f0-9]{16}-(?:360p\.mp4|480p\.mp4|poster\.jpg)$/;
+const MAX_EDGE_MEDIA_BYTES = 4 * 1024 * 1024;
+const MAX_EDGE_LITE_BYTES = 1024 * 1024;
+const CONDITIONAL_HEADERS = ["If-Match", "If-Unmodified-Since", "If-None-Match", "If-Modified-Since", "If-Range"];
+
+function hasConditions(request) {
+  return CONDITIONAL_HEADERS.some(name => request.headers.has(name));
+}
+function edgeContext(request, ctx) {
+  // Explicit refreshes, cache-busting queries and credentialed requests never share cache entries.
+  if (!ctx?.waitUntil || new URL(request.url).search ||
+      request.headers.has("Authorization") || request.headers.has("Cookie") ||
+      /(?:no-cache|no-store|max-age\s*=\s*0(?:\D|$))/i.test(request.headers.get("Cache-Control") || "") ||
+      /no-cache/i.test(request.headers.get("Pragma") || "")) return null;
+  try {
+    const cache = typeof caches === "undefined" ? null : caches.default;
+    if (!cache) return null;
+    const url = new URL(request.url);
+    url.search = "?__ooglex_edge=stage2-v1";
+    return {cache, key: new Request(url, {method:"GET"}), ctx};
+  } catch { return null; }
+}
+async function edgeMatch(edge, range = null) {
+  if (!edge) return null;
+  try {
+    const key = range ? new Request(edge.key, {headers:{Range:range}}) : edge.key;
+    const response = await edge.cache.match(key);
+    if (response && response.status === (range ? 206 : 200)) return response;
+    discard(response);
+  } catch {}
+  return null;
+}
+function discard(response) { if (response?.body?.cancel) void response.body.cancel().catch(()=>{}); }
+function cacheStatus(response, cors, status, head = false) {
+  const headers = new Headers(response.headers);
+  Object.entries(cors).forEach(([k,v])=>headers.set(k,v));
+  headers.set("X-Ooglex-Cache",status);
+  if (head) discard(response);
+  return new Response(head ? null : response.body,{status:response.status,headers});
+}
+function edgeStore(edge, response, maxBytes, ttl, completeRange = false) {
+  const control = response.headers.get("Cache-Control") || "";
+  const size = Number(response.headers.get("Content-Length"));
+  if (!edge || (response.status !== 200 && !completeRange) || !Number.isSafeInteger(size) ||
+      size <= 0 || size > maxBytes || !/\bpublic\b/i.test(control) ||
+      /\b(?:private|no-store|no-cache)\b/i.test(control) || response.headers.has("Set-Cookie")) return;
+  const vary = response.headers.get("Vary");
+  if (vary && vary.toLowerCase() !== "origin") return;
+  try {
+    const copy = response.clone();
+    const headers = new Headers(copy.headers);
+    // Cache a neutral representation; each request receives its own existing CORS policy.
+    for (const name of [...headers.keys()]) if (name.startsWith("access-control-")) headers.delete(name);
+    headers.delete("Vary");
+    headers.delete("Content-Range");
+    headers.delete("X-Ooglex-Cache");
+    headers.set("Cache-Control", control.replace(/,\s*s-maxage=\d+/ig,"") + ", s-maxage=" + ttl);
+    const stored = new Response(copy.body,{status:200,headers});
+    edge.ctx.waitUntil(edge.cache.put(edge.key,stored).catch(()=>{}));
+  } catch {} // Cache availability is never required for playback.
+}
+function tagMatches(value, etag, weak) {
+  return value.split(",").map(s=>s.trim()).some(tag=>tag === "*" ||
+    (etag && (weak ? tag.replace(/^W\//,"") === etag.replace(/^W\//,"") :
+      !tag.startsWith("W/") && !etag.startsWith("W/") && tag === etag)));
+}
+function timestamp(value) { const ms = Date.parse(value || ""); return Number.isFinite(ms) ? Math.floor(ms/1000) : null; }
+function conditionStatus(request, headers) {
+  const etag = headers.get("ETag");
+  const modified = timestamp(headers.get("Last-Modified"));
+  const im = request.headers.get("If-Match");
+  const ius = timestamp(request.headers.get("If-Unmodified-Since"));
+  if (im !== null && !tagMatches(im,etag,false)) return 412;
+  if (im === null && ius !== null && modified !== null && modified > ius) return 412;
+  const inm = request.headers.get("If-None-Match");
+  const ims = timestamp(request.headers.get("If-Modified-Since"));
+  if (inm !== null && tagMatches(inm,etag,true)) return 304;
+  if (inm === null && ims !== null && modified !== null && modified <= ims) return 304;
+  return 200;
+}
+function conditionalResponse(headers, status) {
+  const result = new Headers(headers);
+  result.delete("Content-Length");
+  result.delete("Content-Range");
+  if (status === 412) result.set("Cache-Control","no-store");
+  return new Response(null,{status,headers:result});
+}
+function rangeAllowed(request, headers) {
+  const value = request.headers.get("If-Range");
+  if (value === null) return true;
+  if (value.startsWith('"') || value.startsWith("W/"))
+    return !value.startsWith("W/") && value === headers.get("ETag");
+  const date = timestamp(value);
+  return date !== null && date === timestamp(headers.get("Last-Modified"));
+}
 function variantIdentity(id,key,bytes) { return JSON.stringify([id,key,bytes]); }
 export function buildLiteCatalog(rows, sidecar) {
   if (!Array.isArray(rows) || !rows.length || rows.length > 500) throw Error("Invalid WINDOW manifest");
@@ -36,17 +132,38 @@ export function buildLiteCatalog(rows, sidecar) {
     return result;
   });
 }
-async function serveLite(request,env,cors) {
+async function serveLite(request,env,ctx,cors) {
+  const isHead = request.method === "HEAD";
+  const edge = edgeContext(request,ctx);
+  const cached = await edgeMatch(edge);
+  if (cached) {
+    const status = conditionStatus(request,cached.headers);
+    if (status !== 200) {
+      discard(cached);
+      return cacheStatus(conditionalResponse(cached.headers,status),cors,"HIT");
+    }
+    return cacheStatus(cached,cors,"HIT",isHead);
+  }
   try {
     const original = await env.WINDOW_MEDIA.get(MANIFEST_KEY);
-    if (!original) return json({error:"manifest_unavailable"},503,cors);
+    if (!original) return json({error:"manifest_unavailable"},503,cors,isHead);
     // An optional pilot failure never blocks the existing full-resolution catalog.
-    let sidecar = null;
-    try { const obj = await env.WINDOW_MEDIA.get(VARIANTS_KEY); if (obj && obj.size <= MAX_VARIANT_SIDECAR_BYTES) sidecar = await obj.json(); } catch {}
+    let sidecar = null, sidecarFailed = false;
+    try { const obj = await env.WINDOW_MEDIA.get(VARIANTS_KEY); if (obj && obj.size <= MAX_VARIANT_SIDECAR_BYTES) sidecar = await obj.json(); } catch { sidecarFailed = true; }
     const rows = buildLiteCatalog(await original.json(),sidecar);
-    return json(rows,200,{...cors,"Cache-Control":"public, max-age=60, s-maxage=60"},request.method==="HEAD");
+    const body = new TextEncoder().encode(JSON.stringify(rows));
+    const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",body)),b=>b.toString(16).padStart(2,"0")).join("");
+    const headers = new Headers({...cors,"Content-Type":"application/json; charset=utf-8",
+      "Cache-Control":"public, max-age=60, s-maxage=60","Content-Length":String(body.byteLength),
+      "ETag":'W/"lite-'+hash+'"'});
+    const status = conditionStatus(request,headers);
+    const marker = edge ? "MISS" : "BYPASS";
+    if (status !== 200) return cacheStatus(conditionalResponse(headers,status),cors,marker);
+    const response = new Response(isHead ? null : body,{status:200,headers});
+    if (!isHead && !sidecarFailed) edgeStore(edge,response,MAX_EDGE_LITE_BYTES,60);
+    return cacheStatus(response,cors,marker);
   } catch {
-    return json({error:"lite_catalog_unavailable"},503,cors,request.method==="HEAD");
+    return json({error:"lite_catalog_unavailable"},503,cors,isHead);
   }
 }
 const STATS_NAME = "global-v1";
@@ -118,10 +235,10 @@ export default {
       });
     }
 
-    if (url.pathname === "/manifest-lite.json") return serveLite(request,env,cors);
+    if (url.pathname === "/manifest-lite.json") return serveLite(request,env,ctx,cors);
 
     if (url.pathname === "/manifest.json") {
-      return serveObject(request, env, ctx, MANIFEST_KEY, cors, false, true);
+      return serveObject(request, env, ctx, MANIFEST_KEY, cors, true);
     }
 
     if (url.pathname.startsWith("/media/")) {
@@ -129,7 +246,7 @@ export default {
       if (!/^media\/[a-z0-9][a-z0-9._-]{2,160}$/i.test(key)) {
         return new Response("Bad media key", { status: 400, headers: cors });
       }
-      return serveObject(request, env, ctx, key, cors, false);
+      return serveObject(request, env, ctx, key, cors);
     }
 
     return json({
@@ -257,57 +374,84 @@ function statsStub(env) {
   return env.WINDOW_STATS.get(id);
 }
 
-async function serveObject(request, env, ctx, key, cors, cacheable, manifest = false) {
+async function serveObject(request, env, ctx, key, cors, manifest = false) {
   const isHead = request.method === "HEAD";
-  const hasRange = request.headers.has("Range");
+  let hasRange = !isHead && request.headers.has("Range");
+  const conditional = hasConditions(request);
+  // Revalidate conditional requests against R2 metadata; never cache originals,
+  // the mutable full manifest, auth requests or partial bodies.
+  const edge = !manifest && DERIVATIVE_KEY_RE.test(key) && !conditional ? edgeContext(request,ctx) : null;
+  const cached = await edgeMatch(edge,hasRange ? request.headers.get("Range") : null);
+  if (cached) return cacheStatus(cached,cors,"HIT",isHead);
 
-  if (cacheable && !hasRange && !isHead) {
-    const cache = caches.default;
-    const cacheKey = new Request(request.url, { method: "GET" });
-    const cached = await cache.match(cacheKey);
-    if (cached) return withCors(cached, cors);
-
-    const object = await env.WINDOW_MEDIA.get(key, { onlyIf: request.headers });
-    if (!object) return new Response("Not Found", { status: 404, headers: cors });
-    if (!("body" in object)) return new Response(null, { status: 412, headers: cors });
-
-    const headers = objectHeaders(object, cors);
-    headers.set("Cache-Control", "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400");
-    const response = new Response(object.body, { status: 200, headers });
-    ctx.waitUntil(cache.put(cacheKey, response.clone()));
-    return response;
+  let object;
+  const prepareHeaders = value => {
+    const headers = objectHeaders(value,cors);
+    headers.set("Accept-Ranges","bytes");
+    if (manifest) headers.set("Cache-Control","no-cache, max-age=0, must-revalidate");
+    return headers;
+  };
+  if (isHead || conditional) {
+    object = await env.WINDOW_MEDIA.head(key);
+    if (!object) return new Response("Not Found",{status:404,headers:cors});
+    const headers = prepareHeaders(object);
+    const status = conditionStatus(request,headers);
+    if (status !== 200) return cacheStatus(conditionalResponse(headers,status),cors,"BYPASS");
+    if (hasRange && !rangeAllowed(request,headers)) hasRange = false;
+  }
+  if (!isHead) {
+    object = await env.WINDOW_MEDIA.get(key,hasRange ? {range:request.headers} : {});
+    if (!object) return new Response("Not Found",{status:404,headers:cors});
+    // If a mutable object changed between HEAD and GET, re-evaluate the actual representation.
+    if (conditional) {
+      const currentHeaders = prepareHeaders(object);
+      const status = conditionStatus(request,currentHeaders);
+      if (status !== 200) {
+        discard(object);
+        return cacheStatus(conditionalResponse(currentHeaders,status),cors,"BYPASS");
+      }
+      if (hasRange && !rangeAllowed(request,currentHeaders)) {
+        discard(object);
+        hasRange = false;
+        object = await env.WINDOW_MEDIA.get(key,{});
+        if (!object) return new Response("Not Found",{status:404,headers:cors});
+        const finalHeaders=prepareHeaders(object), finalStatus=conditionStatus(request,finalHeaders);
+        if (finalStatus !== 200) {
+          discard(object);
+          return cacheStatus(conditionalResponse(finalHeaders,finalStatus),cors,"BYPASS");
+        }
+      }
+    }
   }
 
-  const options = { onlyIf: request.headers, ...(hasRange ? { range: request.headers } : {}) };
-  const object = isHead ? await env.WINDOW_MEDIA.head(key) : await env.WINDOW_MEDIA.get(key, options);
-
-  if (!object) return new Response("Not Found", { status: 404, headers: cors });
-  if (!isHead && !("body" in object)) return new Response(null, { status: 412, headers: cors });
-
-  const headers = objectHeaders(object, cors);
-  headers.set("Accept-Ranges", "bytes");
-  if (manifest) headers.set("Cache-Control", "no-cache, max-age=0, must-revalidate");
-
-  let status = 200;
-  if (!isHead && hasRange && object.range) {
+  const headers = prepareHeaders(object);
+  let status = 200, completeRange = false;
+  if (hasRange && object.range) {
     const offset = Number(object.range.offset || 0);
     const length = Number(object.range.length || 0);
     if (length > 0) {
       headers.set("Content-Range", `bytes ${offset}-${offset + length - 1}/${object.size}`);
-      headers.set("Content-Length", String(length));
+      headers.set("Content-Length",String(length));
       status = 206;
+      // A bytes=0- response can contain the entire representation. Only then
+      // may we store a canonical 200 without downloading extra data from R2.
+      completeRange = offset === 0 && length === object.size;
     }
   } else if (Number.isFinite(Number(object.size))) {
-    headers.set("Content-Length", String(object.size));
+    headers.set("Content-Length",String(object.size));
   }
-
-  return new Response(isHead ? null : object.body, { status, headers });
+  const response = new Response(isHead ? null : object.body,{status,headers});
+  const mime = (headers.get("Content-Type") || "").split(";")[0].trim().toLowerCase();
+  if (!isHead && (key.endsWith(".mp4") && mime === "video/mp4" || key.endsWith(".jpg") && mime === "image/jpeg"))
+    edgeStore(edge,response,MAX_EDGE_MEDIA_BYTES,3600,completeRange);
+  return cacheStatus(response,cors,edge ? "MISS" : "BYPASS");
 }
 
 function objectHeaders(object, cors) {
   const headers = new Headers(cors);
   if (object.writeHttpMetadata) object.writeHttpMetadata(headers);
   if (object.httpEtag) headers.set("ETag", object.httpEtag);
+  if (object.uploaded instanceof Date && Number.isFinite(object.uploaded.getTime())) headers.set("Last-Modified",object.uploaded.toUTCString());
   if (!headers.has("Cache-Control")) headers.set("Cache-Control", "public, max-age=31536000, immutable");
   headers.set("X-Content-Type-Options", "nosniff");
   return headers;
@@ -320,8 +464,8 @@ function corsHeaders(request, env) {
   return {
     "Access-Control-Allow-Origin": allowOrigin,
     "Access-Control-Allow-Methods": "GET, HEAD, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Range, Content-Type, If-None-Match, If-Match, If-Modified-Since, If-Unmodified-Since",
-    "Access-Control-Expose-Headers": "Content-Length, Content-Range, Accept-Ranges, ETag, Cache-Control",
+    "Access-Control-Allow-Headers": "Range, Content-Type, If-None-Match, If-Match, If-Modified-Since, If-Unmodified-Since, If-Range",
+    "Access-Control-Expose-Headers": "Content-Length, Content-Range, Accept-Ranges, ETag, Cache-Control, Last-Modified, X-Ooglex-Cache",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin"
   };
