@@ -1,0 +1,40 @@
+name: Motion capture product acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'motion-capture/**'
+      - 'index.html'
+      - 'motion-studio/index.html'
+      - 'sitemap.xml'
+      - 'scripts/test_motion_capture.mjs'
+      - 'scripts/smoke_motion_capture.mjs'
+      - '.github/workflows/motion-capture-product.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  product:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: node --test scripts/test_motion_capture.mjs
+      - name: Ensure Chinese glyphs on disposable screenshot runner
+        run: |
+          if ! fc-list :lang=zh | grep -q .; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          fi
+          fc-match ':lang=zh'
+      - run: node scripts/smoke_motion_capture.mjs .
+      - name: Save responsive preview screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: motion-product-responsive-previews
+          path: motion-product-screenshots/
+          if-no-files-found: ignore
+          retention-days: 7
