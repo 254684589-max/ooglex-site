@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-31T00:38:22Z",
+  "updatedAt": "2026-12-31T21:50:05Z",
   "asOf": "2026-12-31",
   "source": "CNN Business Fear & Greed Index",
-  "score": 44,
+  "score": 41,
   "rating": "fear",
   "ratingZh": "恐惧",
   "refs": {
     "now": {
-      "score": 44,
+      "score": 41,
       "rating": "fear",
       "ratingZh": "恐惧"
     },
     "close": {
-      "score": 49,
-      "rating": "neutral",
-      "ratingZh": "中性"
+      "score": 44,
+      "rating": "fear",
+      "ratingZh": "恐惧"
     },
     "week": {
       "score": 52,
@@ -27,14 +27,14 @@
       "ratingZh": "恐惧"
     },
     "year": {
-      "score": 46,
-      "rating": "neutral",
-      "ratingZh": "中性"
+      "score": 43,
+      "rating": "fear",
+      "ratingZh": "恐惧"
     }
   },
   "indicators": [
     {
-      "score": 15,
+      "score": 14,
       "rating": "extreme fear",
       "ratingZh": "极度恐惧",
       "key": "market_momentum_sp500",
@@ -42,15 +42,15 @@
       "desc": "标普500 相对125日均线"
     },
     {
-      "score": 51,
-      "rating": "neutral",
-      "ratingZh": "中性",
+      "score": 45,
+      "rating": "fear",
+      "ratingZh": "恐惧",
       "key": "stock_price_strength",
       "name": "股价强度",
       "desc": "创52周新高 vs 新低个股"
     },
     {
-      "score": 74,
+      "score": 71,
       "rating": "greed",
       "ratingZh": "贪婪",
       "key": "stock_price_breadth",
@@ -58,9 +58,9 @@
       "desc": "麦克莱伦成交量总和指数"
     },
     {
-      "score": 67,
-      "rating": "greed",
-      "ratingZh": "贪婪",
+      "score": 48,
+      "rating": "neutral",
+      "ratingZh": "中性",
       "key": "put_call_options",
       "name": "看跌/看涨期权",
       "desc": "5日 Put/Call 比率"
@@ -74,7 +74,7 @@
       "desc": "VIX 及其50日均线"
     },
     {
-      "score": 40,
+      "score": 41,
       "rating": "fear",
       "ratingZh": "恐惧",
       "key": "safe_haven_demand",
@@ -82,7 +82,7 @@
       "desc": "股票 vs 国债 20日收益差"
     },
     {
-      "score": 13,
+      "score": 17,
       "rating": "extreme fear",
       "ratingZh": "极度恐惧",
       "key": "junk_bond_demand",
@@ -426,6 +426,10 @@
     {
       "t": "2026-12-29",
       "v": 51
+    },
+    {
+      "t": "2026-12-31",
+      "v": 41
     }
   ],
   "note": "数据来自 CNN 恐慌与贪婪指数：0 = 极度恐惧，100 = 极度贪婪，由 7 个市场情绪指标综合而成，每日自动更新。仅供参考，不构成建议。"
