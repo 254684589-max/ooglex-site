@@ -8,6 +8,7 @@ on:
       - 'motion-studio/index.html'
       - 'sitemap.xml'
       - 'scripts/test_motion_capture.mjs'
+      - 'scripts/test_motion_workspace.mjs'
       - 'scripts/smoke_motion_capture.mjs'
       - '.github/workflows/motion-capture-product.yml'
   workflow_dispatch:
@@ -21,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - run: node --test scripts/test_motion_capture.mjs
+      - run: node --test scripts/test_motion_capture.mjs scripts/test_motion_workspace.mjs
       - name: Ensure Chinese glyphs on disposable screenshot runner
         run: |
           if ! fc-list :lang=zh | grep -q .; then

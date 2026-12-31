@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+const root = resolve(import.meta.dirname, '..');
+const read = p => readFileSync(resolve(root, p), 'utf8');
+const html = read('motion-capture/workspace/index.html');
+const js = read('motion-capture/workspace/workspace.js');
+const product = read('motion-capture/index.html');
+test('workspace has a distinct private route and shares existing login configuration', () => {
+  assert.match(product, /href="\.\/workspace\/">个人工作台/);
+  assert.match(product, /href="\.\.\/motion-studio\/capture\.html"/);
+  assert.match(html, /name="robots" content="noindex, nofollow"/);
+  assert.match(html, /src="\/account\/config\.js"/);
+  assert.match(html, /src="\/assets\/supabase-resource\.js\?v=/);
+  assert.ok(existsSync(resolve(root, 'account/index.html')));
+  assert.ok(existsSync(resolve(root, 'motion-capture/workspace/workspace.css')));
+  assert.doesNotMatch(read('sitemap.xml'), /motion-capture\/workspace/);
+  for (const href of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes('id="' + href[1] + '"'));
+  const login = new URL(html.match(/id="login-link" href="([^"]+)"/)[1], 'https://www.ooglex.com');
+  assert.equal(login.pathname, '/account/');
+  assert.equal(login.searchParams.get('next'), '/motion-capture/workspace/');
+});
+test('all personal data concealed by default and only server-verified identity can reveal it', () => {
+  assert.match(html, /id="personal" hidden/);
+  assert.match(html, /id="sidebar" hidden/);
+  assert.match(js, /client\.auth\.getUser\(session\.access_token\)/);
+  assert.match(js, /if \(seq !== generation\) return;/);
+  assert.match(js, /if \(!user\?\.id/);
+  assert.match(js, /detectSessionInUrl: false/);
+  assert.doesNotMatch(js, /innerHTML|localStorage|sessionStorage|console\./);
+});
+test('product scope excludes upload, billing and capture execution', () => {
+  assert.match(html, /暂不收费/);
+  assert.match(html, /草稿仅在当前页面内临时保存/);
+  assert.match(html, /额度系统未开通/);
+  assert.match(html, /暂未接入个人资产服务/);
+  assert.doesNotMatch(html, /type="file"|<iframe|<video|stripe|paypal/i);
+  assert.doesNotMatch(js, /\.from\(|\.rpc\(|\.storage\.|fetch\(|signInWithPassword|signUp\(|signOut\(/);
+});
