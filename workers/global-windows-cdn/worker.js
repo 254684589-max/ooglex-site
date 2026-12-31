@@ -23,7 +23,7 @@ function edgeContext(request, ctx) {
       /(?:no-cache|no-store|max-age\s*=\s*0(?:\D|$))/i.test(request.headers.get("Cache-Control") || "") ||
       /no-cache/i.test(request.headers.get("Pragma") || "")) return null;
   try {
-    const cache = globalThis.caches?.default;
+    const cache = typeof caches === "undefined" ? null : caches.default;
     if (!cache) return null;
     const url = new URL(request.url);
     url.search = "?__ooglex_edge=stage2-v1";

@@ -46,5 +46,6 @@ Cloudflare Workers Cache API 按数据中心本地存储，不支持 Tiered Cach
 
 - `node --check workers/global-windows-cdn/worker.js`
 - `node --test tests/global-cams-v3.test.mjs tests/media-weak-network.test.mjs`：28/28 PASS（原有 17 项与新增 11 项；模拟 R2/Cache API，非实际 Cloudflare 节点）
+- `node scripts/validate_global_cams.mjs`：PASS；首轮 CI 的旧版静态守卫要求显式 `caches.default`，已在 Worker 中使用等价的安全存在性检查（未修改守卫或测试阈值）。
 - `git diff --check`：PASS
 - 未安装新依赖；无前端变更，静态站点构建/浏览器全站检查由现有 PR CI 负责。真实 Cloudflare 命中率、跨境链路改善、三网体验留待批准发布后的线上检查。
