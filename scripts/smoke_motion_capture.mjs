@@ -6,11 +6,44 @@ import path from 'node:path';
 import http from 'node:http';
 import {spawn,execFileSync} from 'node:child_process';
 const root=path.resolve(process.argv[2]||'.');
+// Synthetic auth fixture is served ONLY by this disposable localhost test server.
+// No account credentials, actual Supabase connection, or production fixture paths.
+const authFixture = `
+  (() => {
+    const scenario = new URLSearchParams(location.search).get('fixture') || 'guest';
+    const session = id => ({access_token: 'fixture-' + id, user: {id, email: 'unverified@example.invalid'}});
+    let current = scenario === 'guest' ? null : session('a');
+    let listener;
+    let failure = scenario === 'network' ? 'network' : scenario === 'expired' ? 'expired' : '';
+    let slow = false;
+    window.__fixtureAuth = {
+      switchTo(id) { current = session(id); listener('SIGNED_IN', current); },
+      signOut() { current = null; listener('SIGNED_OUT', null); },
+      recover() { failure = ''; },
+      slowNext() { slow = true; }
+    };
+    const auth = { getSession: async () => ({data:{session:current}}),
+      onAuthStateChange(fn) { listener = fn; return {data:{subscription:{unsubscribe(){}}}}; },
+      async getUser(value) {
+        if (slow) { slow = false; await new Promise(r => setTimeout(r, 350)); }
+        if (failure === 'network') throw new Error('fixture network');
+        if (failure === 'expired') return {error:{status:401}};
+        const id = value.replace('fixture-','');
+        return {data:{user:{id,email:id+'@example.invalid'}}};
+      }
+    };
+    window.OoglexSupabaseResource = { load:async()=>()=>({auth}), timedFetch:()=>{throw Error('unexpected network');}, withDeadline:p=>p };
+  })();
+`;
 const server=http.createServer((req,res)=>{
   const p=new URL(req.url,'http://127.0.0.1').pathname;
+  if(p==='/assets/supabase-resource.js'){
+    res.writeHead(200,{'content-type':'text/javascript; charset=utf-8','cache-control':'no-store'});
+    return res.end(authFixture);
+  }
   const file=path.resolve(root,'.'+p+(p.endsWith('/')?'index.html':''));
   if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);return res.end();}
-  const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.webp':'image/webp','.svg':'image/svg+xml'};
+  const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.webp':'image/webp','.svg':'image/svg+xml','.js':'text/javascript; charset=utf-8'};
   res.writeHead(200,{'content-type':mime[path.extname(file)]||'application/octet-stream','cache-control':'no-store'});fs.createReadStream(file).pipe(res);
 });
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
@@ -72,4 +105,53 @@ try {
   await evaluate("document.querySelector('a[href=\"../motion-studio/capture.html\"]').click()");
   await until(()=>evaluate("location.pathname==='/motion-studio/capture.html'"),'existing workspace route');
   console.log('Existing authorized workspace navigation PASS');
+  const page='/motion-capture/workspace/';
+  const navigate=async scenario=>{
+    await call('Page.navigate',{url:origin+page+'?fixture='+scenario});
+    await until(()=>evaluate("location.search==='?fixture="+scenario+"' && document.readyState==='complete' && !!window.__fixtureAuth"),'workspace fixture loaded');
+  };
+  const waitPersonal=()=>until(()=>evaluate("!document.getElementById('personal').hidden"),'personal workspace');
+  const waitGate=copy=>until(()=>evaluate("document.getElementById('personal').hidden && document.getElementById('auth-message').textContent.includes("+JSON.stringify(copy)+")"),'auth gate: '+copy);
+  const e=expr=>evaluate(expr);
+  await navigate('guest');
+  await waitGate('请登录');
+  assert.equal(await e("document.getElementById('draft-list').children.length"),0);
+  assert.equal(await e("new URL(document.getElementById('login-link').href).searchParams.get('next')"),page);
+  await navigate('expired');
+  await waitGate('登录已失效');
+  await navigate('network');
+  await waitGate('暂时无法验证');
+  await e("window.__fixtureAuth.recover();document.getElementById('retry-auth').click()");
+  await waitPersonal();
+  assert.equal(await e("document.getElementById('user-email').textContent"),'a@example.invalid');
+  for (const width of [360,768,1280]) {
+    await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width===360});
+    await until(()=>e('innerWidth==='+width),'workspace viewport');
+    const report=await e("({width:innerWidth,client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,controls:[...document.querySelectorAll('#personal button:not([hidden]),#sidebar nav a')].filter(x=>x.getClientRects().length).every(x=>x.getBoundingClientRect().height>=44),external:performance.getEntriesByType('resource').filter(r=>!r.name.startsWith(location.origin)).length})");
+    assert.ok(report.scroll<=report.client+1,JSON.stringify(report));assert.ok(report.controls);assert.equal(report.external,0);
+    await e("window.scrollTo(0,0)");
+    const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+    fs.writeFileSync('motion-product-screenshots/workspace-'+width+'.png',Buffer.from(shot.data,'base64'));
+    console.log('Motion workspace (synthetic auth fixture) browser PASS',JSON.stringify(report));
+  }
+  await e("document.getElementById('new-draft').click();document.getElementById('draft-name').value='<b>测试动作</b>';document.getElementById('draft-duration').value='23';document.getElementById('draft-form').requestSubmit()");
+  assert.equal(await e("document.querySelector('#draft-list strong').textContent"),'<b>测试动作</b>');
+  assert.equal(await e("document.querySelector('#draft-list strong').children.length"),0);
+  await e("document.querySelector('#draft-list button').click();document.getElementById('draft-name').value='编辑动作';document.getElementById('draft-form').requestSubmit()");
+  assert.equal(await e("document.querySelector('#draft-list strong').textContent"),'编辑动作');
+  await e("document.querySelector('#draft-list button:last-child').click()");
+  assert.equal(await e("document.getElementById('draft-list').children.length"),0);
+  await e("document.getElementById('new-draft').click();document.getElementById('draft-name').value='A 用户草稿';document.getElementById('draft-form').requestSubmit()");
+  assert.equal(await e("document.getElementById('draft-list').children.length"),1);
+  await e("window.__fixtureAuth.switchTo('b')");
+  await until(()=>e("document.getElementById('user-email').textContent==='b@example.invalid' && !document.getElementById('personal').hidden"),'account switch');
+  assert.equal(await e("document.getElementById('draft-list').children.length"),0,'A draft not revealed to B');
+  await e("window.__fixtureAuth.slowNext();window.__fixtureAuth.switchTo('c')");
+  await delay(80);
+  await e("window.__fixtureAuth.signOut()");
+  await waitGate('请登录');
+  await delay(450);
+  assert.equal(await e("document.getElementById('personal').hidden"),true,'old verification cannot reopen after logout');
+  assert.equal(await e("document.getElementById('user-email').textContent"),'');
+  console.log('Workspace guest/expired/network/retry, verified identity, draft CRUD, XSS text, account isolation, stale verification PASS (synthetic auth fixture)');
 }finally{client?.close();child.kill();await new Promise(r=>server.close(r));if(child.exitCode===null)await new Promise(r=>child.once('exit',r));fs.rmSync(profile,{recursive:true,force:true,maxRetries:8,retryDelay:250});}
