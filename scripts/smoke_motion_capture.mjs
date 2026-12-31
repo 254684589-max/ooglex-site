@@ -72,4 +72,4 @@ try {
   await evaluate("document.querySelector('a[href=\"../motion-studio/capture.html\"]').click()");
   await until(()=>evaluate("location.pathname==='/motion-studio/capture.html'"),'existing workspace route');
   console.log('Existing authorized workspace navigation PASS');
-}finally{client?.close();child.kill();await new Promise(r=>server.close(r));if(child.exitCode===null)await new Promise(r=>child.once('exit',r));fs.rmSync(profile,{recursive:true,force:true});}
+}finally{client?.close();child.kill();await new Promise(r=>server.close(r));if(child.exitCode===null)await new Promise(r=>child.once('exit',r));fs.rmSync(profile,{recursive:true,force:true,maxRetries:8,retryDelay:250});}
