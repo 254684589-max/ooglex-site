@@ -1,4 +1,6 @@
-// V2: consumes the existing Ooglex account session; never sends capture jobs.
+// V3: reuse verified account identity; private jobs never dispatch capture.
+import {createJobsPanel} from "./jobs.js";
+const jobsPanel=createJobsPanel();
 const $ = id => document.getElementById(id);
 const cfg = window.OOGLEX_AUTH_CONFIG || {};
 const resource = window.OoglexSupabaseResource;
@@ -16,6 +18,7 @@ function resetDrafts() {
 }
 
 function conceal() {
+  jobsPanel.clear();
   verified = false;
   $('personal').hidden = $('sidebar').hidden = true;
   $('user-email').textContent = '';
@@ -61,6 +64,7 @@ async function verify(session, seq) {
     $('user-email').textContent = user.email || '已登录账户';
     $('auth-panel').hidden = true;
     $('personal').hidden = $('sidebar').hidden = false;
+    jobsPanel.activate(token);
   } catch (error) {
     if (seq === generation) gate(expired(error) ? 'expired' : 'network');
   }

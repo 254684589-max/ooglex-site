@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'motion-capture/**'
+      - 'cloudflare/motion-jobs/**'
       - 'index.html'
       - 'motion-studio/index.html'
       - 'sitemap.xml'
@@ -22,7 +23,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - run: node --test scripts/test_motion_capture.mjs scripts/test_motion_workspace.mjs
+      - run: node --test scripts/test_motion_capture.mjs scripts/test_motion_workspace.mjs cloudflare/motion-jobs/test.mjs
       - name: Ensure Chinese glyphs on disposable screenshot runner
         run: |
           if ! fc-list :lang=zh | grep -q .; then

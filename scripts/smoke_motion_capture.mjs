@@ -5,6 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
 import {spawn,execFileSync} from 'node:child_process';
+import {DatabaseSync} from 'node:sqlite';
+import worker from '../cloudflare/motion-jobs/worker.mjs';
 const root=path.resolve(process.argv[2]||'.');
 // Synthetic auth fixture is served ONLY by this disposable localhost test server.
 // No account credentials, actual Supabase connection, or production fixture paths.
@@ -35,11 +37,50 @@ const authFixture = `
     window.OoglexSupabaseResource = { load:async()=>()=>({auth}), timedFetch:()=>{throw Error('unexpected network');}, withDeadline:p=>p };
   })();
 `;
-const server=http.createServer((req,res)=>{
+// V3: exercise the actual Worker and actual SQLite schema via a disposable
+// localhost adapter. Only the external auth and R2 bindings are synthetic.
+let pilotEnabled=false;
+const pilotDb=new DatabaseSync(':memory:');
+pilotDb.exec(fs.readFileSync(path.join(root,'cloudflare/motion-jobs/migrations/0001_private_jobs.sql'),'utf8'));
+const pilotObjects=new Map();
+const pilotA='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',pilotB='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+const pilotEnv={MOTION_JOBS_ENABLED:'true',MOTION_PILOT_ALLOWLIST:pilotA+','+pilotB,
+  SUPABASE_URL:'https://fixture.supabase.co',SUPABASE_PUBLISHABLE_KEY:'fixture',
+  DB:{prepare(sql){return {bind(...args){const stmt=pilotDb.prepare(sql);return {
+    async first(){return stmt.get(...args)||null;},async all(){return {results:stmt.all(...args)};},
+    async run(){return {meta:{changes:Number(stmt.run(...args).changes)}};}
+  };}};}},
+  VIDEOS:{async put(key,bytes){pilotObjects.set(key,bytes.slice());return {size:bytes.length};},async delete(key){pilotObjects.delete(key);}}
+};
+const nativeFetch=globalThis.fetch;
+globalThis.fetch=async (url,opts)=>{
+  if(url==='https://fixture.supabase.co/auth/v1/user'){
+    const token=opts.headers.Authorization;
+    if(token==='Bearer fixture-a')return Response.json({id:pilotA});
+    if(token==='Bearer fixture-b')return Response.json({id:pilotB});
+    return Response.json({}, {status:401});
+  }
+  return nativeFetch(url,opts);
+};
+const server=http.createServer(async(req,res)=>{
   const p=new URL(req.url,'http://127.0.0.1').pathname;
   if(p==='/assets/supabase-resource.js'){
     res.writeHead(200,{'content-type':'text/javascript; charset=utf-8','cache-control':'no-store'});
     return res.end(authFixture);
+  }
+  if(p==='/motion-capture/workspace/jobs-config.js' && pilotEnabled){
+    res.writeHead(200,{'content-type':'text/javascript; charset=utf-8','cache-control':'no-store'});
+    return res.end("export default Object.freeze({enabled:true,apiBase:location.origin});");
+  }
+  if(p==='/v1/jobs'||p.startsWith('/v1/jobs/')){
+    if(!pilotEnabled){res.writeHead(404);return res.end();}
+    try{
+      const body=[];for await(const chunk of req)body.push(chunk);
+      const h=new Headers(req.headers);h.set('Origin','https://www.ooglex.com');
+      const input=new Request('https://pilot.example.invalid'+p,{method:req.method,headers:h,...(req.method==='POST'?{body:Buffer.concat(body)}:{})});
+      const response=await worker.fetch(input,pilotEnv);
+      res.writeHead(response.status,Object.fromEntries(response.headers));return res.end(Buffer.from(await response.arrayBuffer()));
+    }catch{res.writeHead(500);return res.end('fixture error');}
   }
   const file=path.resolve(root,'.'+p+(p.endsWith('/')?'index.html':''));
   if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);return res.end();}
@@ -124,6 +165,7 @@ try {
   await e("window.__fixtureAuth.recover();document.getElementById('retry-auth').click()");
   await waitPersonal();
   assert.equal(await e("document.getElementById('user-email').textContent"),'a@example.invalid');
+  assert.equal(await e("document.getElementById('jobs-form').hidden"),true,'private upload disabled by production configuration');
   for (const width of [360,768,1280]) {
     await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width===360});
     await until(()=>e('innerWidth==='+width),'workspace viewport');
@@ -154,4 +196,34 @@ try {
   assert.equal(await e("document.getElementById('personal').hidden"),true,'old verification cannot reopen after logout');
   assert.equal(await e("document.getElementById('user-email').textContent"),'');
   console.log('Workspace guest/expired/network/retry, verified identity, draft CRUD, XSS text, account isolation, stale verification PASS (synthetic auth fixture)');
+  pilotEnabled=true;
+  await navigate('pilot');
+  await waitPersonal();
+  await until(()=>e("!document.getElementById('jobs-form').hidden"),'pilot list ready via real Worker');
+  for(const width of [360,768,1280]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width===360});
+    await until(()=>e('innerWidth==='+width),'private upload viewport');
+    const report=await e("({width:innerWidth,client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,visible:!document.getElementById('jobs-form').hidden})");
+    assert.ok(report.scroll<=report.client+1,JSON.stringify(report));assert.ok(report.visible);
+    await e("document.getElementById('history').scrollIntoView()");
+    const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+    fs.writeFileSync('motion-product-screenshots/jobs-'+width+'.png',Buffer.from(shot.data,'base64'));
+    console.log('V3 private task pilot responsive PASS',JSON.stringify(report));
+  }
+  await e("(()=>{const dt=new DataTransfer();dt.items.add(new File([new Uint8Array([0,0,0,16,102,116,121,112,105,115,111,109,0,0,0,0])],'fixture.mp4',{type:'video/mp4'}));document.getElementById('jobs-video').files=dt.files;document.getElementById('jobs-name').value='V3 合成测试';document.getElementById('jobs-consent').checked=true;document.getElementById('jobs-form').requestSubmit()})()");
+  await until(()=>e("document.getElementById('jobs-list').textContent.includes('已私有保存')"),'uploaded via actual Worker');
+  assert.equal(pilotObjects.size,1);
+  assert.equal(pilotDb.prepare("SELECT status FROM motion_jobs_v1").get().status,'stored');
+  await call('Page.reload');
+  await until(()=>e("document.getElementById('jobs-list').textContent.includes('V3 合成测试')"),'task persisted after reload');
+  await e("window.__fixtureAuth.switchTo('b')");
+  await until(()=>e("document.getElementById('user-email').textContent==='b@example.invalid' && document.getElementById('jobs-list').textContent.includes('尚无私有视频')"),'other account isolated');
+  await e("window.__fixtureAuth.switchTo('a')");
+  await until(()=>e("document.getElementById('jobs-list').textContent.includes('V3 合成测试')"),'original owner task restored');
+  await e("window.confirm=()=>true;document.querySelector('#jobs-list button').click()");
+  await until(()=>e("document.getElementById('jobs-list').textContent.includes('尚无私有视频')"),'private deletion complete');
+  assert.equal(pilotObjects.size,0);
+  assert.equal(pilotDb.prepare("SELECT status FROM motion_jobs_v1").get().status,'deleted');
+  console.log('V3 browser→actual Worker→SQLite+synthetic private R2 upload, persisted reload, account isolation and deletion PASS');
+
 }finally{client?.close();child.kill();await new Promise(r=>server.close(r));if(child.exitCode===null)await new Promise(r=>child.once('exit',r));fs.rmSync(profile,{recursive:true,force:true,maxRetries:8,retryDelay:250});}
