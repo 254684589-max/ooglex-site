@@ -1,13 +1,13 @@
 {
   "contractVersion": 1,
   "dataset": "econ-calendar",
-  "generatedAt": "2026-12-31T00:39:07Z",
+  "generatedAt": "2026-12-31T20:04:21Z",
   "status": "healthy",
   "historyStatus": "tracked",
-  "lastAttemptAt": "2026-12-31T00:39:07Z",
-  "lastSuccessfulAt": "2026-12-31T00:39:07Z",
+  "lastAttemptAt": "2026-12-31T20:04:21Z",
+  "lastSuccessfulAt": "2026-12-31T20:04:21Z",
   "consecutiveFailures": 0,
-  "publishedSnapshotAt": "2026-12-31T00:39:07Z",
+  "publishedSnapshotAt": "2026-12-31T20:04:21Z",
   "snapshotPreserved": false,
   "failureReason": null,
   "coverage": {
@@ -40,8 +40,8 @@
       "status": "healthy",
       "mode": "fresh",
       "published": true,
-      "lastAttemptAt": "2026-12-31T00:39:07Z",
-      "lastSuccessAt": "2026-12-31T00:39:07Z"
+      "lastAttemptAt": "2026-12-31T20:04:21Z",
+      "lastSuccessAt": "2026-12-31T20:04:21Z"
     }
   ],
   "policy": {
