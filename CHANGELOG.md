@@ -9,6 +9,12 @@
 - 只记录已经完成的工作，不把路线图计划写成完成项。
 - 每个开发任务注明是否已经部署；默认不得部署。
 
+## 2026-12-31 · 修复：首页 AdSense 标准异步加载恢复（未部署）
+
+- 对比 V2 首页优化前后确认，唯一与广告加载直接相关的变动是在原官方异步脚本上新增 `fetchpriority="low"`，可能使弱网请求排队更久。仅移除此提示，恢复原来的标准异步加载；广告账号、脚本 URL、跨域属性、广告位与 ads.txt 均不变。不增加预加载、重复请求、自动刷新、代理或广告 DOM 干预。
+- 保留已上线的单一 GitHub Actions 保护版发布源、首页内嵌快照、数据权限和原有业务模块，不修改生产 DNS、Cloudflare、AdSense 后台设置。
+- 验证：新增回归用例在旧版失败、修复后通过；`node --test scripts/test_home_snapshot.mjs` 5/5，`python -m unittest discover -s scripts -p test_home_snapshot.py` 7/7，实际公开数据抽样快照构建及一致性校验、`git diff --check` 通过。本地 Chromium 启动器缺可执行文件，真实浏览器测试未完成；第三方大陆 HTTP 探针暂时不可用，不能判定 Google 广告服务器直连情况。修复不保证广告填充或消除跨境网络限制；待 CI、所有者批准部署及无 VPN 验收。回退仅撤销本变更。
+
 ## 2026-12-31 · 部署与修复：WINDOW 阶段二线上验收 / 目录浏览器 TTL（修复待部署）
 
 - 已批准部署 PR #523：Worker-only Actions 52904783477 成功，Cloudflare 版本 825f2f18-6fe2-4162-baab-e3be45dd48e6；R2 同步、清理和本次自动触发的 Pages 部署均未执行。线上 150 条原始目录前后 SHA-256 完全相同，轻量目录 HIT、匹配 ETag 304、360p 视频 SHA-256 与 sidecar 一致，Range HIT/206 字节精确一致。

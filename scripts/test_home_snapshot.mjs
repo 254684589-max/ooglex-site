@@ -77,3 +77,9 @@ test('request timeout aborts stalled fetch and leaves a visible fallback',async(
   assert.equal(app.nodes.get('bil-count').textContent,'榜单数据读取失败');
   assert.match(app.nodes.get('tape-track').textContent,/快照暂不可用/);
 });
+
+test('homepage preserves the original standard asynchronous AdSense loader',()=>{
+  const loaders=[...html.matchAll(/<script\b[^>]*\bsrc="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=[^"]+"[^>]*>/g)];
+  assert.equal(loaders.length,1);
+  assert.equal(loaders[0][0],'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9541418754131934" crossorigin="anonymous">');
+});
