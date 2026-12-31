@@ -433,6 +433,9 @@ jobs:
           fi
           exit $code
 
+      - name: Validate public sitemap SEO index policy
+        run: python scripts/validate_public_seo.py .site
+
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
