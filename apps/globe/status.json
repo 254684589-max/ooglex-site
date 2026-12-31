@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T12:58:24Z",
+  "updatedAt": "2026-12-31T13:17:21Z",
   "frequency": "daily",
   "status": "ok",
   "demo": false,
@@ -44,7 +44,7 @@
     },
     "launches": {
       "ok": true,
-      "detail": "29 条发射记录"
+      "detail": "28 条发射记录"
     }
   }
 }
