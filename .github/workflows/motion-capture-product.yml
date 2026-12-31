@@ -22,6 +22,13 @@ jobs:
         with:
           node-version: '24'
       - run: node --test scripts/test_motion_capture.mjs
+      - name: Ensure Chinese glyphs on disposable screenshot runner
+        run: |
+          if ! fc-list :lang=zh | grep -q .; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          fi
+          fc-match ':lang=zh'
       - run: node scripts/smoke_motion_capture.mjs .
       - name: Save responsive preview screenshots
         if: always()

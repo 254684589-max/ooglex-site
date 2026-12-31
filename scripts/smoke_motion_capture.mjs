@@ -62,6 +62,11 @@ try {
     const screenshot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
     fs.mkdirSync('motion-product-screenshots',{recursive:true});
     fs.writeFileSync('motion-product-screenshots/'+width+'.png',Buffer.from(screenshot.data,'base64'));
+    if(width===1280){
+      const {cssContentSize}=await call('Page.getLayoutMetrics');
+      const full=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width:cssContentSize.width,height:cssContentSize.height,scale:1}});
+      fs.writeFileSync('motion-product-screenshots/1280-full.png',Buffer.from(full.data,'base64'));
+    }
     console.log('Motion product browser PASS',JSON.stringify(report));
   }
   await evaluate("document.querySelector('a[href=\"../motion-studio/capture.html\"]').click()");
