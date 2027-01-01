@@ -1,13 +1,13 @@
 {
   "admitted_par_spreads": 0,
   "last_run": {
-    "attempted_at": "2026-12-31T20:55:16.893277+00:00",
+    "attempted_at": "2027-01-01T21:19:24.186609+00:00",
     "attempts": {
-      "2026-12-24": "unchanged",
       "2026-12-25": "schema_or_validation_error",
       "2026-12-28": "unchanged",
       "2026-12-29": "unchanged",
-      "2026-12-30": "new_report"
+      "2026-12-30": "unchanged",
+      "2026-12-31": "new_report"
     }
   },
   "publication_enabled": false,
@@ -839,6 +839,21 @@
         "report_generated_at": "2026-12-30T19:00:07-05:00",
         "report_rows": 6,
         "sha256": "81cd5d47f2e3920d2d818a13d4a3dcee9fe9153d87d6a9225b5efbe0019999b8",
+        "verified_reference_entities": 0
+      }
+    ],
+    "2026-12-31": [
+      {
+        "admitted_par_spreads": 0,
+        "candidate_issuer_count": 0,
+        "candidate_issuer_ids": [],
+        "classification_counts": {
+          "unmatched_label": 6
+        },
+        "first_retrieved_at": "2027-01-01T21:19:24.186594+00:00",
+        "report_generated_at": "2026-12-31T19:00:05-05:00",
+        "report_rows": 6,
+        "sha256": "e382cd16756b2d698969a956e396d7944df73b3f1df116b20d75a57f3339fd9c",
         "verified_reference_entities": 0
       }
     ]
