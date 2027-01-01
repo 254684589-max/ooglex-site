@@ -1,515 +1,8 @@
 {
- "count": 28,
+ "count": 27,
  "next": null,
  "previous": null,
  "results": [
-  {
-   "id": "e2523821-9760-4cb4-ad1f-7ce2e30419bd",
-   "url": "https://ll.thespacedevs.com/2.3.0/launches/e2523821-9760-4cb4-ad1f-7ce2e30419bd/",
-   "name": "Kuaizhou 11 | DEAR-6 & DEAR-11",
-   "response_mode": "detailed",
-   "slug": "kuaizhou-11-dear-6-dear-11",
-   "launch_designator": "2026-274",
-   "status": {
-    "id": 3,
-    "name": "Launch Successful",
-    "abbrev": "Success",
-    "description": "The launch vehicle successfully inserted its payload(s) into the target orbit(s)."
-   },
-   "last_updated": "2026-12-03T01:05:12Z",
-   "net": "2026-12-02T11:56:00Z",
-   "net_precision": {
-    "id": 1,
-    "name": "Minute",
-    "abbrev": "MIN",
-    "description": "The T-0 is accurate to the minute."
-   },
-   "window_end": "2026-12-02T12:33:00Z",
-   "window_start": "2026-12-02T11:48:00Z",
-   "image": {
-    "id": 2099,
-    "name": "Kuaizhou 11 liftoff (Xingyun VDES)",
-    "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/kuaizhou_11_lif_image_20240520155835.jpg",
-    "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/kuaizhou_11_lif_image_thumbnail_20240520155835.jpeg",
-    "credit": "中国航天科工",
-    "license": {
-     "id": 1,
-     "name": "Unknown",
-     "priority": 9,
-     "link": null
-    },
-    "single_use": true,
-    "variants": []
-   },
-   "infographic": null,
-   "probability": null,
-   "weather_concerns": null,
-   "failreason": "",
-   "hashtag": null,
-   "launch_service_provider": {
-    "response_mode": "normal",
-    "id": 194,
-    "url": "https://ll.thespacedevs.com/2.3.0/agencies/194/",
-    "name": "ExPace",
-    "abbrev": "EP",
-    "type": {
-     "id": 3,
-     "name": "Commercial"
-    },
-    "featured": false,
-    "country": [
-     {
-      "id": 6,
-      "name": "China",
-      "alpha_2_code": "CN",
-      "alpha_3_code": "CHN",
-      "nationality_name": "Chinese",
-      "nationality_name_composed": "Sino"
-     }
-    ],
-    "description": "ExPace is a Chinese space rocket company based in Wuhan, Hubei, China. It is a wholly owned subsidiary of missileer China Aerospace Science and Industry Corporation (CASIC), a Chinese state-owned company, and serves as its commercial rocket division. ExPace is focused on small satellite launchers to low Earth orbit.",
-    "administrator": "CEO: Zhang Di",
-    "founding_year": 2016,
-    "launchers": "",
-    "spacecraft": "",
-    "parent": null,
-    "image": null,
-    "logo": null,
-    "social_logo": {
-     "id": 57,
-     "name": "[AUTO] ExPace - social_logo",
-     "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/expace_nation_20230608044150.png",
-     "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184756.png",
-     "credit": null,
-     "license": {
-      "id": 1,
-      "name": "Unknown",
-      "priority": 9,
-      "link": null
-     },
-     "single_use": true,
-     "variants": []
-    },
-    "total_launch_count": 37,
-    "consecutive_successful_launches": 8,
-    "successful_launches": 33,
-    "failed_launches": 4,
-    "pending_launches": 0,
-    "consecutive_successful_landings": 0,
-    "successful_landings": 0,
-    "failed_landings": 0,
-    "attempted_landings": 0,
-    "successful_landings_spacecraft": 0,
-    "failed_landings_spacecraft": 0,
-    "attempted_landings_spacecraft": 0,
-    "successful_landings_payload": 0,
-    "failed_landings_payload": 0,
-    "attempted_landings_payload": 0,
-    "info_url": null,
-    "wiki_url": "https://en.wikipedia.org/wiki/ExPace",
-    "social_media_links": []
-   },
-   "rocket": {
-    "id": 9297,
-    "configuration": {
-     "response_mode": "detailed",
-     "id": 194,
-     "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/194/",
-     "name": "Kuaizhou 11",
-     "families": [
-      {
-       "response_mode": "detailed",
-       "id": 100,
-       "name": "Kuaizhou",
-       "manufacturer": [
-        {
-         "response_mode": "normal",
-         "id": 194,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/194/",
-         "name": "ExPace",
-         "abbrev": "EP",
-         "type": {
-          "id": 3,
-          "name": "Commercial"
-         },
-         "featured": false,
-         "country": [
-          {
-           "id": 6,
-           "name": "China",
-           "alpha_2_code": "CN",
-           "alpha_3_code": "CHN",
-           "nationality_name": "Chinese",
-           "nationality_name_composed": "Sino"
-          }
-         ],
-         "description": "ExPace is a Chinese space rocket company based in Wuhan, Hubei, China. It is a wholly owned subsidiary of missileer China Aerospace Science and Industry Corporation (CASIC), a Chinese state-owned company, and serves as its commercial rocket division. ExPace is focused on small satellite launchers to low Earth orbit.",
-         "administrator": "CEO: Zhang Di",
-         "founding_year": 2016,
-         "launchers": "",
-         "spacecraft": "",
-         "parent": null,
-         "image": null,
-         "logo": null,
-         "social_logo": {
-          "id": 57,
-          "name": "[AUTO] ExPace - social_logo",
-          "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/expace_nation_20230608044150.png",
-          "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184756.png",
-          "credit": null,
-          "license": {
-           "id": 1,
-           "name": "Unknown",
-           "priority": 9,
-           "link": null
-          },
-          "single_use": true,
-          "variants": []
-         },
-         "total_launch_count": 37,
-         "consecutive_successful_launches": 8,
-         "successful_launches": 33,
-         "failed_launches": 4,
-         "pending_launches": 0,
-         "consecutive_successful_landings": 0,
-         "successful_landings": 0,
-         "failed_landings": 0,
-         "attempted_landings": 0,
-         "successful_landings_spacecraft": 0,
-         "failed_landings_spacecraft": 0,
-         "attempted_landings_spacecraft": 0,
-         "successful_landings_payload": 0,
-         "failed_landings_payload": 0,
-         "attempted_landings_payload": 0,
-         "info_url": null,
-         "wiki_url": "https://en.wikipedia.org/wiki/ExPace",
-         "social_media_links": []
-        }
-       ],
-       "parent": null,
-       "description": "",
-       "active": true,
-       "maiden_flight": "2017-01-09",
-       "total_launch_count": 42,
-       "consecutive_successful_launches": 8,
-       "successful_launches": 38,
-       "failed_launches": 4,
-       "pending_launches": 0,
-       "attempted_landings": 0,
-       "successful_landings": 0,
-       "failed_landings": 0,
-       "consecutive_successful_landings": 0
-      }
-     ],
-     "full_name": "Kuaizhou 11",
-     "variant": "11",
-     "active": true,
-     "is_placeholder": false,
-     "manufacturer": {
-      "response_mode": "normal",
-      "id": 194,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/194/",
-      "name": "ExPace",
-      "abbrev": "EP",
-      "type": {
-       "id": 3,
-       "name": "Commercial"
-      },
-      "featured": false,
-      "country": [
-       {
-        "id": 6,
-        "name": "China",
-        "alpha_2_code": "CN",
-        "alpha_3_code": "CHN",
-        "nationality_name": "Chinese",
-        "nationality_name_composed": "Sino"
-       }
-      ],
-      "description": "ExPace is a Chinese space rocket company based in Wuhan, Hubei, China. It is a wholly owned subsidiary of missileer China Aerospace Science and Industry Corporation (CASIC), a Chinese state-owned company, and serves as its commercial rocket division. ExPace is focused on small satellite launchers to low Earth orbit.",
-      "administrator": "CEO: Zhang Di",
-      "founding_year": 2016,
-      "launchers": "",
-      "spacecraft": "",
-      "parent": null,
-      "image": null,
-      "logo": null,
-      "social_logo": {
-       "id": 57,
-       "name": "[AUTO] ExPace - social_logo",
-       "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/expace_nation_20230608044150.png",
-       "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184756.png",
-       "credit": null,
-       "license": {
-        "id": 1,
-        "name": "Unknown",
-        "priority": 9,
-        "link": null
-       },
-       "single_use": true,
-       "variants": []
-      },
-      "total_launch_count": 37,
-      "consecutive_successful_launches": 8,
-      "successful_launches": 33,
-      "failed_launches": 4,
-      "pending_launches": 0,
-      "consecutive_successful_landings": 0,
-      "successful_landings": 0,
-      "failed_landings": 0,
-      "attempted_landings": 0,
-      "successful_landings_spacecraft": 0,
-      "failed_landings_spacecraft": 0,
-      "attempted_landings_spacecraft": 0,
-      "successful_landings_payload": 0,
-      "failed_landings_payload": 0,
-      "attempted_landings_payload": 0,
-      "info_url": null,
-      "wiki_url": "https://en.wikipedia.org/wiki/ExPace",
-      "social_media_links": []
-     },
-     "program": [],
-     "reusable": false,
-     "image": {
-      "id": 2099,
-      "name": "Kuaizhou 11 liftoff (Xingyun VDES)",
-      "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/kuaizhou_11_lif_image_20240520155835.jpg",
-      "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/kuaizhou_11_lif_image_thumbnail_20240520155835.jpeg",
-      "credit": "中国航天科工",
-      "license": {
-       "id": 1,
-       "name": "Unknown",
-       "priority": 9,
-       "link": null
-      },
-      "single_use": true,
-      "variants": []
-     },
-     "info_url": null,
-     "wiki_url": null,
-     "description": "The Kuaizhou-11 (KZ-11), is a planned Chinese commercial launch vehicle.\r\n\r\nReportedly, the payload is about 1000 kg for low earth orbit and 700 kg for a sun-synchronous orbit.\r\n\r\nThe three stage rocket is possibly based on the DF-31 missile. It consists of three solid-fueled stages. The principal diameter is 2.2 m and the launch weight is 78 tons. the first stage features four grid rudders. The vehicle is launched from a launch truck.",
-     "alias": "",
-     "min_stage": 3,
-     "max_stage": 3,
-     "length": null,
-     "diameter": 2.2,
-     "maiden_flight": "2020-07-10",
-     "launch_cost": null,
-     "launch_mass": 78.0,
-     "leo_capacity": 1000.0,
-     "gto_capacity": null,
-     "geo_capacity": null,
-     "sso_capacity": 700.0,
-     "to_thrust": null,
-     "apogee": null,
-     "total_launch_count": 8,
-     "consecutive_successful_launches": 7,
-     "successful_launches": 7,
-     "failed_launches": 1,
-     "pending_launches": 0,
-     "attempted_landings": 0,
-     "successful_landings": 0,
-     "failed_landings": 0,
-     "consecutive_successful_landings": 0,
-     "fastest_turnaround": "P76DT9H16M"
-    },
-    "launcher_stage": [],
-    "spacecraft_stage": [],
-    "payloads": []
-   },
-   "mission": {
-    "id": 7896,
-    "name": "DEAR-6 & DEAR-11",
-    "type": "Technology",
-    "description": "2 commercial experiments hoisting spacecraft developed and operated by Chinese company AZSPACE. DEAR-11 carries an additional experiment return capsule for returning payload back to Earth.",
-    "image": null,
-    "orbit": {
-     "id": 8,
-     "name": "Low Earth Orbit",
-     "abbrev": "LEO",
-     "celestial_body": {
-      "response_mode": "list",
-      "id": 1,
-      "name": "Earth"
-     }
-    },
-    "agencies": [],
-    "info_urls": [],
-    "vid_urls": []
-   },
-   "pad": {
-    "id": 21,
-    "url": "https://ll.thespacedevs.com/2.3.0/pads/21/",
-    "active": true,
-    "agencies": [],
-    "name": "Launch Area 95A",
-    "image": {
-     "id": 1329,
-     "name": "Ceres-1 liftoff from LA-95A (Jilin-1 High Resolution 03D-08, 51 to 54)",
-     "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ceres-1252025_image_20230703100031.jpeg",
-     "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192423.jpeg",
-     "credit": "Galactic Energy",
-     "license": {
-      "id": 1,
-      "name": "Unknown",
-      "priority": 9,
-      "link": null
-     },
-     "single_use": false,
-     "variants": []
-    },
-    "description": "",
-    "info_url": null,
-    "wiki_url": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center",
-    "map_url": "https://www.google.com/maps?q=40.969117,100.343333",
-    "latitude": 40.969117,
-    "longitude": 100.343333,
-    "country": {
-     "id": 6,
-     "name": "China",
-     "alpha_2_code": "CN",
-     "alpha_3_code": "CHN",
-     "nationality_name": "Chinese",
-     "nationality_name_composed": "Sino"
-    },
-    "map_image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/map_images/pad_21_20200803143253.jpg",
-    "total_launch_count": 71,
-    "orbital_launch_attempt_count": 71,
-    "fastest_turnaround": "P2DT1H47M",
-    "location": {
-     "response_mode": "normal",
-     "id": 17,
-     "url": "https://ll.thespacedevs.com/2.3.0/locations/17/",
-     "name": "Jiuquan Satellite Launch Center, People's Republic of China",
-     "celestial_body": {
-      "response_mode": "normal",
-      "id": 1,
-      "name": "Earth",
-      "type": {
-       "id": 1,
-       "name": "Planet"
-      },
-      "diameter": 12742000.0,
-      "mass": 5.972168e+24,
-      "gravity": 9.80655,
-      "length_of_day": "1 00:00:00",
-      "atmosphere": true,
-      "image": {
-       "id": 2040,
-       "name": "Earth (Apollo 17)",
-       "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/earth_2528apol_image_20240402194304.jpeg",
-       "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/earth_2528apol_image_thumbnail_20240402194305.jpeg",
-       "credit": "NASA",
-       "license": {
-        "id": 4,
-        "name": "NASA Image and Media Guidelines",
-        "priority": 0,
-        "link": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
-       },
-       "single_use": true,
-       "variants": []
-      },
-      "description": "Earth is the third planet from the Sun and the only astronomical object known to harbor life.",
-      "wiki_url": "https://en.wikipedia.org/wiki/Earth",
-      "total_attempted_launches": 7711,
-      "successful_launches": 7153,
-      "failed_launches": 558,
-      "total_attempted_landings": 1407,
-      "successful_landings": 1357,
-      "failed_landings": 50
-     },
-     "active": true,
-     "country": {
-      "id": 6,
-      "name": "China",
-      "alpha_2_code": "CN",
-      "alpha_3_code": "CHN",
-      "nationality_name": "Chinese",
-      "nationality_name_composed": "Sino"
-     },
-     "description": "Jiuquan Satellite Launch Center is a Chinese spaceport located between the Ejin, Alxa, Inner Mongolia and Hangtian Town, Jinta County, Jiuquan, Gansu Province. It is part of the Dongfeng Aerospace City (Base 10).",
-     "image": {
-      "id": 1374,
-      "name": "Long March 2F/G liftoff (Shenzhou 16)",
-      "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long2520march_image_20240101085213.jpeg",
-      "thumbnail_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305192548.jpeg",
-      "credit": "CMS",
-      "license": {
-       "id": 1,
-       "name": "Unknown",
-       "priority": 9,
-       "link": null
-      },
-      "single_use": false,
-      "variants": []
-     },
-     "map_image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/map_images/location_17_20200803142429.jpg",
-     "longitude": 100.291111,
-     "latitude": 40.958056,
-     "timezone_name": "Asia/Shanghai",
-     "total_launch_count": 308,
-     "total_landing_count": 3
-    }
-   },
-   "webcast_live": false,
-   "program": [],
-   "orbital_launch_attempt_count": 7456,
-   "location_launch_attempt_count": 305,
-   "pad_launch_attempt_count": 70,
-   "agency_launch_attempt_count": 36,
-   "orbital_launch_attempt_count_year": 283,
-   "location_launch_attempt_count_year": 32,
-   "pad_launch_attempt_count_year": 6,
-   "agency_launch_attempt_count_year": 4,
-   "flightclub_url": null,
-   "updates": [
-    {
-     "id": 16922,
-     "profile_image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/profile_images/cosmic2520penguin_profile_20210817212020.png",
-     "comment": "Launch success.",
-     "info_url": "https://m.weibo.cn/detail/5371785763619331",
-     "created_by": "Cosmic_Penguin",
-     "created_on": "2026-12-02T15:19:00Z"
-    },
-    {
-     "id": 16891,
-     "profile_image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/profile_images/cosmic2520penguin_profile_20210817212020.png",
-     "comment": "NET December 2 per new NOTAMs.",
-     "info_url": "https://forum.nasaspaceflight.com/index.php?topic=57867.msg2845187#msg2845187",
-     "created_by": "Cosmic_Penguin",
-     "created_on": "2026-11-27T05:58:00Z"
-    },
-    {
-     "id": 16858,
-     "profile_image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/profile_images/cosmic2520penguin_profile_20210817212020.png",
-     "comment": "Rescheduled for NET December 1 per new NOTAMs, TBC.",
-     "info_url": "https://forum.nasaspaceflight.com/index.php?topic=57867.msg2844385#msg2844385",
-     "created_by": "Cosmic_Penguin",
-     "created_on": "2026-11-24T10:47:00Z"
-    },
-    {
-     "id": 16751,
-     "profile_image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/profile_images/cosmic2520penguin_profile_20210817212020.png",
-     "comment": "Delayed to November TBD with cancellation of NOTAMs.",
-     "info_url": "https://forum.nasaspaceflight.com/index.php?topic=60516.msg2840513#msg2840513",
-     "created_by": "Cosmic_Penguin",
-     "created_on": "2026-11-12T15:54:00Z"
-    },
-    {
-     "id": 16726,
-     "profile_image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/profile_images/cosmic2520penguin_profile_20210817212020.png",
-     "comment": "Added launch per NOTAMs; Payload and launch vehicle identities extremely uncertain; possible launch with AZSPACE DEAR series experiments-hoisting spacecraft.",
-     "info_url": "https://forum.nasaspaceflight.com/index.php?topic=57867.msg2839716#msg2839716",
-     "created_by": "Cosmic_Penguin",
-     "created_on": "2026-11-09T16:25:00Z"
-    }
-   ],
-   "info_urls": [],
-   "vid_urls": [],
-   "timeline": [],
-   "pad_turnaround": "P25DT12H19M",
-   "mission_patches": []
-  },
   {
    "id": "a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef",
    "url": "https://ll.thespacedevs.com/2.3.0/launches/a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef/",
@@ -1198,7 +691,7 @@
   },
   {
    "id": "8bf5f61e-a7e1-41e6-aede-7b87e4beebab",
-   "url": "https://ll.thespacedevs.com/2.3.0/launches/8bf5f61e-a7e1-41e6-aede-7b87e4beebab/?format=json",
+   "url": "https://ll.thespacedevs.com/2.3.0/launches/8bf5f61e-a7e1-41e6-aede-7b87e4beebab/",
    "name": "Falcon 9 Block 5 | CHORUS",
    "response_mode": "detailed",
    "slug": "falcon-9-block-5-chorus",
@@ -1242,7 +735,7 @@
    "launch_service_provider": {
     "response_mode": "normal",
     "id": 121,
-    "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+    "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
     "name": "SpaceX",
     "abbrev": "SpX",
     "type": {
@@ -1315,7 +808,7 @@
     "consecutive_successful_launches": 245,
     "successful_launches": 745,
     "failed_launches": 15,
-    "pending_launches": 136,
+    "pending_launches": 137,
     "consecutive_successful_landings": 14,
     "successful_landings": 704,
     "failed_landings": 30,
@@ -1418,7 +911,7 @@
     "configuration": {
      "response_mode": "detailed",
      "id": 164,
-     "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/164/?format=json",
+     "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/164/",
      "name": "Falcon 9",
      "families": [
       {
@@ -1429,7 +922,7 @@
         {
          "response_mode": "normal",
          "id": 121,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
          "name": "SpaceX",
          "abbrev": "SpX",
          "type": {
@@ -1502,7 +995,7 @@
          "consecutive_successful_launches": 245,
          "successful_launches": 745,
          "failed_launches": 15,
-         "pending_launches": 136,
+         "pending_launches": 137,
          "consecutive_successful_landings": 14,
          "successful_landings": 704,
          "failed_landings": 30,
@@ -1609,7 +1102,7 @@
        "consecutive_successful_launches": 365,
        "successful_launches": 728,
        "failed_launches": 7,
-       "pending_launches": 133,
+       "pending_launches": 132,
        "attempted_landings": 709,
        "successful_landings": 691,
        "failed_landings": 19,
@@ -1623,7 +1116,7 @@
         {
          "response_mode": "normal",
          "id": 121,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
          "name": "SpaceX",
          "abbrev": "SpX",
          "type": {
@@ -1696,7 +1189,7 @@
          "consecutive_successful_launches": 245,
          "successful_launches": 745,
          "failed_launches": 15,
-         "pending_launches": 136,
+         "pending_launches": 137,
          "consecutive_successful_landings": 14,
          "successful_landings": 704,
          "failed_landings": 30,
@@ -1803,7 +1296,7 @@
          {
           "response_mode": "normal",
           "id": 121,
-          "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+          "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
           "name": "SpaceX",
           "abbrev": "SpX",
           "type": {
@@ -1883,7 +1376,7 @@
        "consecutive_successful_launches": 361,
        "successful_launches": 712,
        "failed_launches": 4,
-       "pending_launches": 121,
+       "pending_launches": 120,
        "attempted_landings": 680,
        "successful_landings": 666,
        "failed_landings": 15,
@@ -1897,7 +1390,7 @@
      "manufacturer": {
       "response_mode": "normal",
       "id": 121,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+      "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
       "name": "SpaceX",
       "abbrev": "SpX",
       "type": {
@@ -1970,7 +1463,7 @@
       "consecutive_successful_launches": 245,
       "successful_launches": 745,
       "failed_launches": 15,
-      "pending_launches": 136,
+      "pending_launches": 137,
       "consecutive_successful_landings": 14,
       "successful_landings": 704,
       "failed_landings": 30,
@@ -2072,7 +1565,7 @@
       {
        "response_mode": "normal",
        "id": 5,
-       "url": "https://ll.thespacedevs.com/2.3.0/programs/5/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/programs/5/",
        "name": "Commercial Crew Program",
        "image": {
         "id": 1869,
@@ -2096,7 +1589,7 @@
         {
          "response_mode": "list",
          "id": 80,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/80/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/80/",
          "name": "Boeing",
          "abbrev": "BA",
          "type": {
@@ -2107,7 +1600,7 @@
         {
          "response_mode": "list",
          "id": 44,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/",
          "name": "National Aeronautics and Space Administration",
          "abbrev": "NASA",
          "type": {
@@ -2118,7 +1611,7 @@
         {
          "response_mode": "list",
          "id": 121,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
          "name": "SpaceX",
          "abbrev": "SpX",
          "type": {
@@ -2138,7 +1631,7 @@
       {
        "response_mode": "normal",
        "id": 11,
-       "url": "https://ll.thespacedevs.com/2.3.0/programs/11/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/programs/11/",
        "name": "Commercial Resupply Services",
        "image": {
         "id": 1878,
@@ -2162,7 +1655,7 @@
         {
          "response_mode": "list",
          "id": 44,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/",
          "name": "National Aeronautics and Space Administration",
          "abbrev": "NASA",
          "type": {
@@ -2173,7 +1666,7 @@
         {
          "response_mode": "list",
          "id": 257,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/257/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/257/",
          "name": "Northrop Grumman Space Systems",
          "abbrev": "NGSS",
          "type": {
@@ -2184,7 +1677,7 @@
         {
          "response_mode": "list",
          "id": 1020,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/1020/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/1020/",
          "name": "Sierra Nevada Corporation",
          "abbrev": "SNC",
          "type": {
@@ -2195,7 +1688,7 @@
         {
          "response_mode": "list",
          "id": 121,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
          "name": "SpaceX",
          "abbrev": "SpX",
          "type": {
@@ -2250,7 +1743,7 @@
      "consecutive_successful_launches": 361,
      "successful_launches": 658,
      "failed_launches": 1,
-     "pending_launches": 120,
+     "pending_launches": 121,
      "attempted_landings": 649,
      "successful_landings": 644,
      "failed_landings": 5,
@@ -2266,7 +1759,7 @@
       "launcher": {
        "response_mode": "normal",
        "id": 190,
-       "url": "https://ll.thespacedevs.com/2.3.0/launchers/190/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/launchers/190/",
        "flight_proven": true,
        "serial_number": "B1090",
        "is_placeholder": false,
@@ -2301,7 +1794,7 @@
       "turn_around_time": "P110DT11H42M46S",
       "landing": {
        "id": 1987,
-       "url": "https://ll.thespacedevs.com/2.3.0/landings/1987/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/landings/1987/",
        "attempt": true,
        "success": true,
        "description": "The Falcon 9 first stage B1090 has landed back at the launch site after its 15th flight.",
@@ -2315,7 +1808,7 @@
         "location": {
          "response_mode": "normal",
          "id": 12,
-         "url": "https://ll.thespacedevs.com/2.3.0/locations/12/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/locations/12/",
          "name": "Cape Canaveral SFS, FL, USA",
          "active": true,
          "country": {
@@ -2410,7 +1903,7 @@
       },
       "previous_flight": {
        "id": "be8b4b0d-1989-48a5-a96d-e8e4d59ed8b3",
-       "url": "https://ll.thespacedevs.com/2.3.0/launches/be8b4b0d-1989-48a5-a96d-e8e4d59ed8b3/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/launches/be8b4b0d-1989-48a5-a96d-e8e4d59ed8b3/",
        "name": "Falcon 9 Block 5 | Globalstar 2-R Mission 1 (x 8)"
       }
      }
@@ -2440,13 +1933,13 @@
    },
    "pad": {
     "id": 80,
-    "url": "https://ll.thespacedevs.com/2.3.0/pads/80/?format=json",
+    "url": "https://ll.thespacedevs.com/2.3.0/pads/80/",
     "active": true,
     "agencies": [
      {
       "response_mode": "normal",
       "id": 121,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+      "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
       "name": "SpaceX",
       "abbrev": "SpX",
       "type": {
@@ -2554,7 +2047,7 @@
     "location": {
      "response_mode": "normal",
      "id": 12,
-     "url": "https://ll.thespacedevs.com/2.3.0/locations/12/?format=json",
+     "url": "https://ll.thespacedevs.com/2.3.0/locations/12/",
      "name": "Cape Canaveral SFS, FL, USA",
      "celestial_body": {
       "response_mode": "normal",
@@ -3204,7 +2697,7 @@
     "consecutive_successful_launches": 245,
     "successful_launches": 745,
     "failed_launches": 15,
-    "pending_launches": 136,
+    "pending_launches": 137,
     "consecutive_successful_landings": 14,
     "successful_landings": 704,
     "failed_landings": 30,
@@ -3391,7 +2884,7 @@
          "consecutive_successful_launches": 245,
          "successful_launches": 745,
          "failed_launches": 15,
-         "pending_launches": 136,
+         "pending_launches": 137,
          "consecutive_successful_landings": 14,
          "successful_landings": 704,
          "failed_landings": 30,
@@ -3498,7 +2991,7 @@
        "consecutive_successful_launches": 365,
        "successful_launches": 728,
        "failed_launches": 7,
-       "pending_launches": 133,
+       "pending_launches": 132,
        "attempted_landings": 709,
        "successful_landings": 691,
        "failed_landings": 19,
@@ -3585,7 +3078,7 @@
          "consecutive_successful_launches": 245,
          "successful_launches": 745,
          "failed_launches": 15,
-         "pending_launches": 136,
+         "pending_launches": 137,
          "consecutive_successful_landings": 14,
          "successful_landings": 704,
          "failed_landings": 30,
@@ -3772,7 +3265,7 @@
        "consecutive_successful_launches": 361,
        "successful_launches": 712,
        "failed_launches": 4,
-       "pending_launches": 121,
+       "pending_launches": 120,
        "attempted_landings": 680,
        "successful_landings": 666,
        "failed_landings": 15,
@@ -3859,7 +3352,7 @@
       "consecutive_successful_launches": 245,
       "successful_launches": 745,
       "failed_launches": 15,
-      "pending_launches": 136,
+      "pending_launches": 137,
       "consecutive_successful_landings": 14,
       "successful_landings": 704,
       "failed_landings": 30,
@@ -4139,7 +3632,7 @@
      "consecutive_successful_launches": 361,
      "successful_launches": 658,
      "failed_launches": 1,
-     "pending_launches": 120,
+     "pending_launches": 121,
      "attempted_landings": 649,
      "successful_landings": 644,
      "failed_landings": 5,
@@ -4832,7 +4325,7 @@
   },
   {
    "id": "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c",
-   "url": "https://ll.thespacedevs.com/2.3.0/launches/b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c/?format=json",
+   "url": "https://ll.thespacedevs.com/2.3.0/launches/b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c/",
    "name": "Falcon 9 Block 5 | OneWeb 21",
    "response_mode": "detailed",
    "slug": "falcon-9-block-5-oneweb-21",
@@ -4876,7 +4369,7 @@
    "launch_service_provider": {
     "response_mode": "normal",
     "id": 121,
-    "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+    "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
     "name": "SpaceX",
     "abbrev": "SpX",
     "type": {
@@ -4949,7 +4442,7 @@
     "consecutive_successful_launches": 245,
     "successful_launches": 745,
     "failed_launches": 15,
-    "pending_launches": 136,
+    "pending_launches": 137,
     "consecutive_successful_landings": 14,
     "successful_landings": 704,
     "failed_landings": 30,
@@ -5052,7 +4545,7 @@
     "configuration": {
      "response_mode": "detailed",
      "id": 164,
-     "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/164/?format=json",
+     "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/164/",
      "name": "Falcon 9",
      "families": [
       {
@@ -5063,7 +4556,7 @@
         {
          "response_mode": "normal",
          "id": 121,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
          "name": "SpaceX",
          "abbrev": "SpX",
          "type": {
@@ -5136,7 +4629,7 @@
          "consecutive_successful_launches": 245,
          "successful_launches": 745,
          "failed_launches": 15,
-         "pending_launches": 136,
+         "pending_launches": 137,
          "consecutive_successful_landings": 14,
          "successful_landings": 704,
          "failed_landings": 30,
@@ -5243,7 +4736,7 @@
        "consecutive_successful_launches": 365,
        "successful_launches": 728,
        "failed_launches": 7,
-       "pending_launches": 133,
+       "pending_launches": 132,
        "attempted_landings": 709,
        "successful_landings": 691,
        "failed_landings": 19,
@@ -5257,7 +4750,7 @@
         {
          "response_mode": "normal",
          "id": 121,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
          "name": "SpaceX",
          "abbrev": "SpX",
          "type": {
@@ -5330,7 +4823,7 @@
          "consecutive_successful_launches": 245,
          "successful_launches": 745,
          "failed_launches": 15,
-         "pending_launches": 136,
+         "pending_launches": 137,
          "consecutive_successful_landings": 14,
          "successful_landings": 704,
          "failed_landings": 30,
@@ -5437,7 +4930,7 @@
          {
           "response_mode": "normal",
           "id": 121,
-          "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+          "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
           "name": "SpaceX",
           "abbrev": "SpX",
           "type": {
@@ -5517,7 +5010,7 @@
        "consecutive_successful_launches": 361,
        "successful_launches": 712,
        "failed_launches": 4,
-       "pending_launches": 121,
+       "pending_launches": 120,
        "attempted_landings": 680,
        "successful_landings": 666,
        "failed_landings": 15,
@@ -5531,7 +5024,7 @@
      "manufacturer": {
       "response_mode": "normal",
       "id": 121,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+      "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
       "name": "SpaceX",
       "abbrev": "SpX",
       "type": {
@@ -5604,7 +5097,7 @@
       "consecutive_successful_launches": 245,
       "successful_launches": 745,
       "failed_launches": 15,
-      "pending_launches": 136,
+      "pending_launches": 137,
       "consecutive_successful_landings": 14,
       "successful_landings": 704,
       "failed_landings": 30,
@@ -5706,7 +5199,7 @@
       {
        "response_mode": "normal",
        "id": 5,
-       "url": "https://ll.thespacedevs.com/2.3.0/programs/5/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/programs/5/",
        "name": "Commercial Crew Program",
        "image": {
         "id": 1869,
@@ -5730,7 +5223,7 @@
         {
          "response_mode": "list",
          "id": 80,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/80/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/80/",
          "name": "Boeing",
          "abbrev": "BA",
          "type": {
@@ -5741,7 +5234,7 @@
         {
          "response_mode": "list",
          "id": 44,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/",
          "name": "National Aeronautics and Space Administration",
          "abbrev": "NASA",
          "type": {
@@ -5752,7 +5245,7 @@
         {
          "response_mode": "list",
          "id": 121,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
          "name": "SpaceX",
          "abbrev": "SpX",
          "type": {
@@ -5772,7 +5265,7 @@
       {
        "response_mode": "normal",
        "id": 11,
-       "url": "https://ll.thespacedevs.com/2.3.0/programs/11/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/programs/11/",
        "name": "Commercial Resupply Services",
        "image": {
         "id": 1878,
@@ -5796,7 +5289,7 @@
         {
          "response_mode": "list",
          "id": 44,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/",
          "name": "National Aeronautics and Space Administration",
          "abbrev": "NASA",
          "type": {
@@ -5807,7 +5300,7 @@
         {
          "response_mode": "list",
          "id": 257,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/257/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/257/",
          "name": "Northrop Grumman Space Systems",
          "abbrev": "NGSS",
          "type": {
@@ -5818,7 +5311,7 @@
         {
          "response_mode": "list",
          "id": 1020,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/1020/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/1020/",
          "name": "Sierra Nevada Corporation",
          "abbrev": "SNC",
          "type": {
@@ -5829,7 +5322,7 @@
         {
          "response_mode": "list",
          "id": 121,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
          "name": "SpaceX",
          "abbrev": "SpX",
          "type": {
@@ -5884,7 +5377,7 @@
      "consecutive_successful_launches": 361,
      "successful_launches": 658,
      "failed_launches": 1,
-     "pending_launches": 120,
+     "pending_launches": 121,
      "attempted_landings": 649,
      "successful_landings": 644,
      "failed_landings": 5,
@@ -5900,7 +5393,7 @@
       "launcher": {
        "response_mode": "normal",
        "id": 196,
-       "url": "https://ll.thespacedevs.com/2.3.0/launchers/196/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/launchers/196/",
        "flight_proven": true,
        "serial_number": "B1095",
        "is_placeholder": false,
@@ -5935,7 +5428,7 @@
       "turn_around_time": "P30DT15H1M18S",
       "landing": {
        "id": 1989,
-       "url": "https://ll.thespacedevs.com/2.3.0/landings/1989/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/landings/1989/",
        "attempt": true,
        "success": true,
        "description": "The Falcon 9 first stage B1095 has landed on Landing Zone 4 after its 9th flight.",
@@ -5949,7 +5442,7 @@
         "location": {
          "response_mode": "normal",
          "id": 11,
-         "url": "https://ll.thespacedevs.com/2.3.0/locations/11/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/locations/11/",
          "name": "Vandenberg SFB, CA, USA",
          "active": true,
          "country": {
@@ -6044,7 +5537,7 @@
       },
       "previous_flight": {
        "id": "54d471e8-695c-4fa7-a3cf-dbd8b389e8ae",
-       "url": "https://ll.thespacedevs.com/2.3.0/launches/54d471e8-695c-4fa7-a3cf-dbd8b389e8ae/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/launches/54d471e8-695c-4fa7-a3cf-dbd8b389e8ae/",
        "name": "Falcon 9 Block 5 | USSF-432"
       }
      }
@@ -6072,7 +5565,7 @@
      {
       "response_mode": "normal",
       "id": 1081,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/1081/?format=json",
+      "url": "https://ll.thespacedevs.com/2.3.0/agencies/1081/",
       "name": "Eutelsat OneWeb",
       "abbrev": "OneWeb",
       "type": {
@@ -6152,7 +5645,7 @@
    },
    "pad": {
     "id": 16,
-    "url": "https://ll.thespacedevs.com/2.3.0/pads/16/?format=json",
+    "url": "https://ll.thespacedevs.com/2.3.0/pads/16/",
     "active": true,
     "agencies": [],
     "name": "Space Launch Complex 4E",
@@ -6192,7 +5685,7 @@
     "location": {
      "response_mode": "normal",
      "id": 11,
-     "url": "https://ll.thespacedevs.com/2.3.0/locations/11/?format=json",
+     "url": "https://ll.thespacedevs.com/2.3.0/locations/11/",
      "name": "Vandenberg SFB, CA, USA",
      "celestial_body": {
       "response_mode": "normal",
@@ -6269,7 +5762,7 @@
     {
      "response_mode": "normal",
      "id": 26,
-     "url": "https://ll.thespacedevs.com/2.3.0/programs/26/?format=json",
+     "url": "https://ll.thespacedevs.com/2.3.0/programs/26/",
      "name": "OneWeb",
      "image": {
       "id": 1867,
@@ -6293,7 +5786,7 @@
       {
        "response_mode": "list",
        "id": 1081,
-       "url": "https://ll.thespacedevs.com/2.3.0/agencies/1081/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/agencies/1081/",
        "name": "Eutelsat OneWeb",
        "abbrev": "OneWeb",
        "type": {
@@ -9118,7 +8611,7 @@
     "consecutive_successful_launches": 245,
     "successful_launches": 745,
     "failed_launches": 15,
-    "pending_launches": 136,
+    "pending_launches": 137,
     "consecutive_successful_landings": 14,
     "successful_landings": 704,
     "failed_landings": 30,
@@ -9305,7 +8798,7 @@
          "consecutive_successful_launches": 245,
          "successful_launches": 745,
          "failed_launches": 15,
-         "pending_launches": 136,
+         "pending_launches": 137,
          "consecutive_successful_landings": 14,
          "successful_landings": 704,
          "failed_landings": 30,
@@ -9412,7 +8905,7 @@
        "consecutive_successful_launches": 365,
        "successful_launches": 728,
        "failed_launches": 7,
-       "pending_launches": 133,
+       "pending_launches": 132,
        "attempted_landings": 709,
        "successful_landings": 691,
        "failed_landings": 19,
@@ -9499,7 +8992,7 @@
          "consecutive_successful_launches": 245,
          "successful_launches": 745,
          "failed_launches": 15,
-         "pending_launches": 136,
+         "pending_launches": 137,
          "consecutive_successful_landings": 14,
          "successful_landings": 704,
          "failed_landings": 30,
@@ -9686,7 +9179,7 @@
        "consecutive_successful_launches": 361,
        "successful_launches": 712,
        "failed_launches": 4,
-       "pending_launches": 121,
+       "pending_launches": 120,
        "attempted_landings": 680,
        "successful_landings": 666,
        "failed_landings": 15,
@@ -9773,7 +9266,7 @@
       "consecutive_successful_launches": 245,
       "successful_launches": 745,
       "failed_launches": 15,
-      "pending_launches": 136,
+      "pending_launches": 137,
       "consecutive_successful_landings": 14,
       "successful_landings": 704,
       "failed_landings": 30,
@@ -10053,7 +9546,7 @@
      "consecutive_successful_launches": 361,
      "successful_launches": 658,
      "failed_launches": 1,
-     "pending_launches": 120,
+     "pending_launches": 121,
      "attempted_landings": 649,
      "successful_landings": 644,
      "failed_landings": 5,
@@ -10907,7 +10400,7 @@
     "consecutive_successful_launches": 245,
     "successful_launches": 745,
     "failed_launches": 15,
-    "pending_launches": 136,
+    "pending_launches": 137,
     "consecutive_successful_landings": 14,
     "successful_landings": 704,
     "failed_landings": 30,
@@ -11094,7 +10587,7 @@
          "consecutive_successful_launches": 245,
          "successful_launches": 745,
          "failed_launches": 15,
-         "pending_launches": 136,
+         "pending_launches": 137,
          "consecutive_successful_landings": 14,
          "successful_landings": 704,
          "failed_landings": 30,
@@ -11201,7 +10694,7 @@
        "consecutive_successful_launches": 365,
        "successful_launches": 728,
        "failed_launches": 7,
-       "pending_launches": 133,
+       "pending_launches": 132,
        "attempted_landings": 709,
        "successful_landings": 691,
        "failed_landings": 19,
@@ -11288,7 +10781,7 @@
          "consecutive_successful_launches": 245,
          "successful_launches": 745,
          "failed_launches": 15,
-         "pending_launches": 136,
+         "pending_launches": 137,
          "consecutive_successful_landings": 14,
          "successful_landings": 704,
          "failed_landings": 30,
@@ -11475,7 +10968,7 @@
        "consecutive_successful_launches": 361,
        "successful_launches": 712,
        "failed_launches": 4,
-       "pending_launches": 121,
+       "pending_launches": 120,
        "attempted_landings": 680,
        "successful_landings": 666,
        "failed_landings": 15,
@@ -11562,7 +11055,7 @@
       "consecutive_successful_launches": 245,
       "successful_launches": 745,
       "failed_launches": 15,
-      "pending_launches": 136,
+      "pending_launches": 137,
       "consecutive_successful_landings": 14,
       "successful_landings": 704,
       "failed_landings": 30,
@@ -11842,7 +11335,7 @@
      "consecutive_successful_launches": 361,
      "successful_launches": 658,
      "failed_launches": 1,
-     "pending_launches": 120,
+     "pending_launches": 121,
      "attempted_landings": 649,
      "successful_landings": 644,
      "failed_landings": 5,
@@ -15196,7 +14689,7 @@
   },
   {
    "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
-   "url": "https://ll.thespacedevs.com/2.3.0/launches/05ffd064-8ad7-417e-a36c-905f046c602f/?format=json",
+   "url": "https://ll.thespacedevs.com/2.3.0/launches/05ffd064-8ad7-417e-a36c-905f046c602f/",
    "name": "Falcon 9 Block 5 | USSF-491",
    "response_mode": "detailed",
    "slug": "falcon-9-block-5-ussf-491",
@@ -15240,7 +14733,7 @@
    "launch_service_provider": {
     "response_mode": "normal",
     "id": 121,
-    "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+    "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
     "name": "SpaceX",
     "abbrev": "SpX",
     "type": {
@@ -15313,7 +14806,7 @@
     "consecutive_successful_launches": 245,
     "successful_launches": 745,
     "failed_launches": 15,
-    "pending_launches": 136,
+    "pending_launches": 137,
     "consecutive_successful_landings": 14,
     "successful_landings": 704,
     "failed_landings": 30,
@@ -15416,7 +14909,7 @@
     "configuration": {
      "response_mode": "detailed",
      "id": 164,
-     "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/164/?format=json",
+     "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/164/",
      "name": "Falcon 9",
      "families": [
       {
@@ -15427,7 +14920,7 @@
         {
          "response_mode": "normal",
          "id": 121,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
          "name": "SpaceX",
          "abbrev": "SpX",
          "type": {
@@ -15500,7 +14993,7 @@
          "consecutive_successful_launches": 245,
          "successful_launches": 745,
          "failed_launches": 15,
-         "pending_launches": 136,
+         "pending_launches": 137,
          "consecutive_successful_landings": 14,
          "successful_landings": 704,
          "failed_landings": 30,
@@ -15607,7 +15100,7 @@
        "consecutive_successful_launches": 365,
        "successful_launches": 728,
        "failed_launches": 7,
-       "pending_launches": 133,
+       "pending_launches": 132,
        "attempted_landings": 709,
        "successful_landings": 691,
        "failed_landings": 19,
@@ -15621,7 +15114,7 @@
         {
          "response_mode": "normal",
          "id": 121,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
          "name": "SpaceX",
          "abbrev": "SpX",
          "type": {
@@ -15694,7 +15187,7 @@
          "consecutive_successful_launches": 245,
          "successful_launches": 745,
          "failed_launches": 15,
-         "pending_launches": 136,
+         "pending_launches": 137,
          "consecutive_successful_landings": 14,
          "successful_landings": 704,
          "failed_landings": 30,
@@ -15801,7 +15294,7 @@
          {
           "response_mode": "normal",
           "id": 121,
-          "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+          "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
           "name": "SpaceX",
           "abbrev": "SpX",
           "type": {
@@ -15881,7 +15374,7 @@
        "consecutive_successful_launches": 361,
        "successful_launches": 712,
        "failed_launches": 4,
-       "pending_launches": 121,
+       "pending_launches": 120,
        "attempted_landings": 680,
        "successful_landings": 666,
        "failed_landings": 15,
@@ -15895,7 +15388,7 @@
      "manufacturer": {
       "response_mode": "normal",
       "id": 121,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+      "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
       "name": "SpaceX",
       "abbrev": "SpX",
       "type": {
@@ -15968,7 +15461,7 @@
       "consecutive_successful_launches": 245,
       "successful_launches": 745,
       "failed_launches": 15,
-      "pending_launches": 136,
+      "pending_launches": 137,
       "consecutive_successful_landings": 14,
       "successful_landings": 704,
       "failed_landings": 30,
@@ -16070,7 +15563,7 @@
       {
        "response_mode": "normal",
        "id": 5,
-       "url": "https://ll.thespacedevs.com/2.3.0/programs/5/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/programs/5/",
        "name": "Commercial Crew Program",
        "image": {
         "id": 1869,
@@ -16094,7 +15587,7 @@
         {
          "response_mode": "list",
          "id": 80,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/80/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/80/",
          "name": "Boeing",
          "abbrev": "BA",
          "type": {
@@ -16105,7 +15598,7 @@
         {
          "response_mode": "list",
          "id": 44,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/",
          "name": "National Aeronautics and Space Administration",
          "abbrev": "NASA",
          "type": {
@@ -16116,7 +15609,7 @@
         {
          "response_mode": "list",
          "id": 121,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
          "name": "SpaceX",
          "abbrev": "SpX",
          "type": {
@@ -16136,7 +15629,7 @@
       {
        "response_mode": "normal",
        "id": 11,
-       "url": "https://ll.thespacedevs.com/2.3.0/programs/11/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/programs/11/",
        "name": "Commercial Resupply Services",
        "image": {
         "id": 1878,
@@ -16160,7 +15653,7 @@
         {
          "response_mode": "list",
          "id": 44,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/",
          "name": "National Aeronautics and Space Administration",
          "abbrev": "NASA",
          "type": {
@@ -16171,7 +15664,7 @@
         {
          "response_mode": "list",
          "id": 257,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/257/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/257/",
          "name": "Northrop Grumman Space Systems",
          "abbrev": "NGSS",
          "type": {
@@ -16182,7 +15675,7 @@
         {
          "response_mode": "list",
          "id": 1020,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/1020/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/1020/",
          "name": "Sierra Nevada Corporation",
          "abbrev": "SNC",
          "type": {
@@ -16193,7 +15686,7 @@
         {
          "response_mode": "list",
          "id": 121,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
          "name": "SpaceX",
          "abbrev": "SpX",
          "type": {
@@ -16248,7 +15741,7 @@
      "consecutive_successful_launches": 361,
      "successful_launches": 658,
      "failed_launches": 1,
-     "pending_launches": 120,
+     "pending_launches": 121,
      "attempted_landings": 649,
      "successful_landings": 644,
      "failed_landings": 5,
@@ -16264,7 +15757,7 @@
       "launcher": {
        "response_mode": "normal",
        "id": 193,
-       "url": "https://ll.thespacedevs.com/2.3.0/launchers/193/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/launchers/193/",
        "flight_proven": true,
        "serial_number": "B1093",
        "is_placeholder": false,
@@ -16299,7 +15792,7 @@
       "turn_around_time": "P47DT2H14M42S",
       "landing": {
        "id": 1992,
-       "url": "https://ll.thespacedevs.com/2.3.0/landings/1992/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/landings/1992/",
        "attempt": true,
        "success": true,
        "description": "The Falcon 9 first stage B1093 has landed on ASDS OCISLY after its 19th flight.",
@@ -16372,7 +15865,7 @@
       },
       "previous_flight": {
        "id": "57ce0a39-d035-4f16-a418-bd6108f78199",
-       "url": "https://ll.thespacedevs.com/2.3.0/launches/57ce0a39-d035-4f16-a418-bd6108f78199/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/launches/57ce0a39-d035-4f16-a418-bd6108f78199/",
        "name": "Falcon 9 Block 5 | Starlink Group 15-18"
       }
      }
@@ -16400,7 +15893,7 @@
      {
       "response_mode": "normal",
       "id": 1041,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/1041/?format=json",
+      "url": "https://ll.thespacedevs.com/2.3.0/agencies/1041/",
       "name": "United States Space Force",
       "abbrev": "USSF",
       "type": {
@@ -16480,7 +15973,7 @@
    },
    "pad": {
     "id": 16,
-    "url": "https://ll.thespacedevs.com/2.3.0/pads/16/?format=json",
+    "url": "https://ll.thespacedevs.com/2.3.0/pads/16/",
     "active": true,
     "agencies": [],
     "name": "Space Launch Complex 4E",
@@ -16520,7 +16013,7 @@
     "location": {
      "response_mode": "normal",
      "id": 11,
-     "url": "https://ll.thespacedevs.com/2.3.0/locations/11/?format=json",
+     "url": "https://ll.thespacedevs.com/2.3.0/locations/11/",
      "name": "Vandenberg SFB, CA, USA",
      "celestial_body": {
       "response_mode": "normal",
@@ -17678,7 +17171,7 @@
   },
   {
    "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
-   "url": "https://ll.thespacedevs.com/2.3.0/launches/9b9db235-8ffb-4569-b09b-0e852ad231a0/?format=json",
+   "url": "https://ll.thespacedevs.com/2.3.0/launches/9b9db235-8ffb-4569-b09b-0e852ad231a0/",
    "name": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
    "response_mode": "detailed",
    "slug": "falcon-9-block-5-amazon-leo-lf-04",
@@ -17722,7 +17215,7 @@
    "launch_service_provider": {
     "response_mode": "normal",
     "id": 121,
-    "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+    "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
     "name": "SpaceX",
     "abbrev": "SpX",
     "type": {
@@ -17795,7 +17288,7 @@
     "consecutive_successful_launches": 245,
     "successful_launches": 745,
     "failed_launches": 15,
-    "pending_launches": 136,
+    "pending_launches": 137,
     "consecutive_successful_landings": 14,
     "successful_landings": 704,
     "failed_landings": 30,
@@ -17898,7 +17391,7 @@
     "configuration": {
      "response_mode": "detailed",
      "id": 164,
-     "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/164/?format=json",
+     "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/164/",
      "name": "Falcon 9",
      "families": [
       {
@@ -17909,7 +17402,7 @@
         {
          "response_mode": "normal",
          "id": 121,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
          "name": "SpaceX",
          "abbrev": "SpX",
          "type": {
@@ -17982,7 +17475,7 @@
          "consecutive_successful_launches": 245,
          "successful_launches": 745,
          "failed_launches": 15,
-         "pending_launches": 136,
+         "pending_launches": 137,
          "consecutive_successful_landings": 14,
          "successful_landings": 704,
          "failed_landings": 30,
@@ -18089,7 +17582,7 @@
        "consecutive_successful_launches": 365,
        "successful_launches": 728,
        "failed_launches": 7,
-       "pending_launches": 133,
+       "pending_launches": 132,
        "attempted_landings": 709,
        "successful_landings": 691,
        "failed_landings": 19,
@@ -18103,7 +17596,7 @@
         {
          "response_mode": "normal",
          "id": 121,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
          "name": "SpaceX",
          "abbrev": "SpX",
          "type": {
@@ -18176,7 +17669,7 @@
          "consecutive_successful_launches": 245,
          "successful_launches": 745,
          "failed_launches": 15,
-         "pending_launches": 136,
+         "pending_launches": 137,
          "consecutive_successful_landings": 14,
          "successful_landings": 704,
          "failed_landings": 30,
@@ -18283,7 +17776,7 @@
          {
           "response_mode": "normal",
           "id": 121,
-          "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+          "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
           "name": "SpaceX",
           "abbrev": "SpX",
           "type": {
@@ -18363,7 +17856,7 @@
        "consecutive_successful_launches": 361,
        "successful_launches": 712,
        "failed_launches": 4,
-       "pending_launches": 121,
+       "pending_launches": 120,
        "attempted_landings": 680,
        "successful_landings": 666,
        "failed_landings": 15,
@@ -18377,7 +17870,7 @@
      "manufacturer": {
       "response_mode": "normal",
       "id": 121,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+      "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
       "name": "SpaceX",
       "abbrev": "SpX",
       "type": {
@@ -18450,7 +17943,7 @@
       "consecutive_successful_launches": 245,
       "successful_launches": 745,
       "failed_launches": 15,
-      "pending_launches": 136,
+      "pending_launches": 137,
       "consecutive_successful_landings": 14,
       "successful_landings": 704,
       "failed_landings": 30,
@@ -18552,7 +18045,7 @@
       {
        "response_mode": "normal",
        "id": 5,
-       "url": "https://ll.thespacedevs.com/2.3.0/programs/5/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/programs/5/",
        "name": "Commercial Crew Program",
        "image": {
         "id": 1869,
@@ -18576,7 +18069,7 @@
         {
          "response_mode": "list",
          "id": 80,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/80/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/80/",
          "name": "Boeing",
          "abbrev": "BA",
          "type": {
@@ -18587,7 +18080,7 @@
         {
          "response_mode": "list",
          "id": 44,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/",
          "name": "National Aeronautics and Space Administration",
          "abbrev": "NASA",
          "type": {
@@ -18598,7 +18091,7 @@
         {
          "response_mode": "list",
          "id": 121,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
          "name": "SpaceX",
          "abbrev": "SpX",
          "type": {
@@ -18618,7 +18111,7 @@
       {
        "response_mode": "normal",
        "id": 11,
-       "url": "https://ll.thespacedevs.com/2.3.0/programs/11/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/programs/11/",
        "name": "Commercial Resupply Services",
        "image": {
         "id": 1878,
@@ -18642,7 +18135,7 @@
         {
          "response_mode": "list",
          "id": 44,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/",
          "name": "National Aeronautics and Space Administration",
          "abbrev": "NASA",
          "type": {
@@ -18653,7 +18146,7 @@
         {
          "response_mode": "list",
          "id": 257,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/257/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/257/",
          "name": "Northrop Grumman Space Systems",
          "abbrev": "NGSS",
          "type": {
@@ -18664,7 +18157,7 @@
         {
          "response_mode": "list",
          "id": 1020,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/1020/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/1020/",
          "name": "Sierra Nevada Corporation",
          "abbrev": "SNC",
          "type": {
@@ -18675,7 +18168,7 @@
         {
          "response_mode": "list",
          "id": 121,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
          "name": "SpaceX",
          "abbrev": "SpX",
          "type": {
@@ -18730,7 +18223,7 @@
      "consecutive_successful_launches": 361,
      "successful_launches": 658,
      "failed_launches": 1,
-     "pending_launches": 120,
+     "pending_launches": 121,
      "attempted_landings": 649,
      "successful_landings": 644,
      "failed_landings": 5,
@@ -18746,7 +18239,7 @@
       "launcher": {
        "response_mode": "normal",
        "id": 123,
-       "url": "https://ll.thespacedevs.com/2.3.0/launchers/123/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/launchers/123/",
        "flight_proven": true,
        "serial_number": "B1080",
        "is_placeholder": false,
@@ -18781,7 +18274,7 @@
       "turn_around_time": "P96DT16H29M",
       "landing": {
        "id": 1994,
-       "url": "https://ll.thespacedevs.com/2.3.0/landings/1994/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/landings/1994/",
        "attempt": true,
        "success": true,
        "description": "The Falcon 9 1st stage B1080 has landed on ASDS ASOG after its 30th flight.",
@@ -18854,7 +18347,7 @@
       },
       "previous_flight": {
        "id": "ad358a4d-c541-409b-9366-9c2f2da4aeb9",
-       "url": "https://ll.thespacedevs.com/2.3.0/launches/ad358a4d-c541-409b-9366-9c2f2da4aeb9/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/launches/ad358a4d-c541-409b-9366-9c2f2da4aeb9/",
        "name": "Falcon 9 Block 5 | O3b mPower 11-13"
       }
      }
@@ -18882,7 +18375,7 @@
      {
       "response_mode": "normal",
       "id": 1058,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/1058/?format=json",
+      "url": "https://ll.thespacedevs.com/2.3.0/agencies/1058/",
       "name": "Amazon Leo",
       "abbrev": "Amazon",
       "type": {
@@ -19055,13 +18548,13 @@
    },
    "pad": {
     "id": 80,
-    "url": "https://ll.thespacedevs.com/2.3.0/pads/80/?format=json",
+    "url": "https://ll.thespacedevs.com/2.3.0/pads/80/",
     "active": true,
     "agencies": [
      {
       "response_mode": "normal",
       "id": 121,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+      "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
       "name": "SpaceX",
       "abbrev": "SpX",
       "type": {
@@ -19169,7 +18662,7 @@
     "location": {
      "response_mode": "normal",
      "id": 12,
-     "url": "https://ll.thespacedevs.com/2.3.0/locations/12/?format=json",
+     "url": "https://ll.thespacedevs.com/2.3.0/locations/12/",
      "name": "Cape Canaveral SFS, FL, USA",
      "celestial_body": {
       "response_mode": "normal",
@@ -19246,7 +18739,7 @@
     {
      "response_mode": "normal",
      "id": 27,
-     "url": "https://ll.thespacedevs.com/2.3.0/programs/27/?format=json",
+     "url": "https://ll.thespacedevs.com/2.3.0/programs/27/",
      "name": "Amazon Leo",
      "image": {
       "id": 1898,
@@ -19270,7 +18763,7 @@
       {
        "response_mode": "list",
        "id": 1058,
-       "url": "https://ll.thespacedevs.com/2.3.0/agencies/1058/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/agencies/1058/",
        "name": "Amazon Leo",
        "abbrev": "Amazon",
        "type": {
@@ -21076,7 +20569,7 @@
     "consecutive_successful_launches": 245,
     "successful_launches": 745,
     "failed_launches": 15,
-    "pending_launches": 136,
+    "pending_launches": 137,
     "consecutive_successful_landings": 14,
     "successful_landings": 704,
     "failed_landings": 30,
@@ -21263,7 +20756,7 @@
          "consecutive_successful_launches": 245,
          "successful_launches": 745,
          "failed_launches": 15,
-         "pending_launches": 136,
+         "pending_launches": 137,
          "consecutive_successful_landings": 14,
          "successful_landings": 704,
          "failed_landings": 30,
@@ -21457,7 +20950,7 @@
       "consecutive_successful_launches": 245,
       "successful_launches": 745,
       "failed_launches": 15,
-      "pending_launches": 136,
+      "pending_launches": 137,
       "consecutive_successful_landings": 14,
       "successful_landings": 704,
       "failed_landings": 30,
@@ -22248,7 +21741,7 @@
       "consecutive_successful_launches": 245,
       "successful_launches": 745,
       "failed_launches": 15,
-      "pending_launches": 136,
+      "pending_launches": 137,
       "consecutive_successful_landings": 14,
       "successful_landings": 704,
       "failed_landings": 30,
@@ -26466,7 +25959,7 @@
   },
   {
    "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
-   "url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/?format=json",
+   "url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
    "name": "Falcon 9 Block 5 | Starlink Group 15-21",
    "response_mode": "detailed",
    "slug": "falcon-9-block-5-starlink-group-15-21",
@@ -26510,7 +26003,7 @@
    "launch_service_provider": {
     "response_mode": "normal",
     "id": 121,
-    "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+    "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
     "name": "SpaceX",
     "abbrev": "SpX",
     "type": {
@@ -26583,7 +26076,7 @@
     "consecutive_successful_launches": 245,
     "successful_launches": 745,
     "failed_launches": 15,
-    "pending_launches": 136,
+    "pending_launches": 137,
     "consecutive_successful_landings": 14,
     "successful_landings": 704,
     "failed_landings": 30,
@@ -26686,7 +26179,7 @@
     "configuration": {
      "response_mode": "detailed",
      "id": 164,
-     "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/164/?format=json",
+     "url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/164/",
      "name": "Falcon 9",
      "families": [
       {
@@ -26697,7 +26190,7 @@
         {
          "response_mode": "normal",
          "id": 121,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
          "name": "SpaceX",
          "abbrev": "SpX",
          "type": {
@@ -26770,7 +26263,7 @@
          "consecutive_successful_launches": 245,
          "successful_launches": 745,
          "failed_launches": 15,
-         "pending_launches": 136,
+         "pending_launches": 137,
          "consecutive_successful_landings": 14,
          "successful_landings": 704,
          "failed_landings": 30,
@@ -26877,7 +26370,7 @@
        "consecutive_successful_launches": 365,
        "successful_launches": 728,
        "failed_launches": 7,
-       "pending_launches": 133,
+       "pending_launches": 132,
        "attempted_landings": 709,
        "successful_landings": 691,
        "failed_landings": 19,
@@ -26891,7 +26384,7 @@
         {
          "response_mode": "normal",
          "id": 121,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
          "name": "SpaceX",
          "abbrev": "SpX",
          "type": {
@@ -26964,7 +26457,7 @@
          "consecutive_successful_launches": 245,
          "successful_launches": 745,
          "failed_launches": 15,
-         "pending_launches": 136,
+         "pending_launches": 137,
          "consecutive_successful_landings": 14,
          "successful_landings": 704,
          "failed_landings": 30,
@@ -27071,7 +26564,7 @@
          {
           "response_mode": "normal",
           "id": 121,
-          "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+          "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
           "name": "SpaceX",
           "abbrev": "SpX",
           "type": {
@@ -27151,7 +26644,7 @@
        "consecutive_successful_launches": 361,
        "successful_launches": 712,
        "failed_launches": 4,
-       "pending_launches": 121,
+       "pending_launches": 120,
        "attempted_landings": 680,
        "successful_landings": 666,
        "failed_landings": 15,
@@ -27165,7 +26658,7 @@
      "manufacturer": {
       "response_mode": "normal",
       "id": 121,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+      "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
       "name": "SpaceX",
       "abbrev": "SpX",
       "type": {
@@ -27238,7 +26731,7 @@
       "consecutive_successful_launches": 245,
       "successful_launches": 745,
       "failed_launches": 15,
-      "pending_launches": 136,
+      "pending_launches": 137,
       "consecutive_successful_landings": 14,
       "successful_landings": 704,
       "failed_landings": 30,
@@ -27340,7 +26833,7 @@
       {
        "response_mode": "normal",
        "id": 5,
-       "url": "https://ll.thespacedevs.com/2.3.0/programs/5/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/programs/5/",
        "name": "Commercial Crew Program",
        "image": {
         "id": 1869,
@@ -27364,7 +26857,7 @@
         {
          "response_mode": "list",
          "id": 80,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/80/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/80/",
          "name": "Boeing",
          "abbrev": "BA",
          "type": {
@@ -27375,7 +26868,7 @@
         {
          "response_mode": "list",
          "id": 44,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/",
          "name": "National Aeronautics and Space Administration",
          "abbrev": "NASA",
          "type": {
@@ -27386,7 +26879,7 @@
         {
          "response_mode": "list",
          "id": 121,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
          "name": "SpaceX",
          "abbrev": "SpX",
          "type": {
@@ -27406,7 +26899,7 @@
       {
        "response_mode": "normal",
        "id": 11,
-       "url": "https://ll.thespacedevs.com/2.3.0/programs/11/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/programs/11/",
        "name": "Commercial Resupply Services",
        "image": {
         "id": 1878,
@@ -27430,7 +26923,7 @@
         {
          "response_mode": "list",
          "id": 44,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/44/",
          "name": "National Aeronautics and Space Administration",
          "abbrev": "NASA",
          "type": {
@@ -27441,7 +26934,7 @@
         {
          "response_mode": "list",
          "id": 257,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/257/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/257/",
          "name": "Northrop Grumman Space Systems",
          "abbrev": "NGSS",
          "type": {
@@ -27452,7 +26945,7 @@
         {
          "response_mode": "list",
          "id": 1020,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/1020/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/1020/",
          "name": "Sierra Nevada Corporation",
          "abbrev": "SNC",
          "type": {
@@ -27463,7 +26956,7 @@
         {
          "response_mode": "list",
          "id": 121,
-         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+         "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
          "name": "SpaceX",
          "abbrev": "SpX",
          "type": {
@@ -27518,7 +27011,7 @@
      "consecutive_successful_launches": 361,
      "successful_launches": 658,
      "failed_launches": 1,
-     "pending_launches": 120,
+     "pending_launches": 121,
      "attempted_landings": 649,
      "successful_landings": 644,
      "failed_landings": 5,
@@ -27534,7 +27027,7 @@
       "launcher": {
        "response_mode": "normal",
        "id": 196,
-       "url": "https://ll.thespacedevs.com/2.3.0/launchers/196/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/launchers/196/",
        "flight_proven": true,
        "serial_number": "B1095",
        "is_placeholder": false,
@@ -27569,7 +27062,7 @@
       "turn_around_time": "P19DT6H38M2S",
       "landing": {
        "id": 1972,
-       "url": "https://ll.thespacedevs.com/2.3.0/landings/1972/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/landings/1972/",
        "attempt": true,
        "success": true,
        "description": "The Falcon 9 first stage B1095 has landed on ASDS OCISLY after its 10th flight.",
@@ -27642,7 +27135,7 @@
       },
       "previous_flight": {
        "id": "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c",
-       "url": "https://ll.thespacedevs.com/2.3.0/launches/b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/launches/b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c/",
        "name": "Falcon 9 Block 5 | OneWeb 21"
       }
      }
@@ -27670,7 +27163,7 @@
      {
       "response_mode": "normal",
       "id": 121,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+      "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
       "name": "SpaceX",
       "abbrev": "SpX",
       "type": {
@@ -27743,7 +27236,7 @@
       "consecutive_successful_launches": 245,
       "successful_launches": 745,
       "failed_launches": 15,
-      "pending_launches": 136,
+      "pending_launches": 137,
       "consecutive_successful_landings": 14,
       "successful_landings": 704,
       "failed_landings": 30,
@@ -27847,7 +27340,7 @@
    },
    "pad": {
     "id": 16,
-    "url": "https://ll.thespacedevs.com/2.3.0/pads/16/?format=json",
+    "url": "https://ll.thespacedevs.com/2.3.0/pads/16/",
     "active": true,
     "agencies": [],
     "name": "Space Launch Complex 4E",
@@ -27887,7 +27380,7 @@
     "location": {
      "response_mode": "normal",
      "id": 11,
-     "url": "https://ll.thespacedevs.com/2.3.0/locations/11/?format=json",
+     "url": "https://ll.thespacedevs.com/2.3.0/locations/11/",
      "name": "Vandenberg SFB, CA, USA",
      "celestial_body": {
       "response_mode": "normal",
@@ -27964,7 +27457,7 @@
     {
      "response_mode": "normal",
      "id": 25,
-     "url": "https://ll.thespacedevs.com/2.3.0/programs/25/?format=json",
+     "url": "https://ll.thespacedevs.com/2.3.0/programs/25/",
      "name": "Starlink",
      "image": {
       "id": 1890,
@@ -27988,7 +27481,7 @@
       {
        "response_mode": "list",
        "id": 121,
-       "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+       "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
        "name": "SpaceX",
        "abbrev": "SpX",
        "type": {
@@ -28008,7 +27501,7 @@
        "agency": {
         "response_mode": "list",
         "id": 121,
-        "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+        "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
         "name": "SpaceX",
         "abbrev": "SpX",
         "type": {
@@ -28516,7 +28009,7 @@
      "agency": {
       "response_mode": "list",
       "id": 121,
-      "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/?format=json",
+      "url": "https://ll.thespacedevs.com/2.3.0/agencies/121/",
       "name": "SpaceX",
       "abbrev": "SpX",
       "type": {
