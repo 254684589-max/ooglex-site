@@ -13,10 +13,10 @@ ACCOUNT = os.environ.get('CLOUDFLARE_ACCOUNT_ID', '')
 TOKEN = os.environ.get('CLOUDFLARE_API_TOKEN', '')
 
 
-def request(label, path, method='GET', data=None, content_type='application/json', raw=False, expected=200):
-    if not re.fullmatch(r'[a-fA-F0-9]{32}', ACCOUNT) or not TOKEN:
+def request(label, path, method='GET', data=None, content_type='application/json', raw=False, expected=200, account_list=False):
+    if not TOKEN or (not account_list and not re.fullmatch(r'[a-fA-F0-9]{32}', ACCOUNT)):
         raise RuntimeError('Existing account credentials unavailable')
-    url = 'https://api.cloudflare.com/client/v4/accounts/' + ACCOUNT + path
+    url = 'https://api.cloudflare.com/client/v4/accounts' + (path if account_list else '/' + ACCOUNT + path)
     payload = json.dumps(data).encode() if isinstance(data, (dict, list)) else data
     req = Request(url, data=payload, method=method, headers={'Authorization': 'Bearer ' + TOKEN, 'Content-Type': content_type})
     try:
@@ -44,6 +44,19 @@ def request(label, path, method='GET', data=None, content_type='application/json
 
 
 def account_checks():
+    global ACCOUNT
+    if not ACCOUNT:
+        listing = request('authorized accounts', '?per_page=2&page=1', account_list=True)
+        accounts = listing.get('result') or []
+        total = (listing.get('result_info') or {}).get('total_count', len(accounts))
+        if len(accounts) != 1 or total != 1:
+            raise RuntimeError('account selection ambiguous; supply authorized Account ID')
+        ACCOUNT = accounts[0].get('id', '')
+        if not re.fullmatch(r'[a-fA-F0-9]{32}', ACCOUNT):
+            raise RuntimeError('account identifier invalid')
+        print('::add-mask::' + ACCOUNT, flush=True)
+        os.environ['CLOUDFLARE_ACCOUNT_ID'] = ACCOUNT
+        print('PASS unique authorized Cloudflare account identified', flush=True)
     errors = []
     checks = {}
     def check(label, fn):
@@ -91,6 +104,8 @@ def account_checks():
         result = request('Worker list', '/workers/scripts')['result']
         if not isinstance(result, list):
             raise RuntimeError('Worker list format unrecognized')
+        if not any(x.get('id') == 'ooglex-pro-api' for x in result):
+            raise RuntimeError('existing Ooglex production Worker not found; wrong or restricted account')
         if any(x.get('id') == WORKER for x in result):
             raise RuntimeError('pilot worker already exists; refusing to adopt')
         if len(result) >= 100:
