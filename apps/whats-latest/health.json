@@ -1,39 +1,38 @@
 {
   "contractVersion": 1,
   "dataset": "whats-latest",
-  "generatedAt": "2027-01-01T06:45:59Z",
-  "status": "degraded",
+  "generatedAt": "2027-01-01T19:47:17Z",
+  "status": "healthy",
   "historyStatus": "tracked",
-  "lastAttemptAt": "2027-01-01T06:45:59Z",
-  "lastSuccessfulAt": "2027-01-01T06:45:59Z",
+  "lastAttemptAt": "2027-01-01T19:47:17Z",
+  "lastSuccessfulAt": "2027-01-01T19:47:17Z",
   "consecutiveFailures": 0,
-  "publishedSnapshotAt": "2027-01-01T06:45:59Z",
+  "publishedSnapshotAt": "2027-01-01T19:47:17Z",
   "snapshotPreserved": false,
   "failureReason": null,
   "coverage": {
     "expectedComponents": 7,
     "publishedComponents": 7,
-    "refreshedComponents": 4,
-    "fallbackComponents": 3,
+    "refreshedComponents": 7,
+    "fallbackComponents": 0,
     "unavailableComponents": 0,
     "unknownComponents": 0,
     "publishedCoveragePct": 100.0,
-    "freshCoveragePct": 57.14
+    "freshCoveragePct": 100.0
   },
   "attempt": {
-    "status": "partial",
+    "status": "success",
     "published": true,
     "refreshedComponents": [
+      "politics-news",
+      "world-news",
+      "markets-news",
       "tech-news",
       "law-news",
       "risk-news",
       "market-quotes"
     ],
-    "fallbackComponents": [
-      "politics-news",
-      "world-news",
-      "markets-news"
-    ],
+    "fallbackComponents": [],
     "unavailableComponents": [],
     "unknownComponents": []
   },
@@ -44,11 +43,11 @@
       "role": "secondary",
       "frequency": "intraday",
       "requiredForTerminal": false,
-      "status": "degraded",
-      "mode": "fallback",
+      "status": "healthy",
+      "mode": "fresh",
       "published": true,
-      "lastAttemptAt": "2027-01-01T06:45:59Z",
-      "lastSuccessAt": "2026-12-31T14:29:06Z"
+      "lastAttemptAt": "2027-01-01T19:47:17Z",
+      "lastSuccessAt": "2027-01-01T19:47:17Z"
     },
     {
       "id": "world-news",
@@ -56,11 +55,11 @@
       "role": "primary",
       "frequency": "intraday",
       "requiredForTerminal": true,
-      "status": "degraded",
-      "mode": "fallback",
+      "status": "healthy",
+      "mode": "fresh",
       "published": true,
-      "lastAttemptAt": "2027-01-01T06:45:59Z",
-      "lastSuccessAt": "2026-12-31T14:29:06Z"
+      "lastAttemptAt": "2027-01-01T19:47:17Z",
+      "lastSuccessAt": "2027-01-01T19:47:17Z"
     },
     {
       "id": "markets-news",
@@ -68,11 +67,11 @@
       "role": "primary",
       "frequency": "intraday",
       "requiredForTerminal": true,
-      "status": "degraded",
-      "mode": "fallback",
+      "status": "healthy",
+      "mode": "fresh",
       "published": true,
-      "lastAttemptAt": "2027-01-01T06:45:59Z",
-      "lastSuccessAt": "2026-12-31T14:29:06Z"
+      "lastAttemptAt": "2027-01-01T19:47:17Z",
+      "lastSuccessAt": "2027-01-01T19:47:17Z"
     },
     {
       "id": "tech-news",
@@ -83,8 +82,8 @@
       "status": "healthy",
       "mode": "fresh",
       "published": true,
-      "lastAttemptAt": "2027-01-01T06:45:59Z",
-      "lastSuccessAt": "2027-01-01T06:45:59Z"
+      "lastAttemptAt": "2027-01-01T19:47:17Z",
+      "lastSuccessAt": "2027-01-01T19:47:17Z"
     },
     {
       "id": "law-news",
@@ -95,8 +94,8 @@
       "status": "healthy",
       "mode": "fresh",
       "published": true,
-      "lastAttemptAt": "2027-01-01T06:45:59Z",
-      "lastSuccessAt": "2027-01-01T06:45:59Z"
+      "lastAttemptAt": "2027-01-01T19:47:17Z",
+      "lastSuccessAt": "2027-01-01T19:47:17Z"
     },
     {
       "id": "risk-news",
@@ -107,8 +106,8 @@
       "status": "healthy",
       "mode": "fresh",
       "published": true,
-      "lastAttemptAt": "2027-01-01T06:45:59Z",
-      "lastSuccessAt": "2027-01-01T06:45:59Z"
+      "lastAttemptAt": "2027-01-01T19:47:17Z",
+      "lastSuccessAt": "2027-01-01T19:47:17Z"
     },
     {
       "id": "market-quotes",
@@ -119,8 +118,8 @@
       "status": "healthy",
       "mode": "fresh",
       "published": true,
-      "lastAttemptAt": "2027-01-01T06:45:59Z",
-      "lastSuccessAt": "2027-01-01T06:45:59Z"
+      "lastAttemptAt": "2027-01-01T19:47:17Z",
+      "lastSuccessAt": "2027-01-01T19:47:17Z"
     }
   ],
   "policy": {
