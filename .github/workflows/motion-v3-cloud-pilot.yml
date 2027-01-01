@@ -1,0 +1,25 @@
+name: Motion V3 isolated cloud pilot
+on:
+  push:
+    branches: [agent/motion-v3-cloud-pilot]
+    paths:
+      - .github/workflows/motion-v3-cloud-pilot.yml
+      - cloudflare/motion-jobs/pilot/**
+permissions:
+  contents: read
+concurrency:
+  group: motion-v3-cloud-pilot
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read-only Cloudflare plan, inventory and limit verification
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: python3 cloudflare/motion-jobs/pilot/preflight.py
