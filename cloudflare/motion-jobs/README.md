@@ -24,3 +24,7 @@
 测试：`node --test cloudflare/motion-jobs/test.mjs` 用实际 SQLite DDL/SQL、合成 Supabase 身份和 R2 内存夹具验证隔离、额度、幂等、异常及删除。浏览器专项测试将实际 Worker 通过临时本地主机适配器连接相同类型的夹具。正式 Cloudflare 绑定、网络和 R2 校验仍需隔离试点验收。
 
 参考：Cloudflare [D1 Workers Binding API](https://developers.cloudflare.com/d1/worker-api/) 与 [R2 Workers API](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/)。
+
+## V3.1 候选：真实账号的临时试点
+
+新增最多两账户白名单、最长 30 分钟时间窗及匿名身份拒绝。时间窗缺失或过期时服务端关闭新请求授权。真实账户和 Cloudflare API 验收运行手册见 [V3.1](./v31/README.md)；既有生产前端保持关闭，不自动部署或启用。

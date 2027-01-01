@@ -5,6 +5,8 @@ const MAX_BYTES = 20 * 1024 * 1024;
 const MAX_ACTIVE = 5;
 const MAX_DAILY = 10;
 const DAY = 86400000;
+const PILOT_MAX_WINDOW_MS = 30 * 60 * 1000;
+const PILOT_MAX_ACCOUNTS = 2;
 const MIME = new Set(['video/mp4','video/quicktime','video/webm']);
 const CONSENT = 'private-upload-v1';
 class ApiError extends Error {
@@ -35,12 +37,26 @@ function publicRow(row) {
     status:row.status, createdAt:new Date(row.created_ms).toISOString(),
     updatedAt:new Date(row.updated_ms).toISOString()};
 }
+// Pilot-only: configuration errors, missing bounds and expired windows fail closed.
+function activePilot(env, now) {
+  const start = String(env.MOTION_PILOT_WINDOW_START_MS || '');
+  const end = String(env.MOTION_PILOT_WINDOW_END_MS || '');
+  if (!/^\d{13}$/.test(start) || !/^\d{13}$/.test(end)) return false;
+  const from = Number(start), until = Number(end);
+  return from <= now && now < until && until - from <= PILOT_MAX_WINDOW_MS;
+}
+function pilotAllowlist(env) {
+  const ids = String(env.MOTION_PILOT_ALLOWLIST || '').split(',').map(v=>v.trim().toLowerCase());
+  const allow = new Set(ids);
+  if (ids.length > PILOT_MAX_ACCOUNTS || ids.some(v=>!UUID.test(v)) || ids.length!==allow.size)
+    fail(503,'pilot_disabled');
+  return allow;
+}
 async function authorize(req, env) {
   const match = /^Bearer ([^\s]{1,8192})$/i.exec(req.headers.get('Authorization') || '');
   if (!match) fail(401,'login_required');
-  if (env.MOTION_JOBS_ENABLED !== 'true' || !env.DB || !env.VIDEOS) fail(503,'pilot_disabled');
-  const allow = new Set(String(env.MOTION_PILOT_ALLOWLIST || '').split(',').map(v=>v.trim().toLowerCase()).filter(v=>UUID.test(v)));
-  if (!allow.size) fail(503,'pilot_disabled');
+  if (env.MOTION_JOBS_ENABLED !== 'true' || !env.DB || !env.VIDEOS || !activePilot(env,Date.now())) fail(503,'pilot_disabled');
+  const allow = pilotAllowlist(env);
   const base = String(env.SUPABASE_URL || '').replace(/\/$/,'');
   if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(base) || !env.SUPABASE_PUBLISHABLE_KEY) fail(503,'auth_unavailable');
   let res;
@@ -55,8 +71,10 @@ async function authorize(req, env) {
   try { user=await res.json(); } catch { fail(503,'auth_unavailable'); }
   const id = String(user?.id || '').toLowerCase();
   if (!UUID.test(id)) fail(401,'login_expired');
-  if (!allow.has(id)) fail(403,'pilot_not_allowed');
-  const now = Date.now(), windowMs = Math.floor(now/60000)*60000;
+  if (!allow.has(id) || user.is_anonymous===true) fail(403,'pilot_not_allowed');
+  const now = Date.now();
+  if (!activePilot(env,now)) fail(503,'pilot_disabled');
+  const windowMs = Math.floor(now/60000)*60000;
   const hit = await query(env,`INSERT INTO motion_jobs_rate_v1(owner_id,window_ms,hits) VALUES(?,?,1)
     ON CONFLICT(owner_id) DO UPDATE SET window_ms=excluded.window_ms,
     hits=CASE WHEN motion_jobs_rate_v1.window_ms=excluded.window_ms THEN motion_jobs_rate_v1.hits+1 ELSE 1 END

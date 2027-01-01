@@ -44,7 +44,7 @@ const pilotDb=new DatabaseSync(':memory:');
 pilotDb.exec(fs.readFileSync(path.join(root,'cloudflare/motion-jobs/migrations/0001_private_jobs.sql'),'utf8'));
 const pilotObjects=new Map();
 const pilotA='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',pilotB='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
-const pilotEnv={MOTION_JOBS_ENABLED:'true',MOTION_PILOT_ALLOWLIST:pilotA+','+pilotB,
+const pilotEnv={MOTION_JOBS_ENABLED:'true',MOTION_PILOT_WINDOW_START_MS:String(Date.now()-1000),MOTION_PILOT_WINDOW_END_MS:String(Date.now()+180000),MOTION_PILOT_ALLOWLIST:pilotA+','+pilotB,
   SUPABASE_URL:'https://fixture.supabase.co',SUPABASE_PUBLISHABLE_KEY:'fixture',
   DB:{prepare(sql){return {bind(...args){const stmt=pilotDb.prepare(sql);return {
     async first(){return stmt.get(...args)||null;},async all(){return {results:stmt.all(...args)};},
