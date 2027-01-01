@@ -1,25 +1,29 @@
-name: Motion V3 isolated cloud pilot
+name: Motion V3.1 disabled independent pilot upgrade
 on:
   push:
     branches: [agent/motion-v3-cloud-pilot]
     paths:
-      - .github/workflows/motion-v3-cloud-pilot.yml
-      - cloudflare/motion-jobs/pilot/deploy_worker.py
+      - '.github/workflows/motion-v3-cloud-pilot.yml'
+      - 'cloudflare/motion-jobs/pilot/deploy_v31.py'
 permissions:
   contents: read
 concurrency:
   group: motion-v3-cloud-pilot
   cancel-in-progress: false
 jobs:
-  deploy-disabled-pilot:
+  upgrade-disabled-pilot:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Deploy disabled isolated Worker and verify R2 binding, no public or preview URL
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Upgrade only the closed pilot and verify private service
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: python3 cloudflare/motion-jobs/pilot/deploy_worker.py
+          EXPECTED_WORKER_SHA256: 'e9580a2425031d8f445904e2cdd0fde0bcec300844ba87f4e50ada0a64584e19'
+        run: python3 cloudflare/motion-jobs/pilot/deploy_v31.py
