@@ -4,22 +4,22 @@ on:
     branches: [agent/motion-v3-cloud-pilot]
     paths:
       - .github/workflows/motion-v3-cloud-pilot.yml
-      - cloudflare/motion-jobs/pilot/accept_r2.py
+      - cloudflare/motion-jobs/pilot/deploy_worker.py
 permissions:
   contents: read
 concurrency:
   group: motion-v3-cloud-pilot
   cancel-in-progress: false
 jobs:
-  r2-acceptance:
+  deploy-disabled-pilot:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Real private R2 upload, byte hash readback and fixture cleanup
+      - name: Deploy disabled isolated Worker and verify R2 binding, no public or preview URL
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: python3 cloudflare/motion-jobs/pilot/accept_r2.py
+        run: python3 cloudflare/motion-jobs/pilot/deploy_worker.py
