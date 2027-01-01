@@ -1,0 +1,22 @@
+# TEMPLATE ONLY; do not deploy or apply remote migrations without approval.
+name = "ooglex-motion-jobs-pilot"
+main = "worker.mjs"
+compatibility_date = "2026-12-27"
+workers_dev = false
+preview_urls = false
+
+# No production routes included. Add the approved dedicated pilot route only after audit.
+[vars]
+MOTION_JOBS_ENABLED = "false"
+SUPABASE_URL = "https://REPLACE_WITH_EXISTING_PROJECT.supabase.co"
+SUPABASE_PUBLISHABLE_KEY = "REPLACE_WITH_EXISTING_PUBLISHABLE_KEY"
+# Set approved UUIDs via Worker secret MOTION_PILOT_ALLOWLIST, never in source.
+[[r2_buckets]]
+binding = "VIDEOS"
+bucket_name = "REPLACE_WITH_DEDICATED_PRIVATE_BUCKET"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "REPLACE_WITH_DEDICATED_DATABASE"
+database_id = "REPLACE_WITH_CREATED_D1_ID"
+migrations_dir = "migrations"

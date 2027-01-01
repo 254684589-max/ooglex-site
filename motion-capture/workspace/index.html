@@ -52,7 +52,7 @@
           <div><p class="overline">个人工作台</p><h1>准备你的下一段动作</h1><p class="ws-identity">已验证账户：<span id="user-email" translate="no"></span></p></div>
           <a class="button outline" href="/account/">管理账户 / 退出</a>
         </section>
-        <p class="ws-notice" role="note"><strong>开发预览 · 暂不收费</strong> — 当前仅支持准备采集草稿。视频上传、云端计算、资产生成、计费与商业许可尚未开放。</p>
+        <p class="ws-notice" role="note"><strong>开发预览 · 暂不收费</strong> — 当前支持准备采集草稿，私有视频任务仅供经批准的测试账号使用，默认关闭。云端计算、资产生成、计费与商业许可尚未开放。</p>
         <div class="ws-grid">
           <section id="drafts" class="ws-card ws-wide">
             <div class="ws-heading"><div><h2>采集草稿</h2><p>先规划动作名称、采集模式与预估时长。</p></div><button id="new-draft" class="button small" type="button">＋ 新建草稿</button></div>
@@ -70,7 +70,23 @@
             <ul id="draft-list" class="ws-drafts" aria-label="本页草稿"></ul>
           </section>
           <section id="assets" class="ws-card"><h2>我的资产</h2><p class="ws-unavailable">暂未接入个人资产服务</p><p>未来在这里查看和下载个人采集成果。</p><a class="text-link" href="/motion-studio/">浏览公开动作库 →</a></section>
-          <section id="history" class="ws-card"><h2>任务记录</h2><p class="ws-unavailable">暂未接入云端任务服务</p><p>此处不展示模拟采集结果或进度。</p></section>
+          <section id="history" class="ws-card ws-wide">
+            <div class="ws-heading"><div><h2>私有视频与任务记录</h2><p>准备真实视频，保存仅本人可访问的任务记录；不执行动作采集。</p></div><button class="button small outline" type="button" id="jobs-refresh" hidden>刷新记录</button></div>
+            <p id="jobs-status" role="status" aria-live="polite">私有上传测试尚未启用。</p>
+            <form id="jobs-form" hidden>
+              <div class="ws-form-grid">
+                <label class="ws-field">动作名称<input id="jobs-name" required maxlength="60" placeholder="例如：功夫动作测试"></label>
+                <label class="ws-field">拟选采集模式<select id="jobs-mode"><option value="standard">标准身体采集</option><option value="advanced">高精度身体与手部（规划）</option></select></label>
+                <label class="ws-field">视频文件（≤20 MiB）<input id="jobs-video" type="file" required accept=".mp4,.mov,.webm,video/mp4,video/quicktime,video/webm"></label>
+                <label class="ws-field">起始秒数<input id="jobs-start" type="number" min="0" max="599" step="1" required value="0"></label>
+                <label class="ws-field">预估采集时长（秒）<input id="jobs-duration" type="number" min="1" max="600" step="1" required value="10"></label>
+              </div>
+              <label class="ws-consent"><input id="jobs-consent" type="checkbox" required> 我有权上传此视频及其中人物的影像，知悉视频仅私有保存并可删除，不用于公开或训练。</label>
+              <p class="ws-muted">仅检查文件大小与基础容器标识，实际视频时长、片段有效性和动作质量待计算服务验收。私有试点最多保留 5 个任务，24 小时内最多创建 10 次。</p>
+              <button class="button small" type="submit" id="jobs-submit">上传并保存私有任务</button>
+            </form>
+            <ul id="jobs-list" class="ws-drafts" aria-label="私有任务记录" hidden></ul>
+          </section>
           <section id="credits" class="ws-card"><h2>采集额度</h2><p class="ws-unavailable">额度系统未开通</p><p>本阶段不发放额度、不扣除积分或费用。</p><a class="text-link" href="../#plans">了解拟议计费方式 →</a></section>
           <section id="membership" class="ws-card"><h2>动捕会员</h2><p class="ws-unavailable">动捕套餐未开放购买</p><p>主站账户会员与动捕服务权益分开，动捕付费权益尚未开放。</p><a class="text-link" href="/account/">查看主站账户 →</a></section>
         </div>

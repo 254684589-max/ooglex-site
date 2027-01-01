@@ -30,11 +30,14 @@ test('all personal data concealed by default and only server-verified identity c
   assert.match(js, /detectSessionInUrl: false/);
   assert.doesNotMatch(js, /innerHTML|localStorage|sessionStorage|console\./);
 });
-test('product scope excludes upload, billing and capture execution', () => {
+test('product scope gates private upload and excludes billing and capture execution', () => {
   assert.match(html, /暂不收费/);
   assert.match(html, /草稿仅在当前页面内临时保存/);
   assert.match(html, /额度系统未开通/);
   assert.match(html, /暂未接入个人资产服务/);
-  assert.doesNotMatch(html, /type="file"|<iframe|<video|stripe|paypal/i);
+  assert.match(html, /id="jobs-form" hidden/);
+  assert.match(html, /私有上传测试尚未启用/);
+  assert.match(read('motion-capture/workspace/jobs-config.js'), /enabled:false/);
+  assert.doesNotMatch(html, /<iframe|<video|stripe|paypal/i);
   assert.doesNotMatch(js, /\.from\(|\.rpc\(|\.storage\.|fetch\(|signInWithPassword|signUp\(|signOut\(/);
 });
