@@ -8,6 +8,9 @@ preview_urls = false
 # No production routes included. Add the approved dedicated pilot route only after audit.
 [vars]
 MOTION_JOBS_ENABLED = "false"
+# V3.1: expired/absent timestamps close the pilot even if enabled. Maximum 30 minutes.
+MOTION_PILOT_WINDOW_START_MS = ""
+MOTION_PILOT_WINDOW_END_MS = ""
 SUPABASE_URL = "https://REPLACE_WITH_EXISTING_PROJECT.supabase.co"
 SUPABASE_PUBLISHABLE_KEY = "REPLACE_WITH_EXISTING_PUBLISHABLE_KEY"
 # Set approved UUIDs via Worker secret MOTION_PILOT_ALLOWLIST, never in source.

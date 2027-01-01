@@ -20,7 +20,7 @@ function fixture() {
     async put(key,body,options){flags.puts++;if(flags.failPut)throw Error('R2 fixture');assert.equal(options.sha256.length,64);assert.equal(options.httpMetadata.contentType,'application/octet-stream');objects.set(key,body.slice());return {size:body.length};},
     async delete(key){flags.deletes++;if(flags.failDelete)throw Error('R2 fixture');objects.delete(key);}
   };
-  const env={DB,VIDEOS,MOTION_JOBS_ENABLED:'true',MOTION_PILOT_ALLOWLIST:A+','+B,SUPABASE_URL:'https://fixture.supabase.co',SUPABASE_PUBLISHABLE_KEY:'fixture'};
+  const env={DB,VIDEOS,MOTION_JOBS_ENABLED:'true',MOTION_PILOT_WINDOW_START_MS:String(Date.now()-1000),MOTION_PILOT_WINDOW_END_MS:String(Date.now()+600000),MOTION_PILOT_ALLOWLIST:A+','+B,SUPABASE_URL:'https://fixture.supabase.co',SUPABASE_PUBLISHABLE_KEY:'fixture'};
   return {env,objects,flags,sqlite};
 }
 const meta=(over={})=>({requestId:crypto.randomUUID(),name:'动作测试',mode:'standard',startSeconds:0,durationSeconds:10,sizeBytes:bytes.length,consent:'private-upload-v1',...over});
@@ -34,6 +34,7 @@ test.before(()=>{globalThis.fetch=async (url,options)=>{
   if(token==='Bearer offline')throw Error('network unavailable');
   if(token==='Bearer a')return Response.json({id:A});
   if(token==='Bearer b')return Response.json({id:B});
+  if(token==='Bearer anonymous')return Response.json({id:A,is_anonymous:true});
   if(token==='Bearer other')return Response.json({id:'cccccccc-cccc-4ccc-8ccc-cccccccccccc'});
   return Response.json({}, {status:401});
 };});
@@ -48,6 +49,56 @@ test('fail closed: disabled, forbidden origin, invalid auth, non-pilot, auth out
   assert.equal((await call(f,req('/v1/jobs','GET','other'))).status,403);
   assert.equal((await call(f,req('/v1/jobs','GET','offline'))).status,503);
   assert.equal(f.flags.puts,0);
+});
+test('V3.1 invalid/expired/future/overlong pilot windows and invalid allowlists fail before auth or writes',async()=>{
+  const now=Date.now();
+  const cases=[
+    {MOTION_PILOT_WINDOW_START_MS:''},
+    {MOTION_PILOT_WINDOW_END_MS:''},
+    {MOTION_PILOT_WINDOW_END_MS:'invalid'},
+    {MOTION_PILOT_WINDOW_START_MS:String(now-2000),MOTION_PILOT_WINDOW_END_MS:String(now-1000)},
+    {MOTION_PILOT_WINDOW_START_MS:String(now+60000),MOTION_PILOT_WINDOW_END_MS:String(now+120000)},
+    {MOTION_PILOT_WINDOW_START_MS:String(now-1000),MOTION_PILOT_WINDOW_END_MS:String(now+1800001)},
+    {MOTION_PILOT_WINDOW_START_MS:String(now),MOTION_PILOT_WINDOW_END_MS:String(now)},
+    {MOTION_PILOT_ALLOWLIST:''},
+    {MOTION_PILOT_ALLOWLIST:A+',bad'},
+    {MOTION_PILOT_ALLOWLIST:A+','+A},
+    {MOTION_PILOT_ALLOWLIST:A+','+B+',cccccccc-cccc-4ccc-8ccc-cccccccccccc'}
+  ];
+  const saved=globalThis.fetch;
+  let authCalls=0;
+  globalThis.fetch=(...args)=>{authCalls++;return saved(...args);};
+  try {
+    for(const overrides of cases){
+      const f=fixture();Object.assign(f.env,overrides);
+      const r=await call(f,upload());
+      assert.equal(r.status,503);assert.equal(r.data.error,'pilot_disabled');
+      assert.equal(f.sqlite.prepare('SELECT COUNT(*) AS n FROM motion_jobs_v1').get().n,0);
+      assert.equal(f.sqlite.prepare('SELECT COUNT(*) AS n FROM motion_jobs_rate_v1').get().n,0);
+      assert.equal(f.flags.puts,0);
+    }
+    assert.equal(authCalls,0);
+  } finally {globalThis.fetch=saved;}
+});
+test('V3.1 allowlisted accounts only; anonymous identity and second account denied without writes',async()=>{
+  const f=fixture();f.env.MOTION_PILOT_ALLOWLIST=A;
+  assert.equal((await call(f,upload(meta(),'anonymous'))).status,403);
+  assert.equal((await call(f,upload(meta(),'b'))).status,403);
+  assert.equal(f.sqlite.prepare('SELECT COUNT(*) AS n FROM motion_jobs_rate_v1').get().n,0);
+  assert.equal((await call(f,req())).status,200);
+  assert.equal(f.flags.puts,0);
+});
+test('V3.1 window closes during Supabase verification before quota/writes',async()=>{
+  const f=fixture(),saved=globalThis.fetch;
+  globalThis.fetch=async(...args)=>{
+    f.env.MOTION_PILOT_WINDOW_END_MS=String(Date.now()-1);
+    return saved(...args);
+  };
+  try {
+    assert.equal((await call(f,upload())).data.error,'pilot_disabled');
+    assert.equal(f.flags.puts,0);
+    assert.equal(f.sqlite.prepare('SELECT COUNT(*) AS n FROM motion_jobs_rate_v1').get().n,0);
+  } finally {globalThis.fetch=saved;}
 });
 test('CORS exact origin and closed methods/paths; every response is no-store',async()=>{
   const f=fixture();const r=await call(f,req('/v1/jobs','OPTIONS'));
@@ -113,4 +164,15 @@ test('per-user request rate limit uses actual SQLite and does not consume other 
   const f=fixture();for(let i=0;i<30;i++)assert.equal((await call(f,req())).status,200);
   assert.equal((await call(f,req())).data.error,'request_limit');
   assert.equal((await call(f,req('/v1/jobs','GET','b'))).status,200);
+});
+test('V3.1 loopback bridge rejects nonlocal host and unsupported paths before forwarding',async()=>{
+  const {default:bridge}=await import('./v31/service-bridge.mjs');
+  let calls=0;
+  const env={PILOT:{fetch:async r=>{calls++;assert.equal(r.headers.get('Authorization'),'Bearer a');return new Response('ok');}}};
+  assert.equal((await bridge.fetch(new Request('https://public.example/v1/jobs'),env)).status,403);
+  assert.equal((await bridge.fetch(new Request('http://127.0.0.1:8787/unrelated'),env)).status,404);
+  assert.equal((await bridge.fetch(new Request('http://127.0.0.1:8787/v1/jobs'),{})).status,503);
+  assert.equal(calls,0);
+  assert.equal((await bridge.fetch(new Request('http://127.0.0.1:8787/v1/jobs',{headers:{Authorization:'Bearer a'}}),env)).status,200);
+  assert.equal(calls,1);
 });
