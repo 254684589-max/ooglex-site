@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-31T21:51:31Z",
-  "asOf": "2026-12-29",
+  "updatedAt": "2027-01-02T00:03:47Z",
+  "asOf": "2026-12-30",
   "source": "U.S. Office of Financial Research (OFR)",
   "fsi": {
-    "value": -2.38,
-    "change": -0.06,
-    "yearAgo": -2.82,
+    "value": -2.15,
+    "change": 0.23,
+    "yearAgo": -2.79,
     "regions": {
-      "us": -1.09,
-      "oae": -0.85,
+      "us": -1.01,
+      "oae": -0.7,
       "em": -0.44
     },
     "categories": [
@@ -30,11 +30,10 @@
       },
       {
         "name": "波动率",
-        "value": -0.76
+        "value": -0.54
       }
     ],
     "spark": [
-      -2.707,
       -2.704,
       -2.733,
       -2.712,
@@ -293,9 +292,10 @@
       -2.32,
       -2.39,
       -2.321,
-      -2.377
+      -2.377,
+      -2.146
     ],
-    "asOf": "2026-12-29",
+    "asOf": "2026-12-30",
     "url": "https://www.financialresearch.gov/financial-stress-index/"
   },
   "funding": {

@@ -1,13 +1,13 @@
 {
   "contractVersion": 1,
   "dataset": "ofr-monitor",
-  "generatedAt": "2026-12-31T21:51:31Z",
+  "generatedAt": "2027-01-02T00:03:47Z",
   "status": "healthy",
   "historyStatus": "tracked",
-  "lastAttemptAt": "2026-12-31T21:51:31Z",
-  "lastSuccessfulAt": "2026-12-31T21:51:31Z",
+  "lastAttemptAt": "2027-01-02T00:03:47Z",
+  "lastSuccessfulAt": "2027-01-02T00:03:47Z",
   "consecutiveFailures": 0,
-  "publishedSnapshotAt": "2026-12-31T21:51:31Z",
+  "publishedSnapshotAt": "2027-01-02T00:03:47Z",
   "snapshotPreserved": false,
   "failureReason": null,
   "coverage": {
@@ -44,8 +44,8 @@
       "status": "healthy",
       "mode": "fresh",
       "published": true,
-      "lastAttemptAt": "2026-12-31T21:51:31Z",
-      "lastSuccessAt": "2026-12-31T21:51:31Z"
+      "lastAttemptAt": "2027-01-02T00:03:47Z",
+      "lastSuccessAt": "2027-01-02T00:03:47Z"
     },
     {
       "id": "funding",
@@ -56,8 +56,8 @@
       "status": "healthy",
       "mode": "fresh",
       "published": true,
-      "lastAttemptAt": "2026-12-31T21:51:31Z",
-      "lastSuccessAt": "2026-12-31T21:51:31Z"
+      "lastAttemptAt": "2027-01-02T00:03:47Z",
+      "lastSuccessAt": "2027-01-02T00:03:47Z"
     },
     {
       "id": "mmf",
@@ -68,8 +68,8 @@
       "status": "healthy",
       "mode": "fresh",
       "published": true,
-      "lastAttemptAt": "2026-12-31T21:51:31Z",
-      "lastSuccessAt": "2026-12-31T21:51:31Z"
+      "lastAttemptAt": "2027-01-02T00:03:47Z",
+      "lastSuccessAt": "2027-01-02T00:03:47Z"
     },
     {
       "id": "hedge",
@@ -80,8 +80,8 @@
       "status": "healthy",
       "mode": "fresh",
       "published": true,
-      "lastAttemptAt": "2026-12-31T21:51:31Z",
-      "lastSuccessAt": "2026-12-31T21:51:31Z"
+      "lastAttemptAt": "2027-01-02T00:03:47Z",
+      "lastSuccessAt": "2027-01-02T00:03:47Z"
     },
     {
       "id": "bank",
@@ -92,8 +92,8 @@
       "status": "healthy",
       "mode": "fresh",
       "published": true,
-      "lastAttemptAt": "2026-12-31T21:51:31Z",
-      "lastSuccessAt": "2026-12-31T21:51:31Z"
+      "lastAttemptAt": "2027-01-02T00:03:47Z",
+      "lastSuccessAt": "2027-01-02T00:03:47Z"
     }
   ],
   "policy": {
