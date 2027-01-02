@@ -1,13 +1,13 @@
 {
   "contractVersion": 1,
   "dataset": "companies",
-  "generatedAt": "2026-12-31T21:49:31Z",
+  "generatedAt": "2027-01-02T00:02:10Z",
   "status": "healthy",
   "historyStatus": "tracked",
-  "lastAttemptAt": "2026-12-31T21:49:31Z",
-  "lastSuccessfulAt": "2026-12-31T21:49:31Z",
+  "lastAttemptAt": "2027-01-02T00:02:10Z",
+  "lastSuccessfulAt": "2027-01-02T00:02:10Z",
   "consecutiveFailures": 0,
-  "publishedSnapshotAt": "2026-12-31T21:49:31Z",
+  "publishedSnapshotAt": "2027-01-02T00:02:10Z",
   "snapshotPreserved": false,
   "failureReason": null,
   "coverage": {
@@ -52,7 +52,7 @@
         "unknown": 0,
         "unavailable": 0
       },
-      "lastSuccessAt": "2026-12-31T21:49:31Z"
+      "lastSuccessAt": "2027-01-02T00:02:10Z"
     },
     {
       "id": "multiples-vc",
@@ -67,7 +67,7 @@
         "unknown": 0,
         "unavailable": 0
       },
-      "lastSuccessAt": "2026-12-31T21:49:31Z"
+      "lastSuccessAt": "2027-01-02T00:02:10Z"
     }
   ],
   "recovery": {
