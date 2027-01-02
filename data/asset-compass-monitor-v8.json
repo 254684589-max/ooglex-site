@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "report_type": "asset_compass_monitor_v8",
-  "checked_at": "2027-01-01T10:18:47.376345+00:00",
-  "run_id": "53124603598",
+  "checked_at": "2027-01-02T09:38:47.286776+00:00",
+  "run_id": "53279504175",
   "operational_status": "alert",
   "issues": [
     {
       "code": "snapshot_stale",
-      "detail": "快照生成已超过48小时：742.0小时"
+      "detail": "快照生成已超过48小时：765.3小时"
     }
   ],
-  "consecutive_alert_runs": 21,
+  "consecutive_alert_runs": 22,
   "alert_severity": "critical",
   "archive_ledger_sha256": "64e3122d04d9a9fd18d875d6d9284daf7b8963ad0f3db37eeb22942289048f19",
   "validated_for_live_scoring": false,
